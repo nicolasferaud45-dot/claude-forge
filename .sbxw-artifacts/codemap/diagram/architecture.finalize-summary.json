@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "skipped",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/tmp/sbxw-chat/chat-49fee2/claude-forge/.sbxw-artifacts/codemap/diagram/architecture.json",
+    "sha256": "038015a85a3b2d05f7e7244a18c27ddc09ab92c43ec89063d0332e38b7358e73",
+    "bytes": 4644
+  },
+  "artifact": {
+    "path": "/tmp/sbxw-chat/chat-49fee2/claude-forge/.sbxw-artifacts/codemap/diagram/architecture.html",
+    "sha256": "b7c3cc3b9910b4e40354a03120e8622ad996ba7a3c5c640fd39d6c20e168b272",
+    "bytes": 764111
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "skipped"
+  },
+  "failedStage": "browser-check",
+  "diagnostics": [
+    {
+      "code": "viewer/chrome-unavailable",
+      "severity": "warning",
+      "message": "Chrome or Chromium is unavailable. Set ARCHIFY_CHROME to its executable path.",
+      "subject": {
+        "artifact": "/tmp/sbxw-chat/chat-49fee2/claude-forge/.sbxw-artifacts/codemap/diagram/architecture.html"
+      },
+      "evidence": {
+        "executable": null
+      },
+      "supportedFixes": [
+        "set ARCHIFY_CHROME to a Chrome or Chromium executable and rerun browser-check"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/tmp/sbxw-chat/chat-49fee2/claude-forge/.sbxw-artifacts/codemap/diagram/architecture.finalize.json",
+    "summaryReceipt": "/tmp/sbxw-chat/chat-49fee2/claude-forge/.sbxw-artifacts/codemap/diagram/architecture.finalize-summary.json",
+    "browserCheckReceipt": "/tmp/sbxw-chat/chat-49fee2/claude-forge/.sbxw-artifacts/codemap/diagram/architecture.browser-check.json"
+  },
+  "update": {
+    "status": "unavailable",
+    "installedVersion": null,
+    "availableVersion": null,
+    "releaseNotes": null,
+    "checkedAt": null,
+    "source": null,
+    "noticeRequired": false,
+    "noticeText": null,
+    "reason": "cache-valid"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 334
+}

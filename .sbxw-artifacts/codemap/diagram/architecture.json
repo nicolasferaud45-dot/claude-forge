@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "claude-forge pipeline",
+    "output": ".sbxw-artifacts/codemap/diagram/architecture.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "User",
+      "sublabel": "/forge <task>",
+      "pos": [
+        40,
+        300
+      ],
+      "size": [
+        140,
+        60
+      ]
+    },
+    {
+      "id": "pipeline",
+      "type": "backend",
+      "label": "Pipeline",
+      "sublabel": "orchestrator skill",
+      "pos": [
+        290,
+        300
+      ],
+      "size": [
+        140,
+        60
+      ]
+    },
+    {
+      "id": "build",
+      "type": "backend",
+      "label": "Build and test loop",
+      "sublabel": "builder + tester",
+      "pos": [
+        540,
+        300
+      ],
+      "size": [
+        150,
+        60
+      ]
+    },
+    {
+      "id": "review",
+      "type": "backend",
+      "label": "Review loop",
+      "sublabel": "code / security / ux",
+      "pos": [
+        800,
+        300
+      ],
+      "size": [
+        150,
+        60
+      ]
+    },
+    {
+      "id": "judge",
+      "type": "backend",
+      "label": "Judge",
+      "sublabel": "ship or rework",
+      "pos": [
+        1060,
+        300
+      ],
+      "size": [
+        140,
+        60
+      ]
+    },
+    {
+      "id": "rundir",
+      "type": "database",
+      "label": "Run directory",
+      "sublabel": ".forge/runs/<id>/",
+      "pos": [
+        290,
+        140
+      ],
+      "size": [
+        140,
+        60
+      ]
+    },
+    {
+      "id": "fable",
+      "type": "security",
+      "label": "Fable fallback",
+      "sublabel": "Opus 5.5 xhigh",
+      "pos": [
+        1060,
+        140
+      ],
+      "size": [
+        140,
+        60
+      ]
+    },
+    {
+      "id": "pack",
+      "type": "database",
+      "label": "Context pack",
+      "sublabel": "scout.md",
+      "pos": [
+        290,
+        460
+      ],
+      "size": [
+        140,
+        60
+      ]
+    },
+    {
+      "id": "guard",
+      "type": "security",
+      "label": "Token guard",
+      "sublabel": "Read deny rules",
+      "pos": [
+        545,
+        460
+      ],
+      "size": [
+        140,
+        60
+      ]
+    },
+    {
+      "id": "install",
+      "type": "cloud",
+      "label": "Install",
+      "sublabel": "install.sh",
+      "pos": [
+        805,
+        460
+      ],
+      "size": [
+        140,
+        60
+      ]
+    },
+    {
+      "id": "lessons",
+      "type": "database",
+      "label": "Lessons file",
+      "sublabel": ".forge/lessons.md",
+      "pos": [
+        1060,
+        460
+      ],
+      "size": [
+        140,
+        60
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "user-to-pipeline",
+      "from": "user",
+      "to": "pipeline",
+      "label": "task + flags",
+      "variant": "emphasis"
+    },
+    {
+      "id": "pipeline-to-build",
+      "from": "pipeline",
+      "to": "build",
+      "label": "brief + plan"
+    },
+    {
+      "id": "build-to-review",
+      "from": "build",
+      "to": "review",
+      "label": "diff patch"
+    },
+    {
+      "id": "review-to-judge",
+      "from": "review",
+      "to": "judge",
+      "label": "no blockers"
+    },
+    {
+      "id": "pipeline-state",
+      "from": "pipeline",
+      "to": "rundir",
+      "label": "state files"
+    },
+    {
+      "id": "pipeline-pack",
+      "from": "pipeline",
+      "to": "pack",
+      "label": "scout writes"
+    },
+    {
+      "id": "fable-judge",
+      "from": "fable",
+      "to": "judge",
+      "label": "if unavailable",
+      "variant": "dashed"
+    },
+    {
+      "id": "judge-lessons",
+      "from": "judge",
+      "to": "lessons",
+      "label": "appends"
+    },
+    {
+      "id": "install-guard",
+      "from": "install",
+      "to": "guard",
+      "label": "settings.json"
+    },
+    {
+      "id": "guard-build",
+      "from": "guard",
+      "to": "build",
+      "label": "blocks noise",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Caps",
+      "items": [
+        "design ≤ 2 rounds, build/test ≤ 3, review ≤ 3, rework ≤ 1",
+        "cap reached → escalate to the user"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Tokens",
+      "items": [
+        "agents read the context pack, not the repo",
+        "re-reviews get delta patches from git tree snapshots",
+        "next run's scout reads the lessons file"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Models",
+      "items": [
+        "Fable only for architect and judge",
+        "fallback decided once per run and reported"
+      ]
+    }
+  ]
+}

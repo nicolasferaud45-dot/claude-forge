@@ -1,0 +1,57 @@
+# claude-forge — équipe d'agents Claude Code pour le dev logiciel
+
+`/forge <ta demande>` → scout → analyse → brainstorm/critique → build ⇄ tests → revues parallèles ⇄ corrections → juge final → leçons.
+
+## Install
+    ./install.sh            # global (~/.claude)
+    ./install.sh ~/monprojet  # un seul projet
+
+## Agents et modèles
+| Agent | Rôle | Modèle | Pourquoi |
+|---|---|---|---|
+| forge-scout | carto du code, commandes, triage S/M/L | Haiku 5.5 | rapide, ~40x moins cher qu'Opus |
+| forge-analyst | exigences, critères d'acceptation (AC) | Opus 5.5 | précision |
+| forge-architect | 2-3 options, décision, plan | Fable 5.2 | raisonnement le plus profond, appelé 1-3 fois |
+| forge-critic | attaque le plan avant le code | Opus 5.5 | regard indépendant d'un autre modèle |
+| forge-builder | implémente, corrige | Opus 5.5 | meilleur rapport qualité/coût en code |
+| forge-tester | tests écrits depuis les AC, pas depuis le code | Sonnet 5.5 | volume, indépendance |
+| forge-reviewer | correction, design, perf | Opus 5.5 | |
+| forge-security | OWASP/CWE, secrets, deps | Opus 5.5 | |
+| forge-ux | UX, a11y WCAG, DX CLI/API (skill frontend-design) | Sonnet 5.5 | |
+| forge-judge | vérifie chaque AC, note, ship/rework, écrit les leçons | Fable 5.2 | dernier verrou, appelé 1-2 fois |
+
+## Boucles de rétroaction (toutes plafonnées)
+1. Design : architect ⇄ critic (≤ 2 tours) + validation humaine du plan
+2. Build ⇄ tests (≤ 3)
+3. Revues parallèles ⇄ corrections (≤ 3) — seuls les reviewers en échec sont relancés
+4. Juge → rework (≤ 1)
+5. Apprentissage : le juge écrit `.forge/lessons.md`, lu par le scout au run suivant
+
+Plafond atteint ou aucun progrès entre deux tours → escalade vers toi, pas de boucle infinie.
+
+## Options
+`--auto` (pas de validation du plan) · `--size S|M|L` · `--no-ux` · `--no-security` · `--no-fable`
+
+## Fable indisponible → Opus 5.5
+- **Automatique** : si un appel Fable échoue (modèle absent du plan, quota, rate limit), l'orchestrateur relance le même appel sur Opus 5.5 en effort `xhigh`, le note dans `$RUN/models.txt`, ne réessaie plus Fable pendant le run, et le signale dans le rapport.
+- **Forcé** : `/forge --no-fable …` pour un run, ou `./install.sh --no-fable [projet]` pour installer architecte et juge directement sur Opus.
+- **Session principale** : lance `/forge` depuis une session Opus (`/model opus`). L'orchestrateur ne fait que router ; Fable reste réservé à l'architecte et au juge.
+
+## Artefacts
+`.forge/runs/<id>/` : prompt, scout, brief, plan, critiques, build-log, findings-*.json, verdict.
+
+## Économie de tokens et cache
+- **Context pack** : `scout.md` liste fichiers + plages de lignes ; chaque agent le lit d'abord et ne ré-explore pas le repo.
+- **Cache de prompt** : les définitions d'agents sont des préfixes fixes (mis en cache) ; prompts construits avec un gabarit stable, partie variable à la fin. Ne pas modifier les agents pendant un run.
+- **Re-revues en delta** : snapshots `git write-tree` (index temporaire, aucun commit) → `delta-<n>.patch` au lieu du diff complet.
+- **Sorties silencieuses** : tests/builds redirigés dans `$RUN/logs/`, lecture de `tail`/`grep` seulement.
+- **Orchestrateur léger** : il lit les verdicts (`jq`, `head`), pas les rapports.
+- **Taille S** : pas d'architecte (Fable) — le plan tient dans le brief.
+- **Effort** : tester et ux en `medium`.
+- **Tests sans agent quand ils passent** : le testeur écrit les tests en parallèle du builder sans les lancer ; l'orchestrateur lance la suite lui-même et n'appelle le testeur (mode triage) qu'en cas d'échec. Fichiers de tests d'acceptation réservés au testeur → pas de conflit d'édition.
+- **Juge** : réutilise les logs de checks si l'arbre git n'a pas changé (même tree id), et se concentre sur les critères d'acceptation.
+- **Leçons** : `.forge/lessons.md` plafonné à 25 lignes.
+- **Token guard** : install projet → `.claude/settings.json` interdit la lecture de `node_modules/`, `dist/`, lockfiles, `.env` (seulement si le fichier n'existe pas).
+
+## Réglage coût
+Moins cher : passer architect/judge sur `opus` (frontmatter `model:`). Plus de qualité : `effort: xhigh` sur builder.
