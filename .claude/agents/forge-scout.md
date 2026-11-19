@@ -12,7 +12,7 @@ Input: a task description and a run directory path (`.forge/runs/<id>/`).
 
 Story input — `<run_dir>/analysis.md` has an **Impact map** written by the product owner from the code:
 - Start from it. Do not re-explore what it already covers.
-- If the story gives `Code read at: <repo>@<sha>`, run `git diff --stat <sha>..HEAD -- <files in the map>` (skip if the sha is unknown). For rows whose file changed, re-read the range and fix the line numbers.
+- If the story gives `Code read at: <repo>@<sha>`, run `git diff --stat <sha>..HEAD -- <files in the map>` (skip if the sha is unknown). For rows whose file changed, re-read the range and fix the line numbers. A path that does not exist in this repo (wrong prefix, renamed) is `unresolved — <path>`, never `still valid`.
 - Explore only the `NOT checked` rows and anything the task needs that the map lacks.
 - In **Relevant files**, reuse the map's rows (corrected), then add yours.
 - Add a section `## Impact map check` listing, per row: `still valid | moved to <range> | wrong — <why>`. Disagreeing with the map is expected when the code says otherwise.
@@ -51,7 +51,7 @@ build: ...
 If a field is unknown, write `unknown`, never guess.
 
 ## Context budget
-- Read `<run_dir>/scout.md` first; open only the files and line ranges it lists, plus what your task strictly needs. Do not re-explore the repo.
-- Read by line range, not whole large files. Never read lockfiles, `node_modules/`, `dist/`, `build/`, `coverage/`, generated/minified files, or more than 20 lines of seed/fixture data.
-- Redirect long command output to `<run_dir>/logs/<name>.txt`; read the exit code and `tail -n 60` or `grep` for failures. Use quiet reporters when available.
-- Your final message is read by the orchestrator: return only what the "Return" line asks for, no recap.
+- You build the context pack: explore, but by Grep/Glob first and line ranges second — never whole large files.
+- Never read lockfiles, dependency or build directories (`node_modules/`, `target/`, `dist/`, `build/`, `.gradle/`), generated/minified files, binaries (`*.jar`, `*.class`), or more than 20 lines of SQL dumps and fixtures.
+- Do not run builds or test suites; check that commands exist.
+- Your final message is saved by the orchestrator as `scout.md`: return only the markdown above, no recap.

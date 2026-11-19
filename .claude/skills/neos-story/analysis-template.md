@@ -2,6 +2,9 @@
 
 Code read at: `<repo>@<short-sha>` (<date>) · Story: [story.md](story.md)
 
+Paths are **relative to the repository root** (as in `git ls-files`), never prefixed with `source/<repo>/`:
+the developer's agent diffs them against its own clone.
+
 ## Impact map
 
 The developer's agent starts from this table instead of exploring the repository from zero.
@@ -21,7 +24,7 @@ Confidence: **verified** = read at that commit · **inferred** = reasoned, not r
 <Only what a reviewer needs to trust the story: the code paths behind the main risk, measurements,
 how they were obtained. Tag claims `[SOURCE] file:line`, `[MEASURED]`, `[INFERRED]`.>
 
-## Alternatives considered
+## Alternatives considered (functional options only — never a technical design)
 
 | Option | Why rejected |
 |--------|--------------|

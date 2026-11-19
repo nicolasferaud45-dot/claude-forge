@@ -18,6 +18,8 @@ Pour écrire des stories NEOS avec Claude, en gardant un historique repris d'une
 | `/nouvelle-story <titre ou clé Jira>` | Crée `stories/<KEY>-<slug>/story.md` + `notes.md` et propose la branche `story/<KEY>-…` |
 | `/reprendre <KEY>` | Recharge la story, ses notes et ses dépendances (`Depends on`) |
 | `/fin-story` | Clôture : Definition of Ready, décisions, commit, fusion dans `main` |
+| `/nouvel-epic <titre>` | Epic technique : première passe d'impact sur le code, AC de résultat, questions pour le dev. **Aucune solution** : le dev garde l'ownership et fait son découpage en stories. |
+| `/question-dev <KEY> <question>` | Consigne une question du dev dans `questions.md` et prépare ta réponse (à valider) |
 | `/revue-ux [KEY]` | Revue UX de la story et de la maquette contre le playbook NEOS, avant Ready |
 | `CLAUDE.md` (projet) | Règles de travail : Claude détecte une fin de story ou un changement de sujet et **propose** l'action (jamais de commit/push sans accord) |
 
@@ -38,7 +40,8 @@ Playbooks : `.claude/skills/neos-story/references/` (version agent) et `docs/pla
 | forge-tester | tests écrits depuis les AC, pas depuis le code | Sonnet 5.5 | volume, indépendance |
 | forge-reviewer | correction, design, perf | Opus 5.5 | |
 | forge-security | OWASP/CWE, secrets, deps | Opus 5.5 | |
-| forge-ux | UX, a11y WCAG, DX CLI/API (skill frontend-design) | Sonnet 5.5 | |
+| forge-ux | UX, a11y WCAG, DX CLI/API — applique le playbook UX du projet (NEOS) en priorité, sinon frontend-design | Sonnet 5.5 | |
+| neos-code-scout | recherche de code en lecture seule pour l'analyse d'impact du PO (renvoie des lignes d'Impact map) | Opus 5.5 (medium story, high epic) | contexte séparé : la session du PO garde les conclusions, pas les fichiers ; Opus pour ne rater aucun impact indirect |
 | forge-judge | vérifie chaque AC, note, ship/rework, écrit les leçons | Fable 5.2 | dernier verrou, appelé 1-2 fois |
 
 ## Boucles de rétroaction (toutes plafonnées)
@@ -68,11 +71,14 @@ Plafond atteint ou aucun progrès entre deux tours → escalade vers toi, pas de
 - **Sorties silencieuses** : tests/builds redirigés dans `$RUN/logs/`, lecture de `tail`/`grep` seulement.
 - **Orchestrateur léger** : il lit les verdicts (`jq`, `head`), pas les rapports.
 - **Taille S** : pas d'architecte (Fable) — le plan tient dans le brief.
-- **Effort** : tester et ux en `medium`.
+- **Effort** : tester et ux en `medium` (ux en `high` sur les tâches L), voir le tableau de routage.
 - **Tests sans agent quand ils passent** : le testeur écrit les tests en parallèle du builder sans les lancer ; l'orchestrateur lance la suite lui-même et n'appelle le testeur (mode triage) qu'en cas d'échec. Fichiers de tests d'acceptation réservés au testeur → pas de conflit d'édition.
 - **Juge** : réutilise les logs de checks si l'arbre git n'a pas changé (même tree id), et se concentre sur les critères d'acceptation.
 - **Leçons** : `.forge/lessons.md` plafonné à 25 lignes.
 - **Token guard** : install projet → `.claude/settings.json` interdit la lecture de `node_modules/`, `dist/`, lockfiles, `.env` (seulement si le fichier n'existe pas).
 
+## Modèle et effort selon la taille
+L'orchestrateur fixe modèle et effort à chaque appel (tableau dans `.claude/skills/forge/SKILL.md`) : qualité maximale là où elle paie (builder et critique en `xhigh` sur M/L, Fable pour l'architecte et le juge sur M/L), économie sur le mécanique et les petites tâches (scout Haiku, reviewer Sonnet et juge Opus sur S, analyste Sonnet quand une story fournit déjà les AC).
+
 ## Réglage coût
-Moins cher : passer architect/judge sur `opus` (frontmatter `model:`). Plus de qualité : `effort: xhigh` sur builder.
+Moins cher : `--no-fable` (architecte et juge sur Opus). Plus de qualité : passer le reviewer et la sécurité en `max` dans le tableau de routage (rendement décroissant selon la doc).

@@ -1,6 +1,7 @@
 ---
 description: UX review of a story (and its mockup) against the NEOS UX playbook, before Ready
 argument-hint: [KEY] (default: the story on the current branch)
+effort: high
 ---
 
 Review the UX of story $ARGUMENTS as a NEOS UX designer would. Read only — do not edit the story

@@ -1,0 +1,98 @@
+#!/usr/bin/env bash
+# Consistency and efficiency checks for claude-forge. Run before every commit (a Claude Code hook in
+# .claude/settings.json runs it automatically on `git commit`). Exit 1 on any failure.
+set -uo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"; cd "$ROOT"
+FAIL=0; fail() { echo "FAIL  $*"; FAIL=1; }; ok() { echo "ok    $*"; }
+fm() { awk 'NR==1&&/^---$/{f=1;next} f&&/^---$/{exit} f' "$1"; }   # frontmatter of a markdown file
+key() { fm "$1" | sed -n "s/^$2: *//p" | head -1; }
+
+# 1. Agents: every one declares model, effort and a tool allowlist with valid values.
+for a in .claude/agents/*.md; do
+  n=$(basename "$a" .md)
+  [ "$(key "$a" name)" = "$n" ] || fail "$a: name must be $n"
+  [ -n "$(key "$a" description)" ] || fail "$a: description missing"
+  [ -n "$(key "$a" tools)" ] || fail "$a: tools allowlist missing (least privilege)"
+  case "$(key "$a" model)" in haiku|sonnet|opus|fable) ;; *) fail "$a: model must be haiku|sonnet|opus|fable";; esac
+  case "$(key "$a" effort)" in low|medium|high|xhigh|max) ;; *) fail "$a: effort must be low..max";; esac
+  grep -q '^## Context budget' "$a" || grep -q 'never read\|Never read' "$a" || fail "$a: no context budget / noise rules"
+done
+ok "agents: model, effort, tools, context budget"
+
+# 2. Read-only agents cannot write.
+for a in forge-scout forge-reviewer forge-security forge-ux neos-code-scout; do
+  key ".claude/agents/$a.md" tools | grep -qE '\b(Edit|Write)\b' && fail "$a: read-only agent has Edit/Write"
+done
+ok "read-only agents have no Edit/Write"
+
+# 3. Skills and commands: description present; effort/model values valid when set.
+for f in .claude/skills/*/SKILL.md .claude/commands/*.md; do
+  [ -n "$(key "$f" description)" ] || fail "$f: description missing"
+  e=$(key "$f" effort); [ -z "$e" ] || case "$e" in low|medium|high|xhigh|max) ;; *) fail "$f: bad effort $e";; esac
+  m=$(key "$f" model);  [ -z "$m" ] || case "$m" in haiku|sonnet|opus|fable|inherit) ;; *) fail "$f: bad model $m";; esac
+done
+ok "skills/commands frontmatter"
+
+# 4. Files a skill points to exist (backticked relative paths).
+for s in .claude/skills/*/SKILL.md; do
+  d=$(dirname "$s")
+  grep -oE '`(\.\./[a-z-]+/)?(references|examples)/[^` ]*`|`[a-z-]+-template\.md`|`\.\./[a-z-]+/[a-z-]+-template\.md`' "$s" | tr -d '`' | sort -u |
+  while read -r p; do [ -e "$d/$p" ] || echo "FAIL  $s -> $p does not exist"; done
+done | tee /tmp/forge-check-links.$$ ; [ -s /tmp/forge-check-links.$$ ] && FAIL=1; rm -f /tmp/forge-check-links.$$
+ok "skill references resolve"
+
+# 5. Commands named in docs exist, and every command is documented in the README.
+for c in .claude/commands/*.md; do n=$(basename "$c" .md); grep -q "/$n" README.md || fail "README does not mention /$n"; done
+ok "commands documented"
+
+# 6. Size budgets (every line here is paid on each use).
+lines() { wc -l < "$1" | tr -d ' '; }
+[ "$(lines .claude/skills/neos-story/story-template.md)" -le 70 ] || fail "story template > 70 lines"
+for e in .claude/skills/neos-story/examples/*story*.md; do case "$e" in *analysis*) continue;; esac
+  [ "$(lines "$e")" -le 120 ] || fail "$e > 120 lines (story hard limit)"; done
+[ "$(lines templates/po-project/CLAUDE.md)" -le 160 ] || fail "PO CLAUDE.md > 160 lines (loaded every session)"
+for s in .claude/skills/*/SKILL.md; do [ "$(lines "$s")" -le 200 ] || fail "$s > 200 lines"; done
+ok "size budgets"
+
+# 7. Known invariants.
+grep -q '\.forge/runs/' .claude/skills/forge/SKILL.md || fail "forge SKILL must ignore .forge/runs/ only (lessons are committed)"
+grep -q 'neos-code-scout' .claude/skills/neos-story/SKILL.md || fail "neos-story must delegate code search to neos-code-scout"
+grep -q 'neos-code-scout' .claude/skills/neos-epic/SKILL.md || fail "neos-epic must delegate code search to neos-code-scout"
+grep -qi 'no code is written here' templates/po-project/CLAUDE.md || fail "PO CLAUDE.md lost its no-code rule"
+ok "invariants"
+
+# 8. Installer: syntax + the four modes in throwaway dirs.
+bash -n install.sh || fail "install.sh syntax"
+T=$(mktemp -d); trap 'chmod -R u+w "$T" 2>/dev/null; rm -rf "$T"' EXIT
+mkdir -p "$T/po" "$T/neos" "$T/plain" "$T/home/.claude/skills"
+./install.sh --po "$T/po" >/dev/null || fail "install --po failed"
+for f in CLAUDE.md CONTEXT.md .gitignore .claude/settings.json .claude/agents/neos-code-scout.md \
+         .claude/skills/neos-story/SKILL.md .claude/skills/neos-epic/SKILL.md .claude/commands/nouvel-epic.md; do
+  [ -e "$T/po/$f" ] || fail "install --po: missing $f"; done
+python3 -m json.tool "$T/po/.claude/settings.json" >/dev/null 2>&1 || fail "install --po: settings.json is not valid JSON"
+grep -q 'Edit(./source/\*\*)' "$T/po/.claude/settings.json" || fail "install --po: source/ not read-only"
+[ -d "$T/po/source" ] || fail "install --po: source/ folder missing"
+grep -q '.claude/forge/ux-playbook.md' .claude/skills/forge/SKILL.md || fail "forge SKILL does not look for the --neos playbook path"
+awk '/^## 0\. Setup/{s=1} /^## 1\. Scout/{exit} s&&/Story input/{f=1} END{exit !f}' .claude/skills/forge/SKILL.md || fail "story input must be handled in Setup, before the scout"
+./install.sh --neos "$T/neos" >/dev/null || fail "install --neos failed"
+[ -e "$T/neos/CLAUDE.md" ] && fail "install --neos must not write CLAUDE.md"
+[ -e "$T/neos/.claude/forge/ux-playbook.md" ] || fail "install --neos: UX playbook missing"
+[ -e "$T/neos/.claude/skills/neos-story" ] && fail "install --neos must not install PO skills"
+./install.sh "$T/plain" >/dev/null || fail "plain install failed"
+[ -e "$T/plain/.claude/skills/neos-story" ] && fail "plain install must not add NEOS skills"
+chmod a-w "$T/home/.claude/skills"
+HOME="$T/home" ./install.sh --po >/dev/null || fail "read-only skills install failed"
+for c in neos-story neos-epic; do
+  f="$T/home/.claude/commands/$c.md"; [ -e "$f" ] || { fail "fallback: $c command missing"; continue; }
+  grep -nE '`(references|examples)/|\.\./neos-story/|(^|[ (`])(story|analysis|epic|questions)-template\.md' "$f" | grep -v "$T" \
+    && fail "fallback: $c keeps relative paths"
+done
+ok "installer: --po, --neos, plain, read-only fallback"
+
+# 9. Code map.
+if command -v node >/dev/null && [ -f /home/agent/.sbxw/codemap/check-codemap.mjs ]; then
+  node /home/agent/.sbxw/codemap/check-codemap.mjs >/tmp/forge-codemap.$$ 2>&1 || { tail -5 /tmp/forge-codemap.$$; fail "code map"; }
+  rm -f /tmp/forge-codemap.$$; ok "code map"
+else echo "skip  code map checker not available"; fi
+
+[ "$FAIL" = 0 ] && echo "ALL CHECKS PASSED" || { echo "CHECKS FAILED"; exit 1; }

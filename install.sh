@@ -3,11 +3,12 @@
 #        ./install.sh [--no-fable] [--po] <project>  -> project install (<project>/.claude)
 # --no-fable: architect & judge installed on Opus (effort xhigh) for plans without Fable access.
 #             Without it, /forge still falls back to Opus automatically at runtime if Fable is unavailable.
-# --neos:     also install the neos-story skill with the NEOS playbooks (developers: /forge then
-#             reviews UI against the NEOS UX playbook and reads stories written with it).
-# --po:       --neos + the product-owner kit: /nouvelle-story, /reprendre, /fin-story, /revue-ux;
-#             on a project install, also CLAUDE.md, CONTEXT.md, the stories/ layout and a read-only
-#             source/ folder (existing files are never overwritten).
+# --neos:     developers on NEOS: install the NEOS UX playbook for forge-ux (stories need no skill:
+#             /forge reads the attached story.md as is).
+# --po:       --neos + the product-owner kit: neos-story, neos-epic, neos-code-scout, /nouvelle-story, /reprendre, /fin-story, /revue-ux,
+#             /nouvel-epic, /question-dev;
+#             on a project install, also CLAUDE.md, CONTEXT.md, the stories/ and epics/ layout, and a
+#             git-ignored source/ folder that Claude cannot edit (existing files are never overwritten).
 set -euo pipefail
 NO_FABLE=0; PO=0; NEOS=0; PROJECT=""
 for arg in "$@"; do
@@ -43,26 +44,42 @@ else
   echo "skills/ read-only -> orchestrator installed as command: $DEST/commands/forge.md"
 fi
 
-if [ "$NEOS" = 1 ]; then
-  mkdir -p "$DEST/commands"
-  if skills_writable neos-story; then
-    cp -R "$SRC/skills/neos-story/." "$DEST/skills/neos-story/"
-    echo "neos: neos-story skill -> $DEST/skills/neos-story/"
+# NEOS skills. Fallback when skills/ is read-only: the skill becomes a command, its supporting files
+# live outside commands/ (every .md there becomes a command) and its relative paths become absolute.
+install_neos_skill() {
+  local name="$1"
+  if skills_writable "$name"; then
+    cp -R "$SRC/skills/$name/." "$DEST/skills/$name/"
+    echo "neos: $name skill -> $DEST/skills/$name/"
   else
-    # Command fallback: supporting files live outside commands/ (every .md there becomes a command),
-    # and the relative paths in the skill are rewritten to absolute ones.
-    KIT="$DEST/neos-story"
-    mkdir -p "$KIT"
-    cp -R "$SRC/skills/neos-story/." "$KIT/"
-    sed -e "s#\`references/#\`$KIT/references/#g" -e "s#story-template.md#$KIT/story-template.md#g" \
-      "$SRC/skills/neos-story/SKILL.md" > "$DEST/commands/neos-story.md"
-    echo "neos: skills/ read-only -> neos-story installed as command: $DEST/commands/neos-story.md (files in $KIT)"
+    local kit="$DEST/$name"
+    mkdir -p "$kit"
+    cp -R "$SRC/skills/$name/." "$kit/"
+    sed -E -e "s#\`(references|examples)/#\`$kit/\1/#g" \
+           -e "s#\.\./neos-story/#$DEST/neos-story/#g" \
+           -e "s#(^|[^/A-Za-z-])((story|analysis|epic|questions)-template\.md)#\1$kit/\2#g" \
+      "$SRC/skills/$name/SKILL.md" > "$DEST/commands/$name.md"
+    echo "neos: skills/ read-only -> $name installed as command: $DEST/commands/$name.md (files in $kit)"
   fi
+}
+if [ "$NEOS" = 1 ]; then
+  # Developers need only the UX playbook (forge-ux applies it); the PO skills would load their
+  # descriptions into every developer session for nothing.
+  mkdir -p "$DEST/forge"
+  cp "$SRC/skills/neos-story/references/ux-playbook.md" "$DEST/forge/ux-playbook.md"
+  echo "neos: NEOS UX playbook -> $DEST/forge/ux-playbook.md (applied by forge-ux)"
+fi
+if [ "$PO" = 1 ]; then
+  mkdir -p "$DEST/commands"
+  install_neos_skill neos-story
+  install_neos_skill neos-epic
+  cp "$SRC"/agents/neos-*.md "$DEST/agents/"
+  echo "po: neos-code-scout agent -> $DEST/agents/"
 fi
 
 if [ "$PO" = 1 ]; then
-  cp "$SRC"/commands/nouvelle-story.md "$SRC"/commands/reprendre.md "$SRC"/commands/fin-story.md "$SRC"/commands/revue-ux.md "$DEST/commands/"
-  echo "po: /nouvelle-story /reprendre /fin-story /revue-ux -> $DEST/commands/"
+  cp "$SRC"/commands/nouvelle-story.md "$SRC"/commands/reprendre.md "$SRC"/commands/fin-story.md "$SRC"/commands/revue-ux.md "$SRC"/commands/nouvel-epic.md "$SRC"/commands/question-dev.md "$DEST/commands/"
+  echo "po: /nouvelle-story /reprendre /fin-story /revue-ux /nouvel-epic /question-dev -> $DEST/commands/"
   if [ -n "$PROJECT" ]; then
     for f in CLAUDE.md CONTEXT.md; do
       if [ ! -e "$PROJECT/$f" ]; then
@@ -71,20 +88,26 @@ if [ "$PO" = 1 ]; then
         echo "po: $PROJECT/$f exists, left untouched — merge templates/po-project/$f by hand"
       fi
     done
-    for d in stories decisions workflows; do
+    for d in stories epics decisions workflows; do
       mkdir -p "$PROJECT/$d"; [ -n "$(ls -A "$PROJECT/$d")" ] || touch "$PROJECT/$d/.gitkeep"
     done
-    echo "po: stories/ decisions/ workflows/ ready in $PROJECT"
+    echo "po: stories/ epics/ decisions/ workflows/ ready in $PROJECT"
     # Application code is cloned under source/ to be read, never committed here.
     touch "$PROJECT/.gitignore"
     grep -qxF 'source/' "$PROJECT/.gitignore" || { echo 'source/' >> "$PROJECT/.gitignore"; echo "po: source/ added to $PROJECT/.gitignore"; }
+    mkdir -p "$PROJECT/source"; echo "po: source/ ready — clone application repos there, read-only (see README)"
+    [ -d "$PROJECT/.git" ] || echo "po: $PROJECT is not a git repository yet — run: git -C $PROJECT init && git -C $PROJECT add -A && git -C $PROJECT commit -m init (stories need git)"
   fi
 fi
 
 # Project install: keep agents out of token-heavy noise (and secrets). Never overwrite existing settings.
 if [ -n "$PROJECT" ]; then
   if [ ! -e "$DEST/settings.json" ]; then
-    cat > "$DEST/settings.json" <<'JSON'
+    # Built without sed so it works with GNU and BSD (macOS) tools alike.
+    PO_RULES=''
+    [ "$PO" = 1 ] && PO_RULES=',
+      "Edit(./source/**)", "Write(./source/**)", "NotebookEdit(./source/**)"'
+    cat > "$DEST/settings.json" <<JSON
 {
   "permissions": {
     "deny": [
@@ -92,13 +115,12 @@ if [ -n "$PROJECT" ]; then
       "Read(./.next/**)", "Read(./.venv/**)", "Read(./**/__pycache__/**)",
       "Read(./package-lock.json)", "Read(./pnpm-lock.yaml)", "Read(./yarn.lock)", "Read(./poetry.lock)",
       "Read(./**/*.min.js)", "Read(./**/*.map)",
-      "Read(./.env)", "Read(./.env.*)"PO_DENY
+      "Read(./**/target/**)", "Read(./**/.gradle/**)", "Read(./**/*.class)", "Read(./**/*.jar)", "Read(./**/*.war)",
+      "Read(./.env)", "Read(./.env.*)"${PO_RULES}
     ]
   }
 }
 JSON
-    if [ "$PO" = 1 ]; then PO_DENY=',\n      "Edit(./source/**)", "Write(./source/**)", "NotebookEdit(./source/**)"'; else PO_DENY=''; fi
-    sed -i.bak "s#PO_DENY#${PO_DENY}#" "$DEST/settings.json" && rm -f "$DEST/settings.json.bak"
     [ "$PO" = 1 ] && echo "po: source/ is read-only for Claude (Edit/Write denied in $DEST/settings.json)"
     echo "token guard -> $DEST/settings.json (denies reads of build output, lockfiles, .env)"
   else
