@@ -1,122 +1,60 @@
 # <KEY> — <Title>
 
-| Key | Status | Journey | Labels | Depends on | Mockup |
-|-----|--------|---------|--------|------------|--------|
-| <KEY> | Draft · Ready · In dev · Done | J_ steps _-_ | ui-change / backend-logic / api-change | <KEY>, decisions/D-xxx | [mockup](mockup.html) |
+| Status | Journey | Labels | Depends on | Mockup / Analysis |
+|--------|---------|--------|------------|-------------------|
+| Draft · Ready · In dev · Done | J_ <name> | ui-change / backend-logic / api-change | <KEY> — ships first? | [mockup](mockup.html) · [analysis](analysis.md) |
 
-<!-- ============ PART 1 — ESSENTIALS: enough to understand and build the story ============ -->
+<!-- PART 1 — ESSENTIALS. Target ≤ 45 lines. A reader who stops here knows what to build and how to check it. -->
 
 ## Context
 
-<What exists today, what is wrong or missing, why it matters now. 3–6 lines, no jargon a new
-developer would not know.>
+<Today → the problem → what this story changes. 3–5 lines. One key number if it is the reason.>
 
 ## User story
 
 **As a** <persona>
 **I want to** <action>
-**So that** <business / user outcome>
+**So that** <outcome>
 
 ## UI details
 
-UI pattern: <A–I from the UX playbook / custom (see justification below) / no UI change>
-Screen: <where it is and how to reach it>
+Pattern: <A–I / existing field type / custom (justified below) / No UI change + any visible side effect>
 
 | Element | Specification |
 |---------|---------------|
-| <control / column / field> | <label, position, state, behaviour> |
-
-| # | Screenshot | Shows |
-|---|------------|-------|
-| 01 | `screenshots/mockup-01-<state>.png` | <state> |
+| <control, column, field, state> | <one line> |
 
 ## Acceptance criteria
 
-> **AC-1 — <short name>**
-> **Given** <starting state>
-> **When** <user action>
-> **Then** <observable outcome>
+- **AC-1** <one observable behaviour, one line>
+- **AC-2** <…>
 
-> **AC-2 — <short name>**
-> **Given** …
-> **When** …
-> **Then** …
+<!-- ≤ 8. Add Given/When/Then only when the starting state changes the outcome. -->
 
-<!-- ============ PART 2 — ADDITIONAL CONTEXT for the developer and QA ============ -->
+## Open questions (block Ready)
+
+1. <question — current situation in a few words>
+
+<!-- Or "## Decisions to sign off" for accepted losses / risks. Delete the section when empty. -->
 
 ---
 
-## Additional context
+## For developers
 
-### Scope
+**⚠️ Main risk:** <the one thing most likely to break or cost the most, with `file:line`>
 
-- **In scope:**
-- **Out of scope:**
+- **<topic>:** <what to do, `file:line`>
+- **<topic>:** <…>
 
-### Journey & user flow
-
-Journey: J_ (<name>) — steps affected: _-_
-
-1.
-2.
-3.
-
-### Behaviour rules (resolved questions)
-
-| # | Question (who) | Answer (who) |
-|---|----------------|--------------|
-| BR-1 | | |
-
-### Ruled-out acceptance criteria
-
-| Proposed AC | Why not applicable |
-|-------------|--------------------|
-| | |
-
-### Scenarios
-
-- **Success:**
-- **Failure / conflict:**
-- **Cancel / do not save:**
+<!-- ≤ 6 bullets. Evidence, measurements, alternatives and full inventories go to analysis.md. -->
 
 ### Test cases
 
-| # | Scenario | Expected result |
-|---|----------|-----------------|
-| TC01 | Complete happy path | |
-| TC02 | | |
+| # | Scenario | Expected |
+|---|----------|----------|
+| TC01 | <happy path> | |
 
-### Technical notes
+### Scope
 
-| Area | Evidence (`file:line`) | Note |
-|------|------------------------|------|
-| | | |
-
-**Main cost driver:** <the one constraint that makes this story expensive, or "none identified">
-
-### Custom UI justification
-
-<Only if the UI pattern is custom — otherwise delete this section.>
-
-### Future consideration
-
--
-
-### QA handover
-
-- Where to find it / how to reach it:
-- Test data:
-- API requests (if api-change):
-- Known limitations / configuration needed:
-
-### Definition of Done
-
-- [ ] Happy path works end to end
-- [ ] All ACs met
-- [ ] Existing journey and functionality unchanged
-- [ ] Existing UI pattern used, or custom one justified
-- [ ] Error states handled with clear feedback
-- [ ] QA test cases pass, tested by someone other than the creator
-- [ ] API changes: Bruno tests pushed
-
-UX Playbook consulted? Yes · Journey: J_ steps _-_ · UI pattern: _ · Labels: _
+- **Out:** <…>
+- **Not verified:** <what the analysis did not check — delete if nothing>

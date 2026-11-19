@@ -8,6 +8,12 @@ The product-owner kit lets a product owner write NEOS stories with Claude and re
 
 The order is the PO's requirement: a reader who stops after part 1 must know what to build and how to check it. The template is `.claude/skills/neos-story/story-template.md`.
 
+## Short story, separate analysis
+
+A story targets 90 lines with a hard limit of 120; investigation goes to an `analysis.md` beside it.
+
+The PO found earlier stories too heavy: one ran to 700 lines mixing measurements, git archaeology and a migration plan with the requirement. The skill now moves evidence, inventories and long code blocks to the analysis file, keeps acceptance criteria to one line each (Given/When/Then only when the starting state matters), and opens the developer section with the main risk. Two stories at the target length sit in `.claude/skills/neos-story/examples/`.
+
 ## Playbooks
 
 Two NEOS playbooks feed the skill, and each one wins on its own ground.

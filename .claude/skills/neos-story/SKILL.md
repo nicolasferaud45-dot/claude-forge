@@ -1,31 +1,37 @@
 ---
 name: neos-story
-description: Write or update a NEOS user story (and optionally its HTML mockup) in English, essentials first - Context, user story, UI details, acceptance criteria - then additional context for developers and QA. Use when the user asks to write, refine, review or finish a NEOS story, ticket, US, mockup or acceptance criteria.
+description: Write or update a NEOS user story (and optionally its analysis and HTML mockup) in English - short story, essentials first (Context, user story, UI details, acceptance criteria, open questions), then a compact developer section; investigation goes to a separate analysis file. Use when the user asks to write, refine, shorten, review or finish a NEOS story, ticket, US, mockup or acceptance criteria.
 ---
 
 # neos-story — write a NEOS story
 
 Chat with the user in their language. **Every file you write is in English.**
 
+**The story is short. The analysis is separate.** A developer reads the story in two minutes and
+knows what to build, how it is checked and what will bite. Everything that *proves* it lives in
+`analysis.md`.
+
 ## Read first (only what you need)
 
 1. `references/ux-playbook.md` (next to this file) — journeys, labels, personas, UI patterns A–I,
    scope rules, Ready/Done. Always.
-2. `references/story-and-mockup-playbook.md` — read §1 and §5 for every story; §2–§4 only when
+2. `examples/` (next to this file) — two stories at the target length: a UI story and a heavy
+   technical one split into story + analysis. Read one before your first story of a session.
+3. `references/story-and-mockup-playbook.md` — §1 and §5 for the AC checklist; §2–§4 only when
    building a mockup or reading NEOS Web source.
-3. The project's `CONTEXT.md`, the story's existing files, and every file listed in its
-   `Depends on` cell.
-4. Any ticket export, screenshots or comments the user gives you.
+4. The project's `CONTEXT.md`, the story's existing files, and every file in its `Depends on` cell.
+5. Any ticket export, screenshots or comments the user gives you.
 
-When the two playbooks differ, this skill wins on **story structure and file locations**; the UX
-playbook wins on **UI patterns for new components**; the story-and-mockup playbook wins on
-**reproducing existing screen chrome** (tokens read from the app source).
+When sources differ: this skill wins on **story structure, length and file locations**; the UX
+playbook on **UI patterns for new components**; the story-and-mockup playbook on **reproducing
+existing screen chrome** (tokens read from the app source).
 
 ## Output layout
 
 ```
 stories/<KEY>-<short-slug>/
   story.md          the story — template: story-template.md (next to this file)
+  analysis.md       optional: investigation, evidence, measurements, full inventories
   mockup.html       optional, self-contained (playbook §4)
   screenshots/      mockup-NN-<state>.png
   notes.md          working notes: progress, open questions, next step (never pasted to Jira)
@@ -33,41 +39,58 @@ stories/<KEY>-<short-slug>/
 
 `<KEY>` is the Jira key (`NEOSAM-5216`). Without one, use the next free `US-NNN`.
 
-## Story structure — essentials first
+## Story structure
 
-A reader who stops after Part 1 must understand **what** to build and **how to check it**.
+**Part 1 — Essentials, ≤ 45 lines**, in this order:
+1. One-line metadata table (status, journey, labels, depends on, links).
+2. **Context** — today → problem → what changes. 3–5 lines.
+3. **User story** — As a <persona from the UX playbook> / I want to / So that.
+4. **UI details** — pattern, then an element → one-line spec table. "No UI change" plus any
+   visible side effect when there is none.
+5. **Acceptance criteria** — `AC-n`, one line each, **≤ 8**.
+6. **Open questions** (block Ready) or **Decisions to sign off** (accepted losses, risks).
 
-**Part 1 — Essentials** (in this order, nothing before them except the one-line metadata table):
-1. **Context** — today, the problem, why now. 3–6 lines.
-2. **User story** — As a <persona from the UX playbook> / I want to / So that.
-3. **UI details** — UI pattern (A–I or justified custom), screen and how to reach it,
-   element → spec table, screenshot table. "No UI change" if there is none.
-4. **Acceptance criteria** — numbered `AC-n`, Gherkin, blockquoted, one behaviour each,
-   user-observable, no implementation detail.
+**Part 2 — For developers**, after a horizontal rule:
+- **⚠️ Main risk** first: the single thing most likely to break or cost the most, with `file:line`.
+  Two ⚠️ at most.
+- **≤ 6 bullets**, each "what to do + `file:line`". Reuse before new code.
+- **Test cases** — 3 to 6 rows.
+- **Scope** — out of scope, and what was not verified.
+- Technical stories may add one compact table (e.g. rollout steps, one line per step).
 
-**Part 2 — Additional context** (after a horizontal rule): scope in/out, journey & user flow,
-behaviour rules (every reviewer question answered), ruled-out ACs with reason, scenarios,
-test cases `TCnn`, technical notes with `file:line` evidence and the main cost driver, custom UI
-justification, future consideration, QA handover, Definition of Done, Jira block.
+**Whole story: target ≤ 90 lines, hard limit 120.** Over the limit → move content to `analysis.md`.
 
-Leave a Part 2 section out only when it truly does not apply; never pad it.
+## What goes to `analysis.md`, not the story
 
-## Quality rules
+Measurements and how they were obtained · evidence tags (`[MEASURED]`, `[SOURCE]`, `[INFERRED]`) ·
+git archaeology · alternatives considered and why rejected · exhaustive consumer/impact inventories ·
+SQL, DDL and code blocks longer than 5 lines · diagrams of current vs target state · full risk
+registers · detailed test plans. The story links the section: "(analysis §2.1)".
 
-- **One behaviour per AC.** "and also" → split.
-- **Run the AC checklist** (story-and-mockup playbook §5): nominal · disabled/unavailable ·
-  replaces vs combines · empty result · undo/clear/restore · multi-tab · auto-refresh ·
-  persistence (preset must usually **not** change) · labels & column order.
-- **Reuse before invent.** Check the pattern chooser before describing any UI. Any new button,
-  table, modal, status, notification or edit model triggers the new-pattern checklist.
-- **Scope discipline.** Ideas that do not serve the outcome go to Future consideration.
-- **Mine every comment** into Behaviour rules. Keep ruled-out ACs visible with the reason.
-- **Technical notes are evidence**, not design: `file:line` + one sentence.
-- **No AI attribution** in the story, mockup, commits or merge requests.
-- Before calling the story Ready, walk the Definition of Ready in the UX playbook and list
-  what is missing.
+Create `analysis.md` only when the investigation does not fit the limit; most UI stories don't need one.
 
-## Mockup (only when asked or when the story is `ui-change` and the user agrees)
+## Acceptance criteria
+
+- One observable behaviour per AC, one line. "and also" → split, or drop the lesser one.
+- Describe what a user or tester sees, not the implementation — except for technical stories,
+  where the AC is the technical contract (e.g. "uses `mappedBy`; a unidirectional join column fails").
+- Add **Given / When / Then** only when the starting state changes the outcome.
+- Run the AC checklist (story-and-mockup playbook §5) and keep the ACs that matter: nominal ·
+  disabled · replaces vs combines · empty · clear/restore · multi-tab · auto-refresh ·
+  persistence · labels & column order. The others become test cases or nothing.
+- A ruled-out AC is kept only if a reviewer asked for it: one line in Open questions or Scope.
+
+## Other rules
+
+- **Reuse before invent.** Check the pattern chooser before describing any UI. A new button, table,
+  modal, status, notification or edit model triggers the new-pattern checklist.
+- **Scope discipline.** Ideas that do not serve the outcome go to Future consideration in `notes.md`.
+- **Mine every comment.** Each reviewer question is answered in the story or listed in Open questions.
+- **No AI attribution** in the story, analysis, mockup, commits or merge requests.
+- **Shortening an existing story:** move, never delete — evidence goes to `analysis.md`, kept intact.
+- Before Ready, walk the Definition of Ready in the UX playbook and list what is missing.
+
+## Mockup (only when asked, or for a `ui-change` story when the user agrees)
 
 Follow story-and-mockup playbook §4: one self-contained HTML file, inline SVG icons, tokens
 commented with their source file, harness bar with one scenario per visible AC, purple `NEW —`
@@ -77,5 +100,5 @@ Paths in the playbook (`/workspace/tmp/doc/`) are replaced by the story folder a
 
 ## Finish
 
-End every turn with: the story status, what is still missing for Ready (if anything), and one
-proposed next action. Update `notes.md` whenever something is decided or left open.
+Check the length (`wc -l story.md`). End every turn with: the story status, its line count, what is
+missing for Ready, and one proposed next action. Update `notes.md` when something is decided or left open.

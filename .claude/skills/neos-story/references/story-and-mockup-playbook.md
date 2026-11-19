@@ -18,7 +18,7 @@ Two ways to use this file:
 | 2 | **The mockup runs, it is not a picture** | Clicking the new control must produce the specified state. A static image cannot demonstrate AC-3 ("existing filter is replaced"). |
 | 3 | **Verify in a browser, screenshot the proof** | "It should render fine" is not a deliverable. Drive it with Playwright and assert the values. |
 | 4 | **The story answers every review comment** | Reviewer questions from the ticket become a resolved-questions table. Nothing stays open. |
-| 5 | **ACs are Gherkin, testable, numbered** | `AC-6` is quotable in a review, a test name and a bug report. "Only the transmission line appears" is not. |
+| 5 | **ACs are one line, testable, numbered** | `AC-6` is quotable in a review, a test name and a bug report. Given/When/Then only when the starting state changes the outcome. |
 | 6 | **Technical notes carry `file:line` evidence** | The cost of a story is usually hidden in a shared component. Point at it. |
 | 7 | **Mockup ≠ implementation** | The mockup is plain HTML/CSS/JS in `/workspace/tmp/doc/`. Never a real Angular change. |
 
@@ -217,6 +217,9 @@ a bug you already fixed destroys the reviewer's trust.
 
 ### Skeleton
 
+> Superseded for structure and length by the `neos-story` skill (short story, essentials first,
+> investigation in `analysis.md`). The skeleton below lists the topics; the skill decides where they go.
+
 ```
 # <KEY> — <Title>
 <metadata table: project, component, type, epic, sprint, priority, reporter, mockup>
@@ -225,7 +228,7 @@ a bug you already fixed destroys the reviewer's trust.
 ## Scope               In scope · Out of scope
 ## UX specification    element → spec table + screenshot table
 ## Behaviour rules     resolved open questions (reviewer → reporter)
-## Acceptance criteria AC-1..N, Gherkin, one behaviour each
+## Acceptance criteria AC-1..N, one line each, one behaviour each
 ## Happy path          numbered, the reviewer's own flow if provided
 ## Test cases          TC-01..N table
 ## Technical notes     area / file:line / note
@@ -237,7 +240,7 @@ a bug you already fixed destroys the reviewer's trust.
 | Rule | Detail |
 |------|--------|
 | **One behaviour per AC** | If an AC needs "and also", split it. |
-| **Gherkin, blockquoted** | `Given` / `When` / `Then` / `And`. Present tense, user-observable outcome. |
+| **One line per AC** | Present tense, user-observable outcome. Add `Given` / `When` / `Then` only when the starting state changes the outcome. |
 | **Number everything** | `AC-n`, `TC-nn`. Referenced by review comments and test names. |
 | **Mine the comments** | Every reviewer question becomes a row in *Behaviour rules* with the reporter's answer. |
 | **Keep rejected ACs visible** | A proposed AC ruled non-applicable stays, with the reason ("no sort on EVC View"). Deleting it invites the reviewer to raise it again. |
@@ -293,7 +296,7 @@ Produce two artifacts, following /workspace/tmp/doc/NEOS-story-and-mockup-playbo
 
 2. /workspace/tmp/doc/<TICKET KEY>-story.md
    - Sections: metadata, user story, context, scope (in/out), UX specification, behaviour rules
-     (every reviewer question answered), acceptance criteria in Gherkin numbered AC-n, happy path,
+     (every reviewer question answered), acceptance criteria one line each, numbered AC-n, happy path,
      test cases TC-nn, technical notes with file:line evidence, definition of done.
    - Fold every ticket comment into the story. Keep ruled-out ACs with the reason.
    - Run the AC checklist from the playbook §5 — especially clear/restore, auto-refresh, multi-tab

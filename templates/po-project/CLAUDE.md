@@ -8,14 +8,16 @@ Chat in the user's language; every file in this repository is written in English
 
 - **Files are the memory, not the conversation.** Anything decided ends up in a file and is committed.
 - **One session = one story or one topic.** Changing topic = new session (`/clear`).
-- Stories are written with the `neos-story` skill: essentials first (Context, User story,
-  UI details, Acceptance criteria), additional context after.
+- Stories are written with the `neos-story` skill: short, essentials first (Context, User story,
+  UI details, Acceptance criteria, Open questions), then a compact developer section.
+  Investigation and evidence go to `analysis.md`, never into the story.
 
 ## Repository layout
 
 ```
 CONTEXT.md                      product, scope, glossary, personas, links
-stories/<KEY>-<slug>/story.md   the story (template from the neos-story skill)
+stories/<KEY>-<slug>/story.md   the story (template from the neos-story skill), ≤ 120 lines
+stories/<KEY>-<slug>/analysis.md   optional: investigation, evidence, measurements
 stories/<KEY>-<slug>/notes.md   working notes: progress, next step, open questions
 stories/<KEY>-<slug>/mockup.html + screenshots/   optional
 decisions/D-NNN-<slug>.md       one validated business rule per file
@@ -50,6 +52,7 @@ workflows/WF-NNN-<slug>.md      business workflows
 | A change touches a `Done` story | Say so: new story, or explicit reopening |
 | The story is `ui-change` and has no mockup | Offer to build one |
 | Status about to become `Ready` | Walk the Definition of Ready and list what is missing |
+| `story.md` grows past 120 lines | Propose moving evidence and inventories to `analysis.md` |
 
 ### End-of-story routine (show the plan, wait for approval, then run it)
 
