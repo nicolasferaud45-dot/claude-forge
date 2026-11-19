@@ -27,3 +27,11 @@ The skill wins on story structure and file locations, the UX playbook on UI patt
 Conversation is disposable and files are the memory: each story has a `notes.md` beside it, `decisions/` holds validated rules, and `main` is the validated reference.
 
 One session handles one story. A story that depends on another lists it in its `Depends on` cell, and a new session reads the final version from `main` instead of carrying an old conversation. The project `CLAUDE.md` from `templates/po-project/CLAUDE.md` makes Claude propose the end-of-story and change-of-topic routines itself, because the user is new to Claude Code. It never commits, pushes or merges without approval.
+
+## Read-only code and hand-off
+
+The product owner reads application code but never changes it; the developer's agent turns the story into code.
+
+Code is cloned under `source/<repo>/`, git-ignored in the PO repository, and `install.sh --po` denies Edit and Write on it (see [[install#PO flag]]). The PO decided this because they cannot review AI-written code, so a merge request from them would make the developer redo the work. The real guarantee is a GitLab token limited to `read_repository`; the deny rules and the `CLAUDE.md` rule are a second layer. Each story records the commit its `file:line` references were read at.
+
+A Ready story is the developer's brief: `/forge <story.md>` keeps its acceptance criteria verbatim as the judge's contract (see [[agents#Roles and tools]]).

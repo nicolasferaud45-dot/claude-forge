@@ -69,6 +69,9 @@ if [ "$PO" = 1 ]; then
       mkdir -p "$PROJECT/$d"; [ -n "$(ls -A "$PROJECT/$d")" ] || touch "$PROJECT/$d/.gitkeep"
     done
     echo "po: stories/ decisions/ workflows/ ready in $PROJECT"
+    # Application code is cloned under source/ to be read, never committed here.
+    touch "$PROJECT/.gitignore"
+    grep -qxF 'source/' "$PROJECT/.gitignore" || { echo 'source/' >> "$PROJECT/.gitignore"; echo "po: source/ added to $PROJECT/.gitignore"; }
   fi
 fi
 
@@ -83,14 +86,18 @@ if [ -n "$PROJECT" ]; then
       "Read(./.next/**)", "Read(./.venv/**)", "Read(./**/__pycache__/**)",
       "Read(./package-lock.json)", "Read(./pnpm-lock.yaml)", "Read(./yarn.lock)", "Read(./poetry.lock)",
       "Read(./**/*.min.js)", "Read(./**/*.map)",
-      "Read(./.env)", "Read(./.env.*)"
+      "Read(./.env)", "Read(./.env.*)"PO_DENY
     ]
   }
 }
 JSON
+    if [ "$PO" = 1 ]; then PO_DENY=',\n      "Edit(./source/**)", "Write(./source/**)", "NotebookEdit(./source/**)"'; else PO_DENY=''; fi
+    sed -i.bak "s#PO_DENY#${PO_DENY}#" "$DEST/settings.json" && rm -f "$DEST/settings.json.bak"
+    [ "$PO" = 1 ] && echo "po: source/ is read-only for Claude (Edit/Write denied in $DEST/settings.json)"
     echo "token guard -> $DEST/settings.json (denies reads of build output, lockfiles, .env)"
   else
     echo "note: $DEST/settings.json exists, left untouched — see README 'Token guard' to add deny rules"
+    [ "$PO" = 1 ] && echo "po: add to permissions.deny by hand: \"Edit(./source/**)\", \"Write(./source/**)\", \"NotebookEdit(./source/**)\""
   fi
 fi
 echo "forge installed in $DEST — run: claude, then /forge <your task>"

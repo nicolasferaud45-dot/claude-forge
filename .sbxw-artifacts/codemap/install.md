@@ -20,6 +20,8 @@ Without the flag, Fable stays in the frontmatter and the runtime fallback in [[m
 
 On a project install it adds `CLAUDE.md`, `CONTEXT.md` and empty `stories/`, `decisions/` and `workflows/` folders, never overwriting a file that exists.
 
+It also adds `source/` to the project's `.gitignore` and, in a newly written settings file, denies Edit and Write under `source/`: application code is read-only for the product owner.
+
 Flags can come in any order. When skills are read-only, the skill becomes a command and its supporting files go to `.claude/neos-story/`, outside `commands/`, because every markdown file there would become a command. Its relative paths are rewritten to absolute ones.
 
 ## Token guard

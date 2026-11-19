@@ -50,7 +50,10 @@ stories/<KEY>-<short-slug>/
 5. **Acceptance criteria** — `AC-n`, one line each, **≤ 8**.
 6. **Open questions** (block Ready) or **Decisions to sign off** (accepted losses, risks).
 
-**Part 2 — For developers**, after a horizontal rule:
+**Part 2 — For developers**, after a horizontal rule. The developer's agent (e.g. `/forge`) takes
+this story as its brief and its judge grades the code against these ACs, so Part 1 must stand alone.
+- **Code read at** `<repo>@<short-sha>` — the commit the `file:line` references were read at.
+  Application code is **read-only** for the product owner (`source/<repo>/`): read it, never change it.
 - **⚠️ Main risk** first: the single thing most likely to break or cost the most, with `file:line`.
   Two ⚠️ at most.
 - **≤ 6 bullets**, each "what to do + `file:line`". Reuse before new code.

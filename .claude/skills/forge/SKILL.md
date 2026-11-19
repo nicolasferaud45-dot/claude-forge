@@ -76,6 +76,8 @@ Pick the pipeline from the triage (flags override):
 
 ## 2. Analysis (opus)
 
+**Story input.** If the prompt is, or points to, a story file (a `story.md` with numbered `AC-n`, e.g. from the `neos-story` skill), copy it to `$RUN/story.md` and tell the analyst. Its ACs are the product owner's contract: if its *Open questions* section is not empty, show those questions to the user and ask whether to proceed before any agent runs.
+
 Agent `forge-analyst` → `$RUN/brief.md`. If it returns blocking questions, ask the user with AskUserQuestion (all in one call), append answers to `brief.md` under `## Answers`, continue.
 
 ## 3. Design loop — brainstorm ⇄ critique (fable ⇄ opus)
@@ -145,7 +147,7 @@ Agent `forge-judge` (model per the Fable fallback rules) with `$RUN` and the dif
 ## 7. Report to the user
 
 Lead with what now works and how to try it (a command or URL). Then, short:
-- judge score and AC table (met / not met)
+- judge score and AC table (met / not met) — with a story input, the story's `AC-n` first, under their original ids, so the product owner can check them one by one
 - loop counts (critique rounds, test iterations, review iterations) — visible feedback on the pipeline itself
 - models actually used for architect and judge (Fable or Opus fallback)
 - residual risks and minor findings not fixed

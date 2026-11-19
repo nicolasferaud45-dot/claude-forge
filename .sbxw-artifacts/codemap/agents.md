@@ -7,7 +7,7 @@ Ten subagents in `.claude/agents/forge-*.md`, each a fixed system prompt with a 
 Each agent's tool allowlist enforces its role: reviewers have no Edit or Write, and the analyst, architect and critic have no Bash.
 
 - **scout**: read-only reconnaissance and S/M/L triage; returns markdown only, the orchestrator saves it.
-- **analyst**: writes `brief.md` with 3–8 checkable ACs and at most 3 blocking questions.
+- **analyst**: writes `brief.md` with 3–8 checkable ACs and at most 3 blocking questions. Given a story file, it copies the story's `AC-n` verbatim and may only add `AC-T` technical ones, so the judge grades the product owner's contract.
 - **architect**: 2–3 genuinely different options, a decision with its trade-off, numbered steps, AC-to-test map. Revises from critiques and must rebut or fix every blocker and major.
 - **critic**: adversarial plan review; verdict `revise` only if a blocker or major exists, at most 10 findings.
 - **builder**: implements the plan step by step, never proceeds on red, never edits the tester's files, appends to `build-log.md`.
