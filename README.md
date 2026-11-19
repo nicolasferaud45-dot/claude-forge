@@ -5,6 +5,23 @@
 ## Install
     ./install.sh            # global (~/.claude)
     ./install.sh ~/monprojet  # un seul projet
+    ./install.sh --po ~/neos-srt-connect   # + kit product owner (stories NEOS)
+
+## Kit product owner (`--po`)
+
+Pour écrire des stories NEOS avec Claude, en gardant un historique repris d'une session à l'autre.
+
+| Élément | Rôle |
+|---|---|
+| skill `neos-story` | Story **courte** en anglais (≤ 120 lignes) : essentiels d'abord (Context, User story, UI details, AC sur une ligne, Open questions), puis section dev qui commence par le risque principal. L'investigation va dans `analysis.md`. Exemples dans `examples/`. |
+| `/nouvelle-story <titre ou clé Jira>` | Crée `stories/<KEY>-<slug>/story.md` + `notes.md` et propose la branche `story/<KEY>-…` |
+| `/reprendre <KEY>` | Recharge la story, ses notes et ses dépendances (`Depends on`) |
+| `/fin-story` | Clôture : Definition of Ready, décisions, commit, fusion dans `main` |
+| `CLAUDE.md` (projet) | Règles de travail : Claude détecte une fin de story ou un changement de sujet et **propose** l'action (jamais de commit/push sans accord) |
+
+Règles d'or : **les fichiers sont la mémoire, pas la conversation** · une session = une story · `main` = référentiel validé, une branche par story, fusionnée à la fin.
+
+Playbooks : `.claude/skills/neos-story/references/` (version agent) et `docs/playbooks/neos-product-ux-playbook.html` (version complète, à ouvrir dans un navigateur).
 
 ## Agents et modèles
 | Agent | Rôle | Modèle | Pourquoi |

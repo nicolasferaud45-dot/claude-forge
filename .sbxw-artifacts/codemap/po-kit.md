@@ -1,0 +1,29 @@
+# PO kit
+
+The product-owner kit lets a product owner write NEOS stories with Claude and resume them across sessions. It is installed only with `--po` (see [[install#PO flag]]) and is independent of the [[pipeline]]: it writes stories, not code. A ready story can then be handed to `/forge`.
+
+## Story skill
+
+`.claude/skills/neos-story/SKILL.md` writes a story in English, essentials first: Context, User story, UI details and Acceptance criteria, then additional context for developers and QA after a rule.
+
+The order is the PO's requirement: a reader who stops after part 1 must know what to build and how to check it. The template is `.claude/skills/neos-story/story-template.md`.
+
+## Short story, separate analysis
+
+A story targets 90 lines with a hard limit of 120; investigation goes to an `analysis.md` beside it.
+
+The PO found earlier stories too heavy: one ran to 700 lines mixing measurements, git archaeology and a migration plan with the requirement. The skill now moves evidence, inventories and long code blocks to the analysis file, keeps acceptance criteria to one line each (Given/When/Then only when the starting state matters), and opens the developer section with the main risk. Two stories at the target length sit in `.claude/skills/neos-story/examples/`.
+
+## Playbooks
+
+Two NEOS playbooks feed the skill, and each one wins on its own ground.
+
+The skill wins on story structure and file locations, the UX playbook on UI patterns for new components, and the story-and-mockup playbook on reproducing existing screen chrome from source tokens.
+
+`.claude/skills/neos-story/references/ux-playbook.md` is a condensed agent version of the HTML playbook in `docs/playbooks/`, which stays the human source of truth. The condensed file exists because the HTML is about 117 KB of markup and live components, far too expensive to load on every story.
+
+## Memory in files
+
+Conversation is disposable and files are the memory: each story has a `notes.md` beside it, `decisions/` holds validated rules, and `main` is the validated reference.
+
+One session handles one story. A story that depends on another lists it in its `Depends on` cell, and a new session reads the final version from `main` instead of carrying an old conversation. The project `CLAUDE.md` from `templates/po-project/CLAUDE.md` makes Claude propose the end-of-story and change-of-topic routines itself, because the user is new to Claude Code. It never commits, pushes or merges without approval.

@@ -10,9 +10,17 @@ Both give the same `/forge` usage. The fallback exists because some sandboxes mo
 
 ## No-fable flag
 
-`./install.sh --no-fable [project]` installs architect and judge on Opus at effort xhigh by rewriting their frontmatter with sed. It must be the first argument.
+`./install.sh --no-fable [project]` installs architect and judge on Opus at effort xhigh by rewriting their frontmatter with sed.
 
 Without the flag, Fable stays in the frontmatter and the runtime fallback in [[models#Fable fallback]] covers unavailability.
+
+## PO flag
+
+`--po` also installs the [[po-kit]]: the `neos-story` skill and the `/nouvelle-story`, `/reprendre` and `/fin-story` commands.
+
+On a project install it adds `CLAUDE.md`, `CONTEXT.md` and empty `stories/`, `decisions/` and `workflows/` folders, never overwriting a file that exists.
+
+Flags can come in any order. When skills are read-only, the skill becomes a command and its supporting files go to `.claude/neos-story/`, outside `commands/`, because every markdown file there would become a command. Its relative paths are rewritten to absolute ones.
 
 ## Token guard
 

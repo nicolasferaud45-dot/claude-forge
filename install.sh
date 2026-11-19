@@ -1,12 +1,24 @@
 #!/usr/bin/env bash
-# Usage: ./install.sh [--no-fable]            -> global install (~/.claude), all projects
-#        ./install.sh [--no-fable] <project>  -> project install (<project>/.claude)
+# Usage: ./install.sh [--no-fable] [--po]            -> global install (~/.claude), all projects
+#        ./install.sh [--no-fable] [--po] <project>  -> project install (<project>/.claude)
 # --no-fable: architect & judge installed on Opus (effort xhigh) for plans without Fable access.
-# Without it, /forge still falls back to Opus automatically at runtime if Fable is unavailable.
+#             Without it, /forge still falls back to Opus automatically at runtime if Fable is unavailable.
+# --po:       also install the product-owner kit: neos-story skill, /nouvelle-story, /reprendre,
+#             /fin-story; on a project install, also CLAUDE.md, CONTEXT.md and the stories/ layout
+#             (existing files are never overwritten).
 set -euo pipefail
-NO_FABLE=0; if [ "${1:-}" = "--no-fable" ]; then NO_FABLE=1; shift; fi
-SRC="$(cd "$(dirname "$0")" && pwd)/.claude"
-DEST="${1:+$1/.claude}"; DEST="${DEST:-$HOME/.claude}"
+NO_FABLE=0; PO=0; PROJECT=""
+for arg in "$@"; do
+  case "$arg" in
+    --no-fable) NO_FABLE=1 ;;
+    --po) PO=1 ;;
+    -*) echo "unknown option: $arg" >&2; exit 2 ;;
+    *) PROJECT="$arg" ;;
+  esac
+done
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+SRC="$ROOT/.claude"
+DEST="${PROJECT:+$PROJECT/.claude}"; DEST="${DEST:-$HOME/.claude}"
 mkdir -p "$DEST/agents"
 cp "$SRC"/agents/forge-*.md "$DEST/agents/"
 if [ "$NO_FABLE" = 1 ]; then
@@ -15,8 +27,11 @@ if [ "$NO_FABLE" = 1 ]; then
   done
   echo "--no-fable: architect & judge -> opus (xhigh)"
 fi
-# Orchestrator: as a skill if skills/ is writable, else as a slash command (same /forge usage)
-if mkdir -p "$DEST/skills/forge" 2>/dev/null && [ -w "$DEST/skills/forge" ]; then
+
+# Skills: as a skill if skills/ is writable, else as a slash command (same /<name> usage).
+skills_writable() { mkdir -p "$DEST/skills/$1" 2>/dev/null && [ -w "$DEST/skills/$1" ]; }
+
+if skills_writable forge; then
   cp "$SRC/skills/forge/SKILL.md" "$DEST/skills/forge/SKILL.md"
   echo "orchestrator -> $DEST/skills/forge/SKILL.md"
 else
@@ -24,8 +39,41 @@ else
   cp "$SRC/skills/forge/SKILL.md" "$DEST/commands/forge.md"
   echo "skills/ read-only -> orchestrator installed as command: $DEST/commands/forge.md"
 fi
+
+if [ "$PO" = 1 ]; then
+  mkdir -p "$DEST/commands"
+  if skills_writable neos-story; then
+    cp -R "$SRC/skills/neos-story/." "$DEST/skills/neos-story/"
+    echo "po: neos-story skill -> $DEST/skills/neos-story/"
+  else
+    # Command fallback: supporting files live outside commands/ (every .md there becomes a command),
+    # and the relative paths in the skill are rewritten to absolute ones.
+    KIT="$DEST/neos-story"
+    mkdir -p "$KIT"
+    cp -R "$SRC/skills/neos-story/." "$KIT/"
+    sed -e "s#\`references/#\`$KIT/references/#g" -e "s#story-template.md#$KIT/story-template.md#g" \
+      "$SRC/skills/neos-story/SKILL.md" > "$DEST/commands/neos-story.md"
+    echo "po: skills/ read-only -> neos-story installed as command: $DEST/commands/neos-story.md (files in $KIT)"
+  fi
+  cp "$SRC"/commands/nouvelle-story.md "$SRC"/commands/reprendre.md "$SRC"/commands/fin-story.md "$DEST/commands/"
+  echo "po: /nouvelle-story /reprendre /fin-story -> $DEST/commands/"
+  if [ -n "$PROJECT" ]; then
+    for f in CLAUDE.md CONTEXT.md; do
+      if [ ! -e "$PROJECT/$f" ]; then
+        cp "$ROOT/templates/po-project/$f" "$PROJECT/$f"; echo "po: $f -> $PROJECT/$f"
+      else
+        echo "po: $PROJECT/$f exists, left untouched — merge templates/po-project/$f by hand"
+      fi
+    done
+    for d in stories decisions workflows; do
+      mkdir -p "$PROJECT/$d"; [ -n "$(ls -A "$PROJECT/$d")" ] || touch "$PROJECT/$d/.gitkeep"
+    done
+    echo "po: stories/ decisions/ workflows/ ready in $PROJECT"
+  fi
+fi
+
 # Project install: keep agents out of token-heavy noise (and secrets). Never overwrite existing settings.
-if [ -n "${1:-}" ]; then
+if [ -n "$PROJECT" ]; then
   if [ ! -e "$DEST/settings.json" ]; then
     cat > "$DEST/settings.json" <<'JSON'
 {
@@ -46,3 +94,5 @@ JSON
   fi
 fi
 echo "forge installed in $DEST — run: claude, then /forge <your task>"
+[ "$PO" = 1 ] && echo "po kit ready — run: claude, then /nouvelle-story <title> or /reprendre <KEY>"
+exit 0
