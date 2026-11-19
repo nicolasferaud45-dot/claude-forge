@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>NEOS Product & UX Playbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500&display=swap" rel="stylesheet" />
+
+<!-- ============ DOCUMENT STYLES ============ -->
+<style>
+:root{
+  --bg:#fafaf9; --fg:#1c1917; --muted:#6b6560; --line:#e7e5e4; --card:#ffffff;
+  --accent:#1565c0; --accent-soft:#e3f2fd; --accent-fg:#ffffff;
+  --warn-bg:#fff4e5; --warn-fg:#8a4b00; --ok-bg:#e8f5e9; --ok-fg:#2e7d32;
+  --bad-bg:#fdecea; --bad-fg:#b71c1c; --code-bg:#f5f5f4;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#131211; --fg:#f1efec; --muted:#a8a29e; --line:#2e2b29; --card:#1c1a19;
+    --accent:#64b5f6; --accent-soft:#11263a; --accent-fg:#0b1a2a;
+    --warn-bg:#2d2007; --warn-fg:#ffcc80; --ok-bg:#12281a; --ok-fg:#81c784;
+    --bad-bg:#2c1413; --bad-fg:#ef9a9a; --code-bg:#1f1d1c;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131211; --fg:#f1efec; --muted:#a8a29e; --line:#2e2b29; --card:#1c1a19;
+  --accent:#64b5f6; --accent-soft:#11263a; --accent-fg:#0b1a2a;
+  --warn-bg:#2d2007; --warn-fg:#ffcc80; --ok-bg:#12281a; --ok-fg:#81c784;
+  --bad-bg:#2c1413; --bad-fg:#ef9a9a; --code-bg:#1f1d1c;
+}
+*{box-sizing:border-box}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 16px);scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.shell{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1320px;margin:0 auto}
+.side{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;height:100vh;overflow:auto;padding:28px 20px;border-right:1px solid var(--line)}
+.side .brand{font-weight:700;font-size:17px;margin:0 0 4px}
+.side .sub{color:var(--muted);font-size:13px;margin:0 0 22px}
+.side nav a{display:block;padding:6px 10px;margin:1px 0;border-radius:6px;color:var(--fg);text-decoration:none;font-size:14px}
+.side nav a:hover{background:var(--accent-soft)}
+.side nav a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.side nav .grp{margin:16px 10px 4px;color:var(--muted);font-size:12px;font-weight:600}
+.side nav a.sub2{padding-left:22px;font-size:13px;color:var(--muted)}
+.side nav a.sub2.active{color:var(--accent)}
+.theme-btn{margin-top:20px;background:none;border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:6px 10px;font-size:13px;cursor:pointer}
+
+main{padding:40px 48px 120px;min-width:0}
+.mobile-nav{display:none}
+section.part{margin-bottom:72px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:44px;line-height:1.1;margin:0 0 14px;letter-spacing:-.5px;font-weight:700}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:32px;line-height:1.2;margin:0 0 8px;letter-spacing:-.3px;padding-top:8px}
+h3{font-size:20px;margin:40px 0 8px;line-height:1.3}
+h4{font-size:16px;margin:24px 0 6px}
+p{max-width:72ch;margin:0 0 14px}
+ul,ol{max-width:72ch;padding-left:22px;margin:0 0 14px}
+li{margin:3px 0}
+.lede{font-size:19px;color:var(--muted);max-width:62ch}
+.part-intro{color:var(--muted);max-width:66ch;margin-bottom:22px}
+code{background:var(--code-bg);padding:1px 6px;border-radius:4px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:28px 0}
+.rules div{border-left:3px solid var(--accent);padding:2px 0 2px 14px}
+.rules b{display:block;font-size:16px}
+.rules span{color:var(--muted);font-size:14px}
+
+.who{width:100%;border-collapse:collapse;margin:12px 0 0;font-size:14px}
+.who td,.who th{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.who th{color:var(--muted);font-weight:600}
+
+.callout{background:var(--accent-soft);border-radius:8px;padding:14px 18px;margin:18px 0;max-width:72ch}
+.callout.warn{background:var(--warn-bg);color:var(--warn-fg)}
+.callout p:last-child{margin-bottom:0}
+.callout b{font-weight:700}
+
+.dt{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0 20px}
+.dt th{text-align:left;background:var(--accent-soft);padding:10px 12px;font-weight:600}
+.dt td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.dt-wrap{overflow-x:auto;max-width:100%}
+
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:900px}
+.check{list-style:none;padding:0}
+.check li{display:flex;gap:10px;align-items:flex-start;margin:6px 0}
+.check input{margin-top:5px}
+
+/* journeys */
+.journey{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:22px 24px;margin:18px 0}
+.journey h4{margin:0 0 4px;font-size:18px}
+.journey .goal{color:var(--muted);margin:0 0 14px;font-size:15px}
+.flow{list-style:none;display:flex;flex-wrap:wrap;gap:6px 0;padding:0;margin:0 0 12px;max-width:none}
+.flow li{margin:0;display:flex;align-items:center}
+.flow li span{background:var(--accent-soft);color:var(--fg);padding:5px 11px;border-radius:6px;font-size:13px}
+.flow li:not(:last-child)::after{content:"\2192";color:var(--muted);margin:0 8px}
+.flow.fail li span{background:var(--bad-bg);color:var(--bad-fg)}
+.flow-label{font-size:13px;font-weight:600;color:var(--muted);margin:10px 0 4px}
+.journey details{margin-top:8px}
+.journey summary{cursor:pointer;color:var(--accent);font-size:14px}
+.journey .rule{border-left:3px solid var(--accent);padding-left:12px;margin-top:12px;font-size:14px}
+
+/* numbered journey steps */
+.steps{list-style:none;counter-reset:s;padding:0;margin:0 0 12px;max-width:none}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px;margin:0}
+.steps li:last-child{border-bottom:0}
+.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.steps.fail li::before{background:var(--bad-bg);color:var(--bad-fg)}
+.journey.reserved{border-style:dashed;background:transparent}
+.journey.complete-example{border-color:var(--accent)}
+.badge{font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px;background:var(--accent-soft);color:var(--accent);margin-left:8px;vertical-align:middle}
+.icon-table .ms{font-family:"Material Symbols Outlined";font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;font-size:24px;line-height:1;display:inline-block;vertical-align:middle;font-weight:normal;font-style:normal;letter-spacing:normal;text-transform:none;white-space:nowrap;color:var(--accent)}
+.icon-table td:first-child{width:64px;text-align:center}
+.placeholder{color:var(--muted);font-style:italic}
+
+/* copy blocks */
+.copyblock{position:relative;margin:12px 0 22px;max-width:860px}
+.copyblock pre,.codebox pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:16px;overflow:auto;font-size:13px;line-height:1.5;margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;max-height:420px}
+.copy{position:absolute;top:8px;right:8px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer}
+.copy:hover{border-color:var(--accent);color:var(--accent)}
+.codebox{margin:10px 0 0;position:relative}
+.codebox summary{cursor:pointer;font-size:14px;color:var(--accent);padding:4px 0}
+.codebox .copy{top:36px}
+
+/* pattern wrapper */
+.pattern{margin:26px 0 44px;padding-top:6px}
+.pattern-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.pattern-head h3{margin:0}
+.tag{font-size:12px;background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:10px;font-weight:600}
+.use{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;max-width:900px;margin:10px 0 14px;font-size:14px}
+.use div b{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:2px}
+.canvas{border:1px solid var(--line);border-radius:12px;overflow-x:auto;background:#f5f7f9}
+.swatches{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+.sw{width:128px;font-size:12px}
+.sw i{display:block;height:44px;border-radius:8px;border:1px solid rgba(0,0,0,.1);margin-bottom:6px}
+.sw b{display:block;font-size:13px}
+.sw span{color:var(--muted)}
+.tree-steps{max-width:560px}
+.tree-steps .q{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:0}
+.tree-steps .a{display:flex;gap:10px;align-items:center;margin:4px 0 4px 18px;color:var(--muted);font-size:14px}
+.tree-steps .a b{color:var(--fg)}
+.tree-steps .end{background:var(--accent-soft)}
+.tree-steps .stop{background:var(--bad-bg);color:var(--bad-fg)}
+
+footer.doc-foot{border-top:1px solid var(--line);padding-top:24px;color:var(--muted);font-size:14px}
+
+@media (max-width: 900px){
+  .shell{display:block}
+  .side{display:none}
+  main{padding:24px 18px 80px}
+  h1{font-size:34px}
+  h2{font-size:26px}
+  .mobile-nav{display:flex;gap:8px;overflow-x:auto;padding:10px 18px;border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:50}
+  .mobile-nav a{white-space:nowrap;font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:16px;color:var(--fg);text-decoration:none}
+  .cols2,.use{grid-template-columns:1fr}
+}
+</style>
+
+<!-- ============ NEOS UI LIBRARY (copy this block into the app as the base stylesheet) ============ -->
+<style id="neos-css">
+.neos{
+  --blue:#1976d2; --blue-dark:#0d47a1; --header:#e3f2fd; --bg:#f5f7f9; --text:#1f1f1f;
+  --border:#e0e7ef; --row:#ffffff; --muted:#64748b;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color:var(--text); background:var(--bg); padding:20px; font-size:14px; line-height:1.4;
+  min-width:760px;
+}
+.neos *{box-sizing:border-box}
+.neos .material-symbols-outlined{font-family:"Material Symbols Outlined";font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;font-size:20px;line-height:1;display:inline-block;vertical-align:middle;font-weight:normal;font-style:normal;letter-spacing:normal;text-transform:none;white-space:nowrap}
+
+/* Section title + toolbar */
+.neos .section-title{margin:0;font-size:16px;font-weight:700;letter-spacing:.2px;text-transform:uppercase}
+.neos .count-badge{font-weight:400;font-size:12px;background:#e0e7ef;padding:2px 10px;border-radius:12px;margin-left:8px;text-transform:none}
+.neos .toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.neos .left-tools,.neos .right-actions{display:flex;align-items:center;gap:10px;min-height:44px}
+.neos .right-actions{gap:12px}
+
+/* Filter */
+.neos .filter-wrap{display:flex;align-items:center;gap:8px;position:relative}
+.neos .filter-input{background:#fff;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:14px;min-width:220px;height:44px;outline:0;font-family:inherit}
+.neos .filter-input:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(25,118,210,.15)}
+.neos .filter-icon{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;background:#fff;border:1px solid var(--border);color:var(--blue-dark);cursor:pointer;padding:0}
+.neos .filter-box{display:none;position:absolute;top:50px;left:0;background:#fff;border:1px solid var(--border);border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.15);padding:10px 14px;z-index:10;min-width:200px}
+.neos .filter-box.open{display:block}
+.neos .toggle{display:flex;align-items:center;gap:8px;cursor:pointer}
+.neos .toggle input{display:none}
+.neos .slider{width:28px;height:16px;background:#ccc;border-radius:8px;position:relative;transition:background .2s;flex:none}
+.neos .slider::before{content:"";position:absolute;width:12px;height:12px;background:#fff;border-radius:50%;top:2px;left:2px;transition:.2s}
+.neos .toggle input:checked + .slider{background:var(--blue)}
+.neos .toggle input:checked + .slider::before{transform:translateX(12px)}
+.neos .check-filters{display:flex;gap:15px;margin-left:12px}
+.neos .check-filters label{display:flex;align-items:center;gap:6px}
+
+/* Buttons */
+.neos .rect-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:0 14px;height:44px;font-size:15px;font-family:inherit;border-radius:8px;border:0;cursor:pointer;background:var(--blue);color:#fff;transition:background .15s}
+.neos .rect-btn:hover{background:var(--blue-dark)}
+.neos .rect-btn.secondary{background:#fff;color:var(--text);border:1px solid var(--border)}
+.neos .rect-btn.secondary:hover{background:#f1f5f9}
+.neos .icon-btn{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:var(--blue);color:#fff;cursor:pointer;padding:0}
+.neos .icon-btn:hover{background:var(--blue-dark)}
+.neos .row-btn{width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;padding:0}
+.neos .row-btn:hover{background:var(--blue-dark)}
+.neos .row-btn .material-symbols-outlined{font-size:18px}
+
+/* Card + table */
+.neos .card{background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 2px 10px rgba(16,24,40,.04);margin-bottom:28px}
+.neos table{width:100%;border-collapse:collapse}
+.neos thead th{background:var(--header);padding:14px 12px;font-weight:700;font-size:14px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap}
+.neos thead th:first-child{border-top-left-radius:11px}
+.neos thead th:last-child{border-top-right-radius:11px}
+.neos thead th.th-add-col{font-weight:400;width:56px;text-align:center}
+.neos tbody td{padding:14px 12px;background:var(--row);border-bottom:1px solid var(--border);vertical-align:middle}
+.neos tbody tr:last-child td{border-bottom:0}
+.neos tbody tr:last-child td:first-child{border-bottom-left-radius:11px}
+.neos tbody tr:last-child td:last-child{border-bottom-right-radius:11px}
+.neos th.th-actions,.neos td.td-actions{text-align:center;border-left:1px solid var(--border);white-space:nowrap;position:relative;width:96px}
+.neos .row-actions{display:inline-flex;gap:8px;align-items:center;justify-content:center}
+.neos .ellipsis{cursor:pointer;font-size:24px;opacity:.9;border:0;background:none;padding:2px;border-radius:50%;color:inherit}
+.neos .ellipsis:hover{opacity:1;color:var(--blue)}
+.neos .dropdown-menu{display:none;position:absolute;right:10px;top:42px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18);border-radius:8px;overflow:hidden;z-index:20;min-width:170px;text-align:left}
+.neos .dropdown-menu.open{display:block}
+.neos .dropdown-menu button{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:9px 12px;cursor:pointer;font-size:13px;font-family:inherit;color:#333;text-align:left}
+.neos .dropdown-menu button:hover{background:#f5f5f5}
+.neos .dropdown-menu button.danger{color:#d32f2f}
+.neos tr.clickable{cursor:pointer}
+.neos tr.clickable:hover td{background:#f8fafc}
+
+/* Statuses */
+.neos .status{display:inline-block;padding:3px 10px;border-radius:12px;font-weight:500;font-size:12px;white-space:nowrap}
+.neos .status.requested{background:#e3f2fd;color:#1565c0}
+.neos .status.complete,.neos .status.synchronized{background:#e8f5e9;color:#2e7d32}
+.neos .status.sent{background:#d0f0d0;color:#1b5e20}
+.neos .status.pending{background:#fff4d6;color:#8a5a00}
+.neos .status.failed{background:#fdecea;color:#b71c1c}
+.neos .status.neutral{background:#eceff1;color:#455a64}
+.neos .row-warning td:first-child{box-shadow:inset 4px 0 0 #f57c00}
+.neos .row-success td:first-child{box-shadow:inset 4px 0 0 #388e3c}
+.neos .row-error td:first-child{box-shadow:inset 4px 0 0 #d32f2f}
+.neos .icon-warn{color:#f57c00;font-variation-settings:'FILL' 1}
+.neos .icon-ok{color:#388e3c}
+.neos .icon-err{color:#d32f2f;font-variation-settings:'FILL' 1}
+
+/* Inline edit */
+.neos .editable-table input{width:100%;padding:6px 8px;border:1px solid transparent;border-radius:6px;font-size:14px;background:transparent;font-family:inherit;color:inherit;transition:all .15s}
+.neos .editable-table tr:hover input{border-color:#cbd5e1;background:rgba(255,255,255,.8)}
+.neos .editable-table input:focus{border-color:var(--blue);background:#fff;outline:none;box-shadow:0 0 0 2px rgba(25,118,210,.15)}
+.neos .time-cell-wrap{display:flex;align-items:center;gap:4px}
+.neos .time-cell-wrap .material-symbols-outlined{font-size:18px;color:#94a3b8}
+
+/* Locked */
+.neos .row-locked td{background:#fcfcfc;color:var(--muted)}
+.neos .lock-icon{font-size:16px;color:#94a3b8}
+
+/* Fold-out */
+.neos .expand-btn{background:none;border:0;cursor:pointer;padding:0;color:var(--muted);transition:transform .15s}
+.neos .expand-btn.open{transform:rotate(90deg)}
+.neos tr.fold-row td{background:#f8fafc;padding:14px 12px 14px 56px}
+.neos tr.fold-row[hidden]{display:none}
+.neos .fold-panel{background:#fff;border:1px solid var(--border);border-radius:8px;padding:12px 16px;max-width:520px}
+.neos .fold-panel b{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+
+/* Tree */
+.neos .node-cell{display:flex;align-items:center;gap:6px}
+.neos .expand-icon{cursor:pointer;color:var(--muted);font-size:20px;user-select:none}
+.neos .expand-icon:hover{color:var(--blue)}
+.neos .type-icon{font-size:18px;color:var(--blue-dark)}
+.neos tr.level-2 .node-cell{padding-left:26px}
+.neos tr.level-3 .node-cell{padding-left:52px}
+.neos tr.selected td{background:#e8f0fe}
+
+/* Linked tables */
+.neos .linked-group{background:#f0f8ff;padding:20px;border-radius:12px}
+.neos .linked-group .card:last-child{margin-bottom:0}
+.neos .linked-group .section-title{margin-bottom:12px}
+.neos .linked-group .toolbar + .card{margin-top:0}
+
+/* Alerts */
+.neos .alert{display:flex;align-items:flex-start;gap:10px;border-radius:8px;padding:10px 14px;font-size:13px;margin:0 0 10px}
+.neos .alert .material-symbols-outlined{font-size:20px;flex:none}
+.neos .alert .alert-body{flex:1}
+.neos .alert .alert-action{background:none;border:0;color:inherit;font-weight:700;font-size:13px;cursor:pointer;text-decoration:underline;padding:0;font-family:inherit}
+.neos .alert.info{background:#e3f2fd;color:#0d47a1}
+.neos .alert.success{background:#e8f5e9;color:#2e7d32}
+.neos .alert.warning{background:#fff4e5;color:#8a4b00}
+.neos .alert.error{background:#fdecea;color:#b71c1c}
+.neos .alert[hidden]{display:none}
+
+/* Forms + modal */
+.neos .field{margin-bottom:16px}
+.neos .field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px;text-transform:uppercase}
+.neos .field input,.neos .field select{width:100%;padding:10px;border:1px solid var(--border);border-radius:6px;font-size:14px;font-family:inherit;background:#fff}
+.neos .field input:focus,.neos .field select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 2px rgba(25,118,210,.15)}
+.neos .field .help{font-size:12px;color:var(--muted);margin-top:4px}
+.neos .field.invalid input{border-color:#d32f2f}
+.neos .field.invalid .help{color:#d32f2f}
+.neos .field.readonly input{background:#f1f5f9;color:var(--muted)}
+.neos .modal-stage{position:relative;min-height:380px}
+.neos .modal-overlay{display:none;position:absolute;inset:0;background:rgba(0,0,0,.4);z-index:30;align-items:center;justify-content:center;border-radius:12px}
+.neos .modal-overlay.open{display:flex}
+.neos .modal{background:#fff;width:400px;max-width:92%;padding:24px;border-radius:12px;box-shadow:0 20px 25px -5px rgba(0,0,0,.15)}
+.neos .modal h4{margin:0 0 20px;font-size:18px}
+.neos .modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:24px}
+.neos .form-panel{background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px 24px;max-width:480px}
+.neos .demo-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:16px}
+.neos .tip{color:var(--muted);font-size:12px;margin:0 0 6px}
+</style>
+</head>
+<body>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#start">Start</a><a href="#s01">01 Features</a><a href="#s02">02 QA &amp; tickets</a><a href="#s03">03 UI language</a><a href="#s04">04 Icons</a><a href="#s05">05 Principles</a><a href="#s06">06 Energy</a><a href="#s07">07 Personas</a><a href="#s08">08 Checklist</a><a href="#s09">09 Playwright</a>
+</div>
+
+<div class="shell">
+<aside class="side">
+  <p class="brand">NEOS Playbook</p>
+  <p class="sub">Product &amp; UX reference</p>
+  <nav id="sideNav">
+    <a href="#start">Start here</a>
+    <div class="grp">Reference</div>
+    <a href="#s01">01 How we define features</a>
+    <a class="sub2" href="#journeys">The five journeys</a>
+    <a class="sub2" href="#journey-rule">Name your journey</a>
+    <a class="sub2" href="#labels">Ticket labels</a>
+    <a class="sub2" href="#story">Story template</a>
+    <a class="sub2" href="#scope">Scope &amp; future consideration</a>
+    <a class="sub2" href="#ready">Ready &amp; Done</a>
+    <a href="#s02">02 QA, tests &amp; tickets</a>
+    <a class="sub2" href="#tickets">Bugs &amp; stories</a>
+    <a class="sub2" href="#handover">QA handover</a>
+    <a class="sub2" href="#api-tests">API testing (Bruno)</a>
+    <a href="#s03">03 NEOS UI language</a>
+    <a class="sub2" href="#baseline">Baseline decisions</a>
+    <a class="sub2" href="#chooser">Pattern chooser</a>
+    <a class="sub2" href="#tokens">Colours &amp; buttons</a>
+    <a class="sub2" href="#tables">Tables A to I</a>
+    <a class="sub2" href="#statuses">Statuses</a>
+    <a class="sub2" href="#alerts">Alerts</a>
+    <a class="sub2" href="#forms">Forms &amp; modals</a>
+    <a class="sub2" href="#custom">Custom tables</a>
+    <a href="#s04">04 Iconography</a>
+    <a href="#s05">05 UX principles</a>
+    <a href="#s06">06 Energy efficiency</a>
+    <a href="#s07">07 Personas &amp; roles</a>
+    <a href="#s08">08 New pattern checklist</a>
+    <a href="#s09">09 Test automation (Playwright)</a>
+    <a class="sub2" href="#pw-env">Environments &amp; pipeline</a>
+    <a class="sub2" href="#pw-gitlab">Run on GitLab</a>
+    <a class="sub2" href="#pw-commands">Commands</a>
+    <a class="sub2" href="#pw-locators">Locators</a>
+    <a class="sub2" href="#pw-testid">Requesting data-testid</a>
+    <a class="sub2" href="#pw-guides">Related guides</a>
+  </nav>
+  <button class="theme-btn" id="themeBtn" type="button">Toggle light / dark</button>
+</aside>
+
+<main>
+
+<!-- ================= START ================= -->
+<section class="part" id="start">
+  <h1>NEOS Product &amp; UX Playbook</h1>
+  <p class="lede">How we define, scope and build a NEOS feature when there is no UX designer in the room. It captures the reasoning behind the current UI, with a reusable component library, so the next feature feels familiar to someone who already knows NEOS.</p>
+
+  <div class="rules">
+    <div><b>Five journeys</b><span>Every story names its journey and steps (one slot is reserved for a sixth).</span></div>
+    <div><b>Reuse before invent</b><span>A new requirement is not a new UI pattern.</span></div>
+    <div><b>Happy path first</b><span>Edge cases come after the main flow is clear.</span></div>
+    <div><b>Custom is the exception</b><span>And it has to be justified in writing.</span></div>
+  </div>
+
+  <h3>Who reads what</h3>
+  <div class="dt-wrap"><table class="who">
+    <tr><th>If you are</th><th>Start with</th><th>Then</th></tr>
+    <tr><td>Product owner</td><td>01 How we define features</td><td>08 before accepting any "new" UI</td></tr>
+    <tr><td>Developer</td><td>03 NEOS UI language</td><td>08 before building anything not in the library</td></tr>
+    <tr><td>QA</td><td>02 QA, tests &amp; tickets</td><td>09 for Playwright, and 01 for the acceptance criteria you test against</td></tr>
+  </table></div>
+
+  <div class="callout">
+    <p><b>The aim is not to stop new functionality.</b> It is to stop every new requirement from becoming a new screen, workflow, table pattern, button type or interaction model.</p>
+  </div>
+
+  <h3 id="guides">Related guides</h3>
+  <p>This playbook works alongside the existing QA guides.</p>
+  <ul>
+    <li><a href="https://workspace.eurovisionservices.com/spaces/BSIP/pages/416417201/NEOS+-+QA+Test+Automation+Users" target="_blank" rel="noopener">NEOS - QA Test Automation Users</a></li>
+    <li><a href="https://workspace.eurovisionservices.com/spaces/BSIP/pages/416418102/NEOS+-+QA+Test+Plan" target="_blank" rel="noopener">NEOS - QA Test Plan</a></li>
+    <li><a href="https://workspace.eurovisionservices.com/spaces/BSIP/pages/441420877/NEOS-+QA+Best+Practices+for+UI+UX+Design+in+NEOSWEB" target="_blank" rel="noopener">NEOS - QA Best Practices for UI/UX Design in NEOSWEB</a></li>
+  </ul>
+
+  <h3 id="jira">Using this playbook in Jira</h3>
+  <p>Every ticket links to this page and answers one question: <b>UX Playbook consulted? Yes / No.</b> Each section has its own address, so you can link straight to the part that matters (for example <code>#chooser</code> for the pattern chooser, or <code>#s02</code> for the bug template).</p>
+  <div class="copyblock"><button class="copy" type="button">Copy for Jira</button><pre>UX Playbook consulted?  Yes / No
+Playbook: {{LINK}}
+Journey: J_ , steps _-_
+UI pattern: A-I / custom (justified) / no UI change
+Labels: ui-change / backend-logic / api-change</pre></div>
+</section>
+
+<!-- ================= 01 ================= -->
+<section class="part" id="s01">
+  <h2>01 How we define features</h2>
+  <p class="part-intro">A feature is ready to build when we can describe its happy path in a few steps and say which existing journey it belongs to.</p>
+
+  <h3 id="journeys">The critical journeys</h3>
+  <p>Each journey is a numbered sequence of steps. NEOS is designed around a small number of stable end-to-end journeys. Individual stories normally map to one of them. A new feature should <b>not</b> automatically create a new journey.</p>
+  <p>If a story does not map, decide first whether it (a) belongs in an existing journey, (b) is a supporting capability rather than a journey, or (c) genuinely needs a new journey. Option (c) should be rare. NEOS has <b>five defined journeys and one reserved slot</b>. Six is the maximum for the whole application.</p>
+  <div id="journeyList"></div>
+
+  <h3 id="journey-rule">Every story names its journey and steps</h3>
+  <p>Every story and ticket states which journey it belongs to and which numbered step(s) it changes. Where it helps, add a short numbered user flow for the change. This is how we check that a feature fits an existing journey before development starts.</p>
+  <div class="copyblock"><button class="copy" type="button">Copy</button><pre>Journey: Journey 1 (Create & manage a transmission, send synopsis)
+Steps affected: 4-5 (Configure Destinations, Configure Technical Requirements)
+User flow:
+1. Operator opens the Transmission
+2. Operator selects Destinations
+3. Operator adds a destination with System = POP SRT Connect
+4. Operator saves
+5. System shows the Technical Requirement for the destination</pre></div>
+
+  <h3 id="labels">Ticket labels</h3>
+  <p>Every ticket is labelled with the kind of change it contains. A ticket can carry more than one label (for example a UI change that also needs an API change). The labels tell QA what to test and what handover material to expect.</p>
+  <div class="dt-wrap"><table class="dt">
+    <tr><th>Label (suggested name)</th><th>Meaning</th><th>QA should expect</th></tr>
+    <tr><td><code>ui-change</code></td><td>Something the user sees or interacts with changes.</td><td>The UI pattern used (A to I), where to find the screen, steps to reach it.</td></tr>
+    <tr><td><code>backend-logic</code></td><td>Business logic changes, with no change to an API contract.</td><td>Test data and the scenarios that exercise the rules.</td></tr>
+    <tr><td><code>api-change</code></td><td>An endpoint, request or response changes.</td><td>Example requests and responses. See "API testing" in section 02.</td></tr>
+  </table></div>
+  <p>Use two or all three labels when the ticket contains both kinds of change. A ticket with no label is not ready.</p>
+
+  <h3 id="story">User story template</h3>
+  <p>Every story uses the same structure. Copy this into the backlog item.</p>
+  <div class="copyblock"><button class="copy" type="button">Copy</button><pre>## User story
+As a [persona]
+I want to [action]
+So that [business / user outcome]
+
+## Journey
+Primary journey: [J1 Transmission + Synopsis | J2 Video path | J3 SRT Connect | J4 Resource allocation | J5 Order to delivery + EVC View | J6 reserved]
+Steps affected: [e.g. 4-5]
+User flow (numbered, short):
+1.
+2.
+3.
+
+## Persona
+[Persona from Playbook 07]
+
+## Labels
+[ui-change | backend-logic | api-change] (one or more)
+
+## UX Playbook consulted?
+Yes / No   Link: [playbook link]
+
+## Problem
+What is the user struggling with today?
+
+## Happy path
+Step 1 -> Step 2 -> Step 3 -> Expected outcome
+
+## Scenarios
+- Success:
+- Failure / conflict:
+- Cancel / do not save:
+
+## Acceptance criteria (short, observable, no implementation detail)
+- User can ...
+- System shows ...
+- Changes are not committed until Save ...
+- Existing behaviour remains unchanged ...
+
+## UI pattern
+Existing pattern used (Playbook 03): [A-I / form / modal / alert]
+If custom: why the existing pattern cannot work, what is different, what stays standard.
+
+## Scope
+In scope:
+-
+Out of scope:
+-
+
+## Future consideration
+Ideas raised that do not support this story's outcome (not built now):
+-
+
+## Test cases (add as a Jira comment, see Playbook 02)
+TC01 ...
+TC02 ...
+
+## QA handover (from development and PO)
+Test data:
+API requests / collection (if api-change):
+Where to find it / how to reach it:</pre></div>
+
+  <h3>Scenarios and acceptance criteria</h3>
+  <p>Keep the happy path to a few steps. Define failure, cancel and conflict scenarios <i>after</i> the happy path is clear, so they do not bury it. Acceptance criteria describe behaviour a user or tester can observe.</p>
+  <div class="cols2">
+    <div>
+      <h4>Good</h4>
+      <ul>
+        <li>SRT Capacity shows one row per network period.</li>
+        <li>User can enter Requested capacity.</li>
+        <li>Allocated capacity is read-only.</li>
+        <li>Changes are not committed until Save.</li>
+        <li>Save allocates available services.</li>
+        <li>Allocation problems are shown to the user.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Avoid (implementation decisions)</h4>
+      <ul>
+        <li>Create a new <code>SRTCapacityAllocationComponent</code>.</li>
+        <li>Add a new Redux state structure.</li>
+        <li>Create a new API abstraction.</li>
+        <li>Implement a custom table component.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 id="scope">Scope and future consideration</h3>
+  <p>Every story states what is <b>in scope</b> (needed for the journey) and what is <b>out of scope</b> (deliberately not built). Anything raised during refinement or development that does not directly support the story outcome goes into <b>Future consideration</b>, not into the current story.</p>
+
+  <h4>Scope discipline: five questions</h4>
+  <ol>
+    <li>What problem does it solve?</li>
+    <li>Who needs it?</li>
+    <li>Is it necessary to achieve the story outcome?</li>
+    <li>What existing behaviour or complexity does it introduce?</li>
+    <li>Can it be handled as a separate story?</li>
+  </ol>
+  <p>If it does not directly support the story outcome, move it to Future consideration rather than expanding the story.</p>
+
+  <h4>Where new requirements go</h4>
+  <div class="dt-wrap"><table class="dt">
+    <tr><th>Type</th><th>What we do</th></tr>
+    <tr><td>Required for the happy path</td><td>Include in the current story.</td></tr>
+    <tr><td>Required for correctness or safety</td><td>Include, or raise a linked story / bug depending on context.</td></tr>
+    <tr><td>Important but independent</td><td>Separate backlog item.</td></tr>
+    <tr><td>Nice to have</td><td>Backlog, for prioritisation.</td></tr>
+    <tr><td>New idea / future enhancement</td><td>Future consideration. Do not add to current scope.</td></tr>
+  </table></div>
+
+  <h4>Scope check before development</h4>
+  <p>If these cannot be answered, the story is probably not ready.</p>
+  <div class="dt-wrap"><table class="dt">
+    <tr><th>Question</th><th>Answer</th></tr>
+    <tr><td>Which user journey does this support?</td><td></td></tr>
+    <tr><td>What user problem are we solving?</td><td></td></tr>
+    <tr><td>What is the happy path?</td><td></td></tr>
+    <tr><td>Which existing screen supports this?</td><td></td></tr>
+    <tr><td>Which existing UI pattern can we reuse?</td><td></td></tr>
+    <tr><td>What is explicitly out of scope?</td><td></td></tr>
+    <tr><td>What is the minimum functionality required?</td><td></td></tr>
+    <tr><td>What happens on success?</td><td></td></tr>
+    <tr><td>What happens on failure?</td><td></td></tr>
+    <tr><td>What existing functionality must remain unchanged?</td><td></td></tr>
+  </table></div>
+
+  <h3 id="ready">Definition of Ready and Done</h3>
+  <div class="cols2">
+    <div>
+      <h4>Ready for development</h4>
+      <ul class="check">
+        <li><input type="checkbox" id="r1"><label for="r1">Persona identified</label></li>
+        <li><input type="checkbox" id="r2"><label for="r2">User problem understood</label></li>
+        <li><input type="checkbox" id="r3"><label for="r3">Standard story format</label></li>
+        <li><input type="checkbox" id="r4"><label for="r4">One of the five journeys identified</label></li>
+        <li><input type="checkbox" id="r5"><label for="r5">Happy path documented</label></li>
+        <li><input type="checkbox" id="r6"><label for="r6">Acceptance criteria written</label></li>
+        <li><input type="checkbox" id="r7"><label for="r7">Out of scope understood</label></li>
+        <li><input type="checkbox" id="r8"><label for="r8">Existing UI patterns considered</label></li>
+        <li><input type="checkbox" id="r9"><label for="r9">Any custom UI has a written reason</label></li>
+        <li><input type="checkbox" id="r10"><label for="r10">Key error / edge scenarios understood</label></li>
+        <li><input type="checkbox" id="r11"><label for="r11">QA can identify the main test scenarios</label></li>
+        <li><input type="checkbox" id="r12"><label for="r12">Journey and step(s) named, with a short user flow</label></li>
+        <li><input type="checkbox" id="r13"><label for="r13">Labelled: ui-change, backend-logic and / or api-change</label></li>
+        <li><input type="checkbox" id="r14"><label for="r14">A few test cases added as a Jira comment</label></li>
+        <li><input type="checkbox" id="r15"><label for="r15">QA handover tips ready (test data, API requests)</label></li>
+        <li><input type="checkbox" id="r16"><label for="r16">"UX Playbook consulted?" answered</label></li>
+        <li><input type="checkbox" id="r17"><label for="r17">Bugs only: steps, expected, actual, environment and test data</label></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Done</h4>
+      <ul class="check">
+        <li><input type="checkbox" id="d1"><label for="d1">Happy path works end to end</label></li>
+        <li><input type="checkbox" id="d2"><label for="d2">Acceptance criteria satisfied</label></li>
+        <li><input type="checkbox" id="d3"><label for="d3">Existing journey remains intact</label></li>
+        <li><input type="checkbox" id="d4"><label for="d4">Existing functionality unchanged</label></li>
+        <li><input type="checkbox" id="d5"><label for="d5">UI uses an existing pattern, or the custom one is justified</label></li>
+        <li><input type="checkbox" id="d6"><label for="d6">Important error states handled</label></li>
+        <li><input type="checkbox" id="d7"><label for="d7">Clear feedback on success and failure</label></li>
+        <li><input type="checkbox" id="d8"><label for="d8">QA test cases pass</label></li>
+        <li><input type="checkbox" id="d9"><label for="d9">No unapproved scope added</label></li>
+        <li><input type="checkbox" id="d10"><label for="d10">Tested by someone other than the ticket creator (unless a dedicated QA)</label></li>
+        <li><input type="checkbox" id="d11"><label for="d11">API changes: Bruno tests written and pushed to the repository</label></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 ================= -->
+<section class="part" id="s02">
+  <h2>02 QA, test cases &amp; ticket quality</h2>
+  <p class="part-intro">A ticket must be testable before development starts. Stories carry a few acceptance criteria and test cases, bugs carry everything needed to reproduce them, and QA gets what they need to test. This is not the full QA suite.</p>
+
+  <div class="dt-wrap"><table class="dt">
+    <tr><th>#</th><th>Scenario</th><th>Expected result</th><th>Pass</th><th>Fail</th></tr>
+    <tr><td>TC01</td><td>Complete happy path</td><td>Feature completes successfully</td><td>&#9744;</td><td>&#9744;</td></tr>
+    <tr><td>TC02</td><td>User changes a required value</td><td>Value is saved correctly</td><td>&#9744;</td><td>&#9744;</td></tr>
+    <tr><td>TC03</td><td>User cancels / does not save</td><td>No unintended change is committed</td><td>&#9744;</td><td>&#9744;</td></tr>
+    <tr><td>TC04</td><td>Invalid input</td><td>User receives clear validation</td><td>&#9744;</td><td>&#9744;</td></tr>
+    <tr><td>TC05</td><td>Insufficient capacity / business conflict</td><td>System handles it and explains the result</td><td>&#9744;</td><td>&#9744;</td></tr>
+    <tr><td>TC06</td><td>Existing functionality</td><td>Existing workflow remains unchanged</td><td>&#9744;</td><td>&#9744;</td></tr>
+  </table></div>
+
+  <p>Add rows only where the feature has real complexity (permissions, concurrent users, partial allocation, API failure). Name tests by what the user does, not by component.</p>
+
+  <div class="copyblock"><button class="copy" type="button">Copy as markdown</button><pre>| # | Scenario | Expected result | Pass | Fail |
+|---|---|---|:---:|:---:|
+| TC01 | Complete happy path | Feature completes successfully | [ ] | [ ] |
+| TC02 | User changes required value | Value is saved correctly | [ ] | [ ] |
+| TC03 | User cancels / does not save | No unintended change is committed | [ ] | [ ] |
+| TC04 | Invalid input | User receives clear validation | [ ] | [ ] |
+| TC05 | Insufficient capacity / business conflict | System handles condition and explains result | [ ] | [ ] |
+| TC06 | Existing functionality | Existing workflow remains unchanged | [ ] | [ ] |</pre></div>
+
+  <h3 id="tickets">What a ticket needs before development</h3>
+  <h4>Bugs</h4>
+  <p>A bug does not enter development until it contains all of this.</p>
+  <div class="dt-wrap"><table class="dt">
+    <tr><th>Item</th><th>What to include</th></tr>
+    <tr><td>Steps to reproduce</td><td>Numbered, starting from a known state.</td></tr>
+    <tr><td>Expected result</td><td>What should happen.</td></tr>
+    <tr><td>Actual result</td><td>What happens instead (add screenshots or logs where they help).</td></tr>
+    <tr><td>Test environment</td><td>Environment, version / build, and browser if it is a UI issue.</td></tr>
+    <tr><td>Relevant test data</td><td>The records, IDs, accounts or payloads needed to reproduce it, as required.</td></tr>
+  </table></div>
+  <div class="copyblock"><button class="copy" type="button">Copy bug template</button><pre>## Steps to reproduce
+1.
+2.
+3.
+
+## Expected result
+
+## Actual result
+
+## Test environment
+Environment / version:
+Browser (if UI):
+
+## Relevant test data (as required)
+
+## Labels
+[ui-change | backend-logic | api-change]
+
+## UX Playbook consulted?  Yes / No</pre></div>
+
+  <h4>Stories</h4>
+  <p>A story needs a few bullets of acceptance criteria and, preferably, a few test cases added as a comment in Jira (use the table above). Development and the product owner then give QA what they need to test it (see the next section).</p>
+
+  <h3 id="handover">QA handover</h3>
+  <p>Development and the product owner provide QA with tips to test the ticket. What is needed depends on the labels.</p>
+  <div class="dt-wrap"><table class="dt">
+    <tr><th>Label</th><th>Hand over</th></tr>
+    <tr><td><code>ui-change</code></td><td>Where to find the screen and how to reach it, the pattern used, any permission or role needed.</td></tr>
+    <tr><td><code>backend-logic</code></td><td>Test data, the business rules, and the scenarios that exercise them.</td></tr>
+    <tr><td><code>api-change</code></td><td>The requests (collection, curl or similar) with example request and response, authentication notes, and test data.</td></tr>
+    <tr><td>All tickets</td><td>Known limitations, what is out of scope, and anything that needs configuring first.</td></tr>
+  </table></div>
+
+  <h3 id="independence">Who tests a ticket</h3>
+  <p>The person testing a ticket cannot be the person who created it, unless the creator is a dedicated QA.</p>
+
+  <h3 id="api-tests">API testing</h3>
+  <p>For API changes, the requests are given to QA, who write the tests in Bruno.</p>
+  <ol class="steps">
+    <li>Development adds the requests to the ticket (collection, curl or similar), with example requests and responses and any authentication notes.</li>
+    <li>QA writes the tests in Bruno.</li>
+    <li>QA pushes the tests to the team test repository (Bitbucket or GitLab).</li>
+    <li>The ticket is done only after the tests are in the repository.</li>
+  </ol>
+  <p>Browser tests are written in Playwright. See section 09.</p>
+</section>
+
+<!-- ================= 03 ================= -->
+<section class="part" id="s03">
+  <h2>03 NEOS UI language</h2>
+  <p class="part-intro">This is the UI baseline, taken from the current application and tidied into one set of rules. Everything below is a live component. Use <b>View HTML</b> to copy it, and copy the base stylesheet once.</p>
+
+  <div class="callout">
+    <p><b>How developers use this section.</b> Find your need in the Pattern chooser, copy the pattern, change the columns and data. Do not change the structure, spacing, colours or interaction. If you think you need to, go to section 08 first.</p>
+  </div>
+
+  <h4>Base stylesheet</h4>
+  <p>All components share this stylesheet (scoped to <code>.neos</code> here; drop the scope when moving it into the app). Behaviour in the demos is illustrative: wire it into the real framework, but keep the visuals and interaction the same.</p>
+  <div class="copyblock"><button class="copy" type="button" data-source="neos-css">Copy base stylesheet</button><pre id="cssPreview" style="max-height:180px">Loading...</pre></div>
+
+  <h3 id="baseline">Baseline decisions</h3>
+  <p>The current mockups contain small inconsistencies. This playbook settles them as follows. These are proposed rules, so confirm with the product owner before they are treated as final.</p>
+  <div class="dt-wrap"><table class="dt">
+    <tr><th>Topic</th><th>Rule</th><th>Replaces</th></tr>
+    <tr><td>Toolbar</td><td>Title and filter on the left. On the right, in this order: icon utilities, <b>Bulk Actions</b> (secondary, outlined), <b>Add New</b> (primary, filled).</td><td>Bulk Actions appearing filled in some tables and outlined in others.</td></tr>
+    <tr><td>Row actions</td><td>Up to two obvious actions: circular icon buttons. Three or more: the <code>&#8943;</code> menu. Never mix both styles in one table. Destructive items are red and last in the menu.</td><td>Three different action styles across tables.</td></tr>
+    <tr><td>Icon button colour</td><td>All icon buttons use the standard blue.</td><td>The indigo edit button on Origin.</td></tr>
+    <tr><td>Inline edit</td><td>One style: Pattern D (status icon column, coloured left edge, standard light-blue header).</td><td>The second variant with a separate colour-bar cell and grey header.</td></tr>
+    <tr><td>Status</td><td>Pills for lifecycle status. Icon plus left edge for row validity. Colour is never the only signal.</td><td>Mixed ad hoc treatments.</td></tr>
+    <tr><td>Column order</td><td>Column chooser (or lock) first, then identity / description, then context, then status, then actions last.</td><td>Origin and Destinations ordering Notes and Organisation differently.</td></tr>
+    <tr><td>Double-click</td><td>Always has a non-pointer equivalent: Enter on a focused row, or Edit in the row menu.</td><td>Double-click as the only way in.</td></tr>
+    <tr><td>Section titles</td><td>Uppercase 16px bold. A row-count badge is used only where the list is long enough to need it.</td><td>Mixed title sizes and styles.</td></tr>
+  </table></div>
+
+  <h3 id="chooser">Pattern chooser</h3>
+  <p>Start from what the user needs to do.</p>
+  <div class="dt-wrap"><table class="dt">
+    <tr><th>The user needs to...</th><th>Use</th></tr>
+    <tr><td>See a short list and do one or two things per row</td><td><b>A</b> Simple table, with <b>C</b> icon actions</td></tr>
+    <tr><td>Find records and act on several of them</td><td><b>B</b> Filter + Bulk Actions + Add New</td></tr>
+    <tr><td>Edit many values quickly, row by row</td><td><b>D</b> Inline edit</td></tr>
+    <tr><td>Edit a row that has many related fields</td><td><b>E</b> Double-click + modal</td></tr>
+    <tr><td>See extra detail for a row occasionally</td><td><b>F</b> Fold-out row</td></tr>
+    <tr><td>Work with a record that cannot be deleted</td><td><b>G</b> Locked record</td></tr>
+    <tr><td>Browse parent / child data</td><td><b>H</b> Tree table</td></tr>
+    <tr><td>See two related tables on one screen</td><td><b>I</b> Linked tables</td></tr>
+    <tr><td>None of the above fit</td><td>Custom table, with a written justification (see below)</td></tr>
+  </table></div>
+
+  <h3 id="tokens">Colours and buttons</h3>
+  <div class="swatches">
+    <div class="sw"><i style="background:#1976d2"></i><b>Blue</b><span>#1976d2 primary</span></div>
+    <div class="sw"><i style="background:#0d47a1"></i><b>Blue dark</b><span>#0d47a1 hover</span></div>
+    <div class="sw"><i style="background:#e3f2fd"></i><b>Header</b><span>#e3f2fd table head</span></div>
+    <div class="sw"><i style="background:#f5f7f9"></i><b>Background</b><span>#f5f7f9 page</span></div>
+    <div class="sw"><i style="background:#e0e7ef"></i><b>Border</b><span>#e0e7ef</span></div>
+    <div class="sw"><i style="background:#2e7d32"></i><b>Success</b><span>#2e7d32</span></div>
+    <div class="sw"><i style="background:#f57c00"></i><b>Warning</b><span>#f57c00</span></div>
+    <div class="sw"><i style="background:#d32f2f"></i><b>Error</b><span>#d32f2f</span></div>
+  </div>
+
+  <div class="pattern">
+    <div class="pattern-head"><h3>Buttons</h3><span class="tag">Only four kinds</span></div>
+    <div class="use">
+      <div><b>Use for</b>Primary action (Add New), secondary action (Bulk Actions, Cancel), icon utility (Export, Upload), row action (edit, delete).</div>
+      <div><b>Do not</b>Add a fifth button style, a new colour, or text links styled as buttons.</div>
+    </div>
+    <div class="canvas"><div class="neos demo">
+      <div class="demo-row">
+        <button class="rect-btn" type="button">Add New <span class="material-symbols-outlined">add</span></button>
+        <button class="rect-btn secondary" type="button">Bulk Actions <span class="material-symbols-outlined">playlist_add</span></button>
+        <button class="icon-btn" type="button" title="Export to Excel" aria-label="Export to Excel"><span class="material-symbols-outlined">ios_share</span></button>
+        <button class="icon-btn" type="button" title="Upload file" aria-label="Upload file"><span class="material-symbols-outlined">upload_file</span></button>
+        <button class="row-btn" type="button" title="Edit" aria-label="Edit"><span class="material-symbols-outlined">edit</span></button>
+        <button class="row-btn" type="button" title="Delete" aria-label="Delete"><span class="material-symbols-outlined">delete</span></button>
+      </div>
+      <p class="tip">Primary &middot; Secondary &middot; Icon utility (44px) &middot; Row action (36px)</p>
+    </div></div>
+  </div>
+
+  <h3 id="tables">Table patterns A to I</h3>
+  <p>These are the default design system for new tables. The first column of a data table is the column chooser. Row actions sit in the last column.</p>
+
+  <!-- A -->
+  <div class="pattern">
+    <div class="pattern-head"><h3>A &middot; Simple table with actions</h3><span class="tag">Default</span></div>
+    <div class="use">
+      <div><b>Use when</b>The table is small and each row mainly needs one or a few actions.</div>
+      <div><b>Do not</b>Build a custom card, list or grid first. Try this.</div>
+    </div>
+    <div class="canvas"><div class="neos demo">
+      <div class="toolbar">
+        <div class="left-tools"><h4 class="section-title">Destinations</h4></div>
+        <div class="right-actions"><button class="rect-btn" type="button">Add New <span class="material-symbols-outlined">add</span></button></div>
+      </div>
+      <div class="card"><table>
+        <thead><tr>
+          <th class="th-add-col"><span class="material-symbols-outlined">add_column_right</span></th>
+          <th>Organization</th><th>City</th><th>Technical Destination</th><th>System</th><th>Technical Requirement</th><th class="th-actions">Actions</th>
+        </tr></thead>
+        <tbody>
+          <tr><td></td><td>Concertgebouw</td><td>Amsterdam</td><td>Endpoint A</td><td>System X</td><td>Requirement A</td>
+            <td class="td-actions"><div class="row-actions">
+              <button class="row-btn" type="button" title="Edit" aria-label="Edit"><span class="material-symbols-outlined">edit</span></button>
+              <button class="row-btn" type="button" title="Delete" aria-label="Delete"><span class="material-symbols-outlined">delete</span></button>
+            </div></td></tr>
+        </tbody>
+      </table></div>
+    </div></div>
+  </div>
+
+  <!-- B -->
+  <div class="pattern">
+    <div class="pattern-head"><h3>B &middot; Filter + Bulk Actions + Add New</h3><span class="tag">Standard toolbar</span></div>
+    <div class="use">
+      <div><b>Use when</b>Users must find records and act on one or many of them. Three or more row actions use the <code>&#8943;</code> menu.</div>
+      <div><b>Do not</b>Invent a new filter mechanism. Extra filters go in the filter menu as toggles.</div>
+    </div>
+    <div class="canvas"><div class="neos demo">
+      <div class="toolbar">
+        <div class="left-tools">
+          <h4 class="section-title" style="margin-right:12px">Transmission Invoice</h4>
+          <div class="filter-wrap">
+            <input class="filter-input" type="text" placeholder="Filter results..." aria-label="Filter results" />
+            <button class="filter-icon" type="button" data-filter="fb1" aria-label="Filter options"><span class="material-symbols-outlined">filter_list</span></button>
+            <div class="filter-box" id="fb1"><label class="toggle"><input type="checkbox" /><span class="slider"></span><span>Show by Tech Req</span></label></div>
+          </div>
+        </div>
+        <div class="right-actions">
+          <button class="rect-btn secondary" type="button">Bulk Actions <span class="material-symbols-outlined">playlist_add</span></button>
+          <button class="rect-btn" type="button">Add New <span class="material-symbols-outlined">add</span></button>
+        </div>
+      </div>
+      <div class="card"><table>
+        <thead><tr>
+          <th class="th-add-col"><span class="material-symbols-outlined">add_column_right</span></th>
+          <th>Work Order</th><th>Event</th><th>Customer</th><th>Status</th><th>Product</th><th>Tech Req</th><th class="th-actions">Actions</th>
+        </tr></thead>
+        <tbody>
+          <tr><td></td><td>25-325238</td><td>GBIMG &ndash; Saudi Pro L...</td><td>GBIMG</td><td><span class="status requested">REQUESTED</span></td><td>SS</td><td>SS18</td>
+            <td class="td-actions"><button class="ellipsis material-symbols-outlined" type="button" data-menu aria-label="Row actions">more_horiz</button>
+              <div class="dropdown-menu">
+                <button type="button"><span class="material-symbols-outlined">price_change</span> View / Edit Price</button>
+                <button type="button"><span class="material-symbols-outlined">receipt_long</span> Edit Contract</button>
+                <button type="button"><span class="material-symbols-outlined">send</span> Send to F+O</button>
+                <button type="button"><span class="material-symbols-outlined">add</span> Add Fee</button>
+              </div></td></tr>
+          <tr><td></td><td>25-325240</td><td>GBIMG &ndash; Al Fayh...</td><td>GBIMG</td><td><span class="status complete">COMPLETE</span></td><td>SS</td><td>SS36</td>
+            <td class="td-actions"><button class="ellipsis material-symbols-outlined" type="button" data-menu aria-label="Row actions">more_horiz</button>
+              <div class="dropdown-menu">
+                <button type="button"><span class="material-symbols-outlined">price_change</span> View / Edit Price</button>
+                <button type="button"><span class="material-symbols-outlined">receipt_long</span> Edit Contract</button>
+                <button type="button"><span class="material-symbols-outlined">send</span> Send to F+O</button>
+                <button type="button"><span class="material-symbols-outlined">add</span> Add Fee</button>
+              </div></td></tr>
+        </tbody>
+      </table></div>
+    </div></div>
+  </div>
+
+  <!-- C -->
+  <div class="pattern">
+    <div class="pattern-head"><h3>C &middot; Icon actions</h3><span class="tag">Two or fewer</span></div>
+    <div class="use">
+      <div><b>Use when</b>There are two or fewer obvious row actions (edit, delete) and an icon is self-explanatory. Give each a tooltip and an accessible label.</div>
+      <div><b>Do not</b>Turn every possible action into a visible button. Three or more go in the <code>&#8943;</code> menu (Pattern B).</div>
+    </div>
+    <div class="canvas"><div class="neos demo">
+      <div class="card" style="margin-bottom:0"><table>
+        <thead><tr><th>System</th><th>Description</th><th>Bitrate</th><th>Encrypt</th><th class="th-actions">Actions</th></tr></thead>
+        <tbody>
+          <tr><td>EUROPE</td><td>EUROPE</td><td>22HD</td><td>BISS-1</td>
+            <td class="td-actions"><div class="row-actions">
+              <button class="row-btn" type="button" title="Edit" aria-label="Edit"><span class="material-symbols-outlined">edit</span></button>
+              <button class="row-btn" type="button" title="Delete" aria-label="Delete"><span class="material-symbols-outlined">delete</span></button>
+            </div></td></tr>
+        </tbody>
+      </table></div>
+    </div></div>
+  </div>
+
+  <!-- D -->
+  <div class="pattern">
+    <div class="pattern-head"><h3>D &middot; Inline edit + bulk actions</h3><span class="tag">Use sparingly</span></div>
+    <div class="use">
+      <div><b>Use when</b>Users routinely edit several simple values (descriptions, dates, times) across many rows.</div>
+      <div><b>Do not</b>Use inline editing just because it is technically possible. If a row has many related fields, use Pattern E. Changes are not committed until Save.</div>
+    </div>
+    <div class="canvas"><div class="neos demo">
+      <div class="toolbar">
+        <div class="left-tools"><h4 class="section-title">Resource Period Manager <span class="count-badge">3 rows</span></h4></div>
+        <div class="right-actions">
+          <button class="rect-btn secondary" type="button">Bulk Actions <span class="material-symbols-outlined">playlist_add</span></button>
+          <button class="rect-btn" type="button">Add New <span class="material-symbols-outlined">add</span></button>
+        </div>
+      </div>
+      <div class="card"><table class="editable-table">
+        <thead><tr><th style="width:70px">Status</th><th>Description</th><th>Start date</th><th>Start time</th><th>End date</th><th>End time</th><th class="th-actions">Actions</th></tr></thead>
+        <tbody>
+          <tr class="row-warning">
+            <td style="text-align:center"><span class="material-symbols-outlined icon-warn" title="Warning: overlaps another period">warning</span></td>
+            <td><input type="text" value="Setup" aria-label="Description" /></td>
+            <td><div class="time-cell-wrap"><input type="text" value="02/10/2023" aria-label="Start date" /><span class="material-symbols-outlined">calendar_month</span></div></td>
+            <td><div class="time-cell-wrap"><input type="text" value="07:00" aria-label="Start time" /><span class="material-symbols-outlined">schedule</span></div></td>
+            <td><div class="time-cell-wrap"><input type="text" value="02/10/2023" aria-label="End date" /><span class="material-symbols-outlined">calendar_month</span></div></td>
+            <td><div class="time-cell-wrap"><input type="text" value="08:30" aria-label="End time" /><span class="material-symbols-outlined">schedule</span></div></td>
+            <td class="td-actions"><button class="ellipsis material-symbols-outlined" type="button" data-menu aria-label="Row actions">more_horiz</button>
+              <div class="dropdown-menu"><button type="button"><span class="material-symbols-outlined">content_copy</span> Duplicate</button><button type="button" class="danger"><span class="material-symbols-outlined">delete</span> Delete row</button></div></td>
+          </tr>
+          <tr class="row-success">
+            <td style="text-align:center"><span class="material-symbols-outlined icon-ok" title="Valid">check_circle</span></td>
+            <td><input type="text" value="Matchday 2" aria-label="Description" /></td>
+            <td><div class="time-cell-wrap"><input type="text" value="03/10/2023" aria-label="Start date" /><span class="material-symbols-outlined">calendar_month</span></div></td>
+            <td><div class="time-cell-wrap"><input type="text" value="16:00" aria-label="Start time" /><span class="material-symbols-outlined">schedule</span></div></td>
+            <td><div class="time-cell-wrap"><input type="text" value="03/10/2023" aria-label="End date" /><span class="material-symbols-outlined">calendar_month</span></div></td>
+            <td><div class="time-cell-wrap"><input type="text" value="23:59" aria-label="End time" /><span class="material-symbols-outlined">schedule</span></div></td>
+            <td class="td-actions"><button class="ellipsis material-symbols-outlined" type="button" data-menu aria-label="Row actions">more_horiz</button>
+              <div class="dropdown-menu"><button type="button"><span class="material-symbols-outlined">content_copy</span> Duplicate</button><button type="button" class="danger"><span class="material-symbols-outlined">delete</span> Delete row</button></div></td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div></div>
+  </div>
+
+  <!-- E -->
+  <div class="pattern">
+    <div class="pattern-head"><h3>E &middot; Double-click + modal</h3><span class="tag">Try it: double-click a row</span></div>
+    <div class="use">
+      <div><b>Use when</b>A row holds more than should be shown or edited inline, and several fields belong together.</div>
+      <div><b>Do not</b>Create a new drawer, side panel or wizard. Reuse the standard modal. Also offer Edit in the row menu or Enter on a focused row, so keyboard users can get in.</div>
+    </div>
+    <div class="canvas"><div class="neos demo">
+      <div class="modal-stage">
+        <div class="toolbar">
+          <div class="left-tools"><h4 class="section-title" style="margin-right:12px">Technical Requirements</h4><input class="filter-input" type="text" placeholder="Filter results..." aria-label="Filter results" /></div>
+          <div class="right-actions"><button class="rect-btn" type="button">Add New <span class="material-symbols-outlined">add</span></button></div>
+        </div>
+        <div class="card"><table>
+          <thead><tr><th class="th-add-col"><span class="material-symbols-outlined">add_column_right</span></th><th>System</th><th>Description</th><th>Bitrate</th><th>Encrypt</th><th>Key</th><th class="th-actions">Actions</th></tr></thead>
+          <tbody>
+            <tr class="clickable" tabindex="0" data-dbl="modalE"><td></td><td>EUROPE</td><td>EUROPE</td><td>22HD</td><td>BISS-1</td><td>30F871657A39</td>
+              <td class="td-actions"><button class="ellipsis material-symbols-outlined" type="button" data-menu aria-label="Row actions">more_horiz</button>
+                <div class="dropdown-menu"><button type="button" data-open="modalE"><span class="material-symbols-outlined">edit</span> Edit</button><button type="button" class="danger"><span class="material-symbols-outlined">delete</span> Delete</button></div></td></tr>
+            <tr class="clickable" tabindex="0" data-dbl="modalE"><td></td><td>SRT UDP</td><td>SRT UDP - GBIGAM</td><td>22HD</td><td>PASSPHRASE</td><td>30F871657A39</td>
+              <td class="td-actions"><button class="ellipsis material-symbols-outlined" type="button" data-menu aria-label="Row actions">more_horiz</button>
+                <div class="dropdown-menu"><button type="button" data-open="modalE"><span class="material-symbols-outlined">edit</span> Edit</button><button type="button" class="danger"><span class="material-symbols-outlined">delete</span> Delete</button></div></td></tr>
+          </tbody>
+        </table></div>
+        <div class="modal-overlay" id="modalE" role="dialog" aria-modal="true" aria-label="Edit technical row">
+          <div class="modal">
+            <h4>Edit technical row</h4>
+            <div class="field"><label for="mE1">System</label><input id="mE1" type="text" value="EUROPE" /></div>
+            <div class="field"><label for="mE2">Description</label><input id="mE2" type="text" value="EUROPE" /></div>
+            <div class="field"><label for="mE3">Key</label><input id="mE3" type="text" value="30F871657A39" /></div>
+            <div class="modal-actions">
+              <button class="rect-btn secondary" type="button" data-close="modalE">Cancel</button>
+              <button class="rect-btn" type="button" data-close="modalE">Save changes</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- F -->
+  <div class="pattern">
+    <div class="pattern-head"><h3>F &middot; Fold-out / expandable row</h3><span class="tag">Try it: click the arrow</span></div>
+    <div class="use">
+      <div><b>Use when</b>Extra information belongs to the row but would make the main table complex. The primary table stays simple.</div>
+      <div><b>Do not</b>Add a detail page for information that fits in a short panel.</div>
+    </div>
+    <div class="canvas"><div class="neos demo">
+      <div class="card" style="margin-bottom:0"><table>
+        <thead><tr><th class="th-add-col"></th><th>Note</th><th>Author</th><th>Updated</th><th class="th-actions">Actions</th></tr></thead>
+        <tbody>
+          <tr><td style="text-align:center"><button class="expand-btn" type="button" data-fold="foldF" aria-expanded="false" aria-label="Show attached entities"><span class="material-symbols-outlined">chevron_right</span></button></td>
+            <td>Transmission 25-364185</td><td>External</td><td>25/09/2025</td>
+            <td class="td-actions"><div class="row-actions">
+              <button class="row-btn" type="button" title="Edit" aria-label="Edit"><span class="material-symbols-outlined">edit</span></button>
+              <button class="row-btn" type="button" title="Attachments" aria-label="Attachments"><span class="material-symbols-outlined">attach_file</span></button>
+            </div></td></tr>
+          <tr class="fold-row" id="foldF" hidden><td colspan="5"><div class="fold-panel"><b>Attached entities</b>Transmission &middot; 25-364185</div></td></tr>
+        </tbody>
+      </table></div>
+    </div></div>
+  </div>
+
+  <!-- G -->
+  <div class="pattern">
+    <div class="pattern-head"><h3>G &middot; Locked / permanent record</h3></div>
+    <div class="use">
+      <div><b>Use when</b>A record cannot be deleted or follows a special lifecycle. Show the lock in the first column and omit the delete action.</div>
+      <div><b>Do not</b>Create a new "protected" component. The lock icon plus a muted row is the established signal.</div>
+    </div>
+    <div class="canvas"><div class="neos demo">
+      <div class="card" style="margin-bottom:0"><table>
+        <thead><tr><th class="th-add-col"><span class="material-symbols-outlined">add_column_right</span></th><th>Notes</th><th>Organization</th><th>City</th><th>Technical Origin</th><th>Via</th><th class="th-actions">Actions</th></tr></thead>
+        <tbody>
+          <tr class="row-locked"><td style="text-align:center"><span class="material-symbols-outlined lock-icon" title="Permanent record">lock</span></td><td></td><td>FRLFP</td><td>PARS</td><td></td><td></td>
+            <td class="td-actions"><div class="row-actions"><button class="row-btn" type="button" title="Edit" aria-label="Edit"><span class="material-symbols-outlined">edit</span></button></div></td></tr>
+        </tbody>
+      </table></div>
+    </div></div>
+  </div>
+
+  <!-- H -->
+  <div class="pattern">
+    <div class="pattern-head"><h3>H &middot; Hierarchy / tree table</h3><span class="tag">Try it: expand / collapse</span></div>
+    <div class="use">
+      <div><b>Use when</b>The data is genuinely hierarchical (resources with children). Use expand / collapse, indentation, a type icon and the standard row menu.</div>
+      <div><b>Do not</b>Use a tree to make a flat list look more sophisticated.</div>
+    </div>
+    <div class="canvas"><div class="neos demo">
+      <div class="toolbar">
+        <div class="left-tools">
+          <h4 class="section-title" style="margin-right:12px">Resources Hierarchy</h4>
+          <input class="filter-input" type="text" placeholder="Filter resources..." aria-label="Filter resources" />
+        </div>
+        <div class="right-actions">
+          <button class="icon-btn" type="button" title="Expand / collapse all" aria-label="Expand or collapse all"><span class="material-symbols-outlined">unfold_more</span></button>
+          <button class="rect-btn secondary" type="button">Bulk Actions <span class="material-symbols-outlined">playlist_add</span></button>
+          <button class="rect-btn" type="button">Add Resource <span class="material-symbols-outlined">add</span></button>
+        </div>
+      </div>
+      <div class="card"><table>
+        <thead><tr><th style="min-width:300px">Code</th><th>Name</th><th class="th-actions">Actions</th></tr></thead>
+        <tbody>
+          <tr class="selected" data-node="n1"><td><div class="node-cell"><button class="expand-btn" type="button" data-tree="n1" aria-expanded="true" aria-label="Collapse" style="transform:none"><span class="material-symbols-outlined">expand_more</span></button><span class="material-symbols-outlined type-icon">cell_tower</span><strong>18-302970-SRATV-MBR-OTT</strong></div></td><td>18-302970-SRATV-MBR-OTT</td>
+            <td class="td-actions"><button class="ellipsis material-symbols-outlined" type="button" data-menu aria-label="Row actions">more_horiz</button>
+              <div class="dropdown-menu"><button type="button"><span class="material-symbols-outlined">add</span> Add child resource</button><button type="button"><span class="material-symbols-outlined">edit</span> Edit</button><button type="button" class="danger"><span class="material-symbols-outlined">delete</span> Delete</button></div></td></tr>
+          <tr class="level-2" data-parent="n1"><td><div class="node-cell"><span class="material-symbols-outlined expand-icon" style="opacity:.3">chevron_right</span><span class="material-symbols-outlined type-icon">dns</span>Encoder Channel 01</div></td><td>SRATV-ENC-01</td>
+            <td class="td-actions"><button class="ellipsis material-symbols-outlined" type="button" data-menu aria-label="Row actions">more_horiz</button>
+              <div class="dropdown-menu"><button type="button"><span class="material-symbols-outlined">edit</span> Edit</button><button type="button" class="danger"><span class="material-symbols-outlined">delete</span> Delete</button></div></td></tr>
+          <tr class="level-2" data-parent="n1"><td><div class="node-cell"><span class="material-symbols-outlined expand-icon" style="opacity:.3">chevron_right</span><span class="material-symbols-outlined type-icon">dns</span>Encoder Channel 02</div></td><td>SRATV-ENC-02</td>
+            <td class="td-actions"><button class="ellipsis material-symbols-outlined" type="button" data-menu aria-label="Row actions">more_horiz</button>
+              <div class="dropdown-menu"><button type="button"><span class="material-symbols-outlined">edit</span> Edit</button><button type="button" class="danger"><span class="material-symbols-outlined">delete</span> Delete</button></div></td></tr>
+        </tbody>
+      </table></div>
+    </div></div>
+  </div>
+
+  <!-- I -->
+  <div class="pattern">
+    <div class="pattern-head"><h3>I &middot; Linked tables</h3><span class="tag">Try it: Add Fee</span></div>
+    <div class="use">
+      <div><b>Use when</b>Two tables are one task (an invoice and its fees). Group them on a soft blue panel, and confirm cross-table changes with a success alert.</div>
+      <div><b>Do not</b>Send the user to another screen to see the related rows.</div>
+    </div>
+    <div class="canvas"><div class="neos demo">
+      <div class="linked-group">
+        <div class="alert success" id="feeAlert" hidden role="status"><span class="material-symbols-outlined">check_circle</span><div class="alert-body">Fee added to <b>Fees</b> table (work order <span id="feeRef"></span>).</div></div>
+        <div class="toolbar"><div class="left-tools"><h4 class="section-title">Transmission invoice</h4></div></div>
+        <div class="card"><table>
+          <thead><tr><th class="th-add-col"><span class="material-symbols-outlined">add_column_right</span></th><th>Work Order</th><th>Customer</th><th>Status</th><th class="th-actions">Actions</th></tr></thead>
+          <tbody><tr><td></td><td>25-325238</td><td>GBIMG</td><td><span class="status requested">REQUESTED</span></td>
+            <td class="td-actions"><button class="ellipsis material-symbols-outlined" type="button" data-menu aria-label="Row actions">more_horiz</button>
+              <div class="dropdown-menu"><button type="button"><span class="material-symbols-outlined">price_change</span> View / Edit Price</button><button type="button" data-addfee="25-325238"><span class="material-symbols-outlined">add</span> Add Fee</button></div></td></tr></tbody>
+        </table></div>
+        <div class="toolbar"><div class="left-tools"><h4 class="section-title">Associated fees</h4></div><div class="right-actions"><button class="rect-btn secondary" type="button">Bulk Actions <span class="material-symbols-outlined">playlist_add</span></button></div></div>
+        <div class="card"><table>
+          <thead><tr><th class="th-add-col"><span class="material-symbols-outlined">add_column_right</span></th><th>Status</th><th>Work Order Ref</th><th>Fee Description</th><th>Amount</th><th class="th-actions">Actions</th></tr></thead>
+          <tbody id="feesBody"><tr><td></td><td><span class="status neutral">EXISTING</span></td><td>25-325238</td><td>Satellite Uplink Time</td><td>450.00</td>
+            <td class="td-actions"><button class="ellipsis material-symbols-outlined" type="button" data-menu aria-label="Row actions">more_horiz</button>
+              <div class="dropdown-menu"><button type="button"><span class="material-symbols-outlined">edit</span> Edit fee</button><button type="button" class="danger"><span class="material-symbols-outlined">delete</span> Delete fee</button></div></td></tr></tbody>
+        </table></div>
+      </div>
+    </div></div>
+  </div>
+
+  <h3 id="statuses">Statuses</h3>
+  <p>Two kinds, used for different jobs. <b>Pills</b> show the lifecycle state of a record (requested, complete, synchronized). <b>Row indicators</b> (icon plus coloured left edge) show whether a row is valid. Colour is never the only signal: there is always text or an icon too.</p>
+  <div class="pattern">
+    <div class="canvas"><div class="neos demo">
+      <div class="demo-row">
+        <span class="status requested">REQUESTED</span>
+        <span class="status pending">PENDING</span>
+        <span class="status complete">COMPLETE</span>
+        <span class="status synchronized">SYNCHRONIZED</span>
+        <span class="status sent">SENT</span>
+        <span class="status failed">FAILED</span>
+        <span class="status neutral">NOT_SYN</span>
+      </div>
+      <div class="card" style="margin-bottom:0"><table>
+        <tbody>
+          <tr class="row-success"><td style="width:70px;text-align:center"><span class="material-symbols-outlined icon-ok">check_circle</span></td><td>Valid row</td></tr>
+          <tr class="row-warning"><td style="text-align:center"><span class="material-symbols-outlined icon-warn">warning</span></td><td>Warning: the row can be saved, but needs attention</td></tr>
+          <tr class="row-error"><td style="text-align:center"><span class="material-symbols-outlined icon-err">error</span></td><td>Error: the row cannot be saved or allocated</td></tr>
+        </tbody>
+      </table></div>
+    </div></div>
+    <p style="margin-top:12px">Adding a new lifecycle status means adding a value to this set, not designing a new indicator. Reuse the nearest colour: blue for open / requested, amber for waiting, green for done, red for failed, grey for neutral.</p>
+  </div>
+
+  <h3 id="alerts">Alerts</h3>
+  <p>Four types, always icon plus message, optional single action. Use an alert to tell the user the result of what they just did. Do not add a new notification mechanism (toasts, banners, badges) to report something an alert can say.</p>
+  <div class="pattern">
+    <div class="canvas"><div class="neos demo">
+      <div class="alert info"><span class="material-symbols-outlined">info</span><div class="alert-body">Allocation runs when you save.</div></div>
+      <div class="alert success"><span class="material-symbols-outlined">check_circle</span><div class="alert-body">Synopsis sent. Transmission is now synchronized.</div></div>
+      <div class="alert warning"><span class="material-symbols-outlined">warning</span><div class="alert-body">Only 3 of 5 requested SRT services could be allocated.</div><button class="alert-action" type="button">View capacity</button></div>
+      <div class="alert error" style="margin-bottom:0"><span class="material-symbols-outlined">error</span><div class="alert-body">SRT provisioning failed after retry. An incident has been created.</div><button class="alert-action" type="button">Open incident</button></div>
+    </div></div>
+    <p style="margin-top:12px"><b>Writing errors:</b> say what happened and what the user can do. Do not apologise or be vague.</p>
+  </div>
+
+  <h3 id="forms">Forms and modals</h3>
+  <p>Fields use an uppercase small label above the input, optional help text and an error state. Modals have a title, fields, and Cancel (secondary) on the left of Save (primary). Read-only values (such as Allocated capacity) use the read-only field style, not a disabled-looking input that invites clicks.</p>
+  <div class="pattern">
+    <div class="canvas"><div class="neos demo">
+      <div class="form-panel">
+        <div class="field"><label for="f1">Requested capacity</label><input id="f1" type="text" value="5" /><div class="help">Number of concurrent SRT services.</div></div>
+        <div class="field invalid"><label for="f2">Passphrase</label><input id="f2" type="text" value="short" aria-invalid="true" /><div class="help">Passphrase must be at least 10 characters.</div></div>
+        <div class="field readonly"><label for="f3">Allocated capacity</label><input id="f3" type="text" value="3" readonly /></div>
+        <label class="toggle" style="margin-bottom:6px"><input type="checkbox" checked /><span class="slider"></span><span>Show by Tech Req</span></label>
+        <div class="modal-actions" style="margin-top:20px">
+          <button class="rect-btn secondary" type="button">Cancel</button>
+          <button class="rect-btn" type="button">Save changes</button>
+        </div>
+      </div>
+    </div></div>
+    <p style="margin-top:12px">Button text says exactly what happens ("Save changes", not "Submit"), and the success message reuses the same verb ("Changes saved").</p>
+  </div>
+
+  <h3 id="custom">Custom tables</h3>
+  <p>Custom tables are allowed. <b>Custom should be the exception, not the default.</b> Technical Requirements is the model: it needed a specialised interaction because several technical attributes are edited together, so it keeps the standard toolbar and table but opens a modal on double-click. Write the justification in the story using this template.</p>
+  <div class="copyblock"><button class="copy" type="button">Copy</button><pre>## Custom table justification
+Why the existing pattern cannot be used:
+  [What user problem makes A-I insufficient?  "Because this feature is different" is not enough.]
+
+What is different:
+  [e.g. Double-click opens a modal containing the technical configuration.]
+
+What remains standard:
+  [e.g. Toolbar, filter, Add New, table structure, actions, modal behaviour, Save / Cancel.]
+
+Nearest existing pattern considered and why it was rejected:
+  [A-I]</pre></div>
+</section>
+
+<!-- ================= 04 ================= -->
+<section class="part" id="s04">
+  <h2>04 Iconography</h2>
+  <p class="part-intro">NEOS uses <b>Google Material Symbols</b> (Outlined, weight 400). Icons are never picked at random: each one must have an intuitive meaning, and one icon always means one thing.</p>
+
+  <h3>Rules</h3>
+  <ul>
+    <li>Use only Material Symbols. Do not mix in another icon set or custom icons.</li>
+    <li>Check the table below first. If the action is already there, use that icon.</li>
+    <li>If it is not there, choose the standard Material metaphor for that meaning (a bin for delete, a pencil for edit). If you have to explain the icon, use a text label instead.</li>
+    <li>One icon, one meaning. Never reuse an established icon for a different action, and never use two icons for the same action.</li>
+    <li>Icon-only buttons always have a tooltip and an accessible label. Icons are not the only signal for status (see section 03).</li>
+    <li>When you add a new icon, add it to this table with its meaning, in the same change.</li>
+  </ul>
+
+  <h3>Established icons</h3>
+  <div class="dt-wrap"><table class="dt icon-table">
+    <tr><th>Icon</th><th>Symbol name</th><th>Meaning in NEOS</th></tr>
+    <tr><td><span class="ms">add</span></td><td><code>add</code></td><td>Add new, add child resource, add fee</td></tr>
+    <tr><td><span class="ms">edit</span></td><td><code>edit</code></td><td>Edit</td></tr>
+    <tr><td><span class="ms">delete</span></td><td><code>delete</code></td><td>Delete</td></tr>
+    <tr><td><span class="ms">content_copy</span></td><td><code>content_copy</code></td><td>Duplicate</td></tr>
+    <tr><td><span class="ms">more_horiz</span></td><td><code>more_horiz</code></td><td>Row actions menu</td></tr>
+    <tr><td><span class="ms">filter_list</span></td><td><code>filter_list</code></td><td>Filter options</td></tr>
+    <tr><td><span class="ms">playlist_add</span></td><td><code>playlist_add</code></td><td>Bulk actions</td></tr>
+    <tr><td><span class="ms">add_column_right</span></td><td><code>add_column_right</code></td><td>Column chooser</td></tr>
+    <tr><td><span class="ms">ios_share</span></td><td><code>ios_share</code></td><td>Export</td></tr>
+    <tr><td><span class="ms">upload_file</span></td><td><code>upload_file</code></td><td>Upload file</td></tr>
+    <tr><td><span class="ms">send</span></td><td><code>send</code></td><td>Send (for example to F+O)</td></tr>
+    <tr><td><span class="ms">attach_file</span></td><td><code>attach_file</code></td><td>Attachments</td></tr>
+    <tr><td><span class="ms">price_change</span></td><td><code>price_change</code></td><td>View / edit price</td></tr>
+    <tr><td><span class="ms">receipt_long</span></td><td><code>receipt_long</code></td><td>Edit contract</td></tr>
+    <tr><td><span class="ms">lock</span></td><td><code>lock</code></td><td>Permanent record that cannot be deleted</td></tr>
+    <tr><td><span class="ms">check_circle</span></td><td><code>check_circle</code></td><td>Valid / success</td></tr>
+    <tr><td><span class="ms">warning</span></td><td><code>warning</code></td><td>Warning</td></tr>
+    <tr><td><span class="ms">error</span></td><td><code>error</code></td><td>Error / failed</td></tr>
+    <tr><td><span class="ms">info</span></td><td><code>info</code></td><td>Information</td></tr>
+    <tr><td><span class="ms">calendar_month</span></td><td><code>calendar_month</code></td><td>Date field</td></tr>
+    <tr><td><span class="ms">schedule</span></td><td><code>schedule</code></td><td>Time field</td></tr>
+    <tr><td><span class="ms">unfold_more</span></td><td><code>unfold_more</code></td><td>Expand / collapse all</td></tr>
+    <tr><td><span class="ms">expand_more</span> <span class="ms">chevron_right</span></td><td><code>expand_more</code>, <code>chevron_right</code></td><td>Expanded / collapsed row or tree node</td></tr>
+    <tr><td><span class="ms">cell_tower</span></td><td><code>cell_tower</code></td><td>Broadcast resource</td></tr>
+    <tr><td><span class="ms">dns</span></td><td><code>dns</code></td><td>Encoder / server resource</td></tr>
+  </table></div>
+</section>
+
+<!-- ================= 05 ================= -->
+<section class="part" id="s05">
+  <h2>05 UX principles</h2>
+  <p class="part-intro">Short rules to apply when the library does not give a ready answer.</p>
+
+  <h4>Progressive disclosure</h4>
+  <p>Show what the user needs for the main task first. Move secondary detail into a fold-out row, a filter, a modal or the row menu. If a table has many columns, the column chooser controls what is visible rather than adding another view.</p>
+
+  <h4>Cognitive load</h4>
+  <p>Every new control, state or screen is something users must learn and remember. Prefer one more row, column, status or action in a familiar pattern over a new pattern. Ask what the extra element costs the user, not only what it costs the developer.</p>
+
+  <h4>Consistency</h4>
+  <p>The same thing looks and behaves the same everywhere. The same action keeps the same name across the whole flow ("Send Synopsis" is always "Send Synopsis"). Reuse terms such as <i>Requested</i> and <i>Allocated</i> for every resource type instead of inventing new ones per feature.</p>
+
+  <h4>Complexity</h4>
+  <p>Treat complexity as a budget. A feature that fits the happy path in a few steps is probably the right size. If it needs a long explanation, split the story, or move the extras to Future consideration.</p>
+
+  <h4>Feedback and errors</h4>
+  <p>After every save, send or allocate, tell the user what happened. For failures, say what went wrong and what they can do next. Show actionable errors, and avoid silent failure.</p>
+
+  <h4>Accessibility</h4>
+  <ul>
+    <li>Never rely on colour alone: pair it with text or an icon.</li>
+    <li>Everything that works with a mouse works with a keyboard, including double-click actions.</li>
+    <li>Icon-only buttons have a tooltip and an accessible label.</li>
+    <li>Keep a visible focus state on every interactive element.</li>
+    <li>Keep touch / click targets at least 36px; the main toolbar uses 44px.</li>
+    <li>Inputs have visible labels, and errors are written next to the field.</li>
+  </ul>
+</section>
+
+<!-- ================= 06 ================= -->
+<section class="part" id="s06">
+  <h2>06 Energy efficiency</h2>
+  <p class="part-intro">We keep our design and delivery work light. Fewer wasted resources is also faster to review and easier to change.</p>
+
+  <h3>Wireframes and mockups</h3>
+  <ul>
+    <li>Create wireframes and mockups as <b>HTML or React files</b>, starting from the component library in section 03.</li>
+    <li>Avoid text-to-image and text-to-video generative AI for wireframes, mockups, flows or illustrations.</li>
+    <li>Iterate by editing the existing file, rather than regenerating from scratch.</li>
+  </ul>
+
+  <h3>Why</h3>
+  <ul>
+    <li>Generating images and video generally takes considerably more compute, and so more energy, than generating text or code.</li>
+    <li>An HTML or React mockup is small, editable, built from the real NEOS patterns, and can be reused by developers. A generated image cannot be.</li>
+    <li>Generated visuals invent new UI, which is the problem this playbook exists to prevent.</li>
+  </ul>
+
+  <h3>In the product</h3>
+  <ul>
+    <li>Prefer text, icon fonts and simple SVG over large images, animation or video.</li>
+    <li>Do not auto-play media or add decorative motion.</li>
+  </ul>
+</section>
+
+<!-- ================= 07 ================= -->
+<section class="part" id="s07">
+  <h2>07 User personas &amp; roles</h2>
+  <p class="part-intro">A living section. Update it as personas and roles change. Stories name a persona from here, and use it to decide what the user should see.</p>
+  <p><b>Owner:</b> <span class="placeholder">add name</span> &nbsp;&middot;&nbsp; <b>Last reviewed:</b> <span class="placeholder">add date</span></p>
+
+  <h3 id="personas">Personas</h3>
+  <p>A persona is a job: who is using NEOS and what they are trying to do. The first two rows are drafts to confirm.</p>
+  <div class="dt-wrap"><table class="dt">
+    <tr><th>Persona</th><th>Goal</th><th>Main journeys</th><th>Should see</th><th>Does not need to see</th></tr>
+    <tr><td>Broadcast operator <span class="badge">Draft</span></td><td>Configure and deliver transmissions correctly.</td><td>J1, J2, J3, J5 (EVC View)</td><td>Transmission, origin, destinations, technical requirements, synopsis and provisioning status, actionable errors.</td><td>Commercial detail such as prices and fees.</td></tr>
+    <tr><td>Planner <span class="badge">Draft</span></td><td>Make sure capacity and resources are available when needed.</td><td>J4, J1 (periods), J5</td><td>Networks, periods, requested vs allocated capacity, clashes, capacity warnings, schedule.</td><td>Low-level provisioning detail.</td></tr>
+    <tr><td class="placeholder">Add persona</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="placeholder">Add persona</td><td></td><td></td><td></td><td></td></tr>
+  </table></div>
+  <div class="copyblock"><button class="copy" type="button">Copy persona template</button><pre>Persona:
+Goal:
+Main journeys:
+Should see:
+Does not need to see:
+Typical roles:
+Notes:</pre></div>
+
+  <h3 id="roles">NEOS roles</h3>
+  <p>Roles are the permission sets in NEOS. Personas are jobs. A persona can use one or more roles. List each role here so stories can say who sees what.</p>
+  <div class="dt-wrap"><table class="dt">
+    <tr><th>NEOS role</th><th>What it is for</th><th>Personas</th><th>Can see / do</th><th>Cannot see / do</th></tr>
+    <tr><td class="placeholder">Add role</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="placeholder">Add role</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="placeholder">Add role</td><td></td><td></td><td></td><td></td></tr>
+  </table></div>
+</section>
+
+<!-- ================= 08 ================= -->
+<section class="part" id="s08">
+  <h2>08 New pattern / new feature checklist</h2>
+  <p class="part-intro">Use this when someone proposes something that is not in the library. The default answer is to reuse; the burden of proof is on the new element.</p>
+
+  <h3>Decision tree</h3>
+  <div class="tree-steps">
+    <p class="q">Does an existing NEOS component solve the problem?</p>
+    <div class="a"><b>Yes</b> &rarr; reuse the pattern.</div>
+    <p class="q">No. Can an existing pattern be slightly extended?</p>
+    <div class="a"><b>Yes</b> &rarr; extend it (a new column, status, action, filter or modal field).</div>
+    <p class="q">No. Is the new interaction required for the user's critical journey?</p>
+    <div class="a"><b>Yes</b> &rarr; document the reason (see custom justification template), then build.</div>
+    <p class="q stop">No &rarr; do not build it. Add it to Future consideration.</p>
+  </div>
+
+  <h3>Things that should trigger a discussion</h3>
+  <p>If a story introduces any of these, stop and run the checklist below.</p>
+  <ul>
+    <li>A new type of button, table, modal style or drawer</li>
+    <li>A new filtering mechanism or navigation mechanism</li>
+    <li>A new status indicator or notification mechanism</li>
+    <li>A new way to edit rows, a new save model or a new bulk-action mechanism</li>
+  </ul>
+
+  <h3>New pattern checklist</h3>
+  <ul class="check">
+    <li><input type="checkbox" id="n1"><label for="n1">Which of the five journeys does it support?</label></li>
+    <li><input type="checkbox" id="n2"><label for="n2">What user problem does it solve, and who has it?</label></li>
+    <li><input type="checkbox" id="n3"><label for="n3">Is it required for the happy path?</label></li>
+    <li><input type="checkbox" id="n4"><label for="n4">How often will users do this?</label></li>
+    <li><input type="checkbox" id="n5"><label for="n5">Can the user already achieve it another way?</label></li>
+    <li><input type="checkbox" id="n6"><label for="n6">Which patterns (A to I) did we try, and why did each fail?</label></li>
+    <li><input type="checkbox" id="n7"><label for="n7">Can an existing pattern be extended instead?</label></li>
+    <li><input type="checkbox" id="n8"><label for="n8">What extra cognitive load and maintenance does it add?</label></li>
+    <li><input type="checkbox" id="n9"><label for="n9">What existing behaviour could become more complicated?</label></li>
+    <li><input type="checkbox" id="n10"><label for="n10">What stays standard, so it still feels like NEOS?</label></li>
+    <li><input type="checkbox" id="n11"><label for="n11">Was it part of the original problem, or is it a new idea for Future consideration?</label></li>
+  </ul>
+  <div class="callout warn">
+    <p><b>Reasons that do not count:</b> "this feature is different", "it would be more flexible", "it is technically possible", "it looks nicer". The reason must name the user problem that the existing pattern cannot solve.</p>
+  </div>
+
+  <h3>Worked example: SRT Connect destination</h3>
+  <p><b>Request:</b> "Add SRT Connect destination."</p>
+  <ul>
+    <li><b>Journey:</b> 3 (Configure and provision SRT Connect), supporting journey 1.</li>
+    <li><b>Where it fits:</b> Transmission &rarr; Destinations &rarr; Technical Requirement, with System set to POP SRT Connect. There is no separate SRT workflow.</li>
+    <li><b>UI:</b> a row in the existing Destinations table (Pattern B), editing the Technical Requirement in the existing modal (Pattern E). Provisioning state is a new value in the existing status pill set. Provisioning failure is an existing error alert with an Open incident action.</li>
+    <li><b>Out of scope:</b> an SRT monitoring dashboard, an SRT administration screen, new reporting, a new notification framework.</li>
+    <li><b>Future consideration:</b> anything in the out-of-scope list, until a documented user need exists.</li>
+  </ul>
+
+  <h3>New pattern proposal template</h3>
+  <div class="copyblock"><button class="copy" type="button">Copy</button><pre>## New UI pattern proposal
+Story / journey:
+User problem (one sentence):
+Patterns A-I considered and why each fails:
+Proposed pattern:
+Which existing components it reuses:
+What is new (keep this list short):
+Impact on existing screens:
+Decision: [Reuse | Extend | New (documented) | Do not build]
+Decided by / date:</pre></div>
+
+  <h3>Jira field</h3>
+  <p>Paste this into the ticket. It is the same block as in "Using this playbook in Jira" at the top.</p>
+  <div class="copyblock"><button class="copy" type="button">Copy for Jira</button><pre>UX Playbook consulted?  Yes / No
+Playbook: {{LINK}}
+Journey: J_ , steps _-_
+UI pattern: A-I / custom (justified) / no UI change
+Labels: ui-change / backend-logic / api-change</pre></div>
+</section>
+
+<!-- ================= 09 ================= -->
+<section class="part" id="s09">
+  <h2>09 Test automation with Playwright</h2>
+  <p class="part-intro">How our end-to-end browser tests are written, run and kept stable. Locators are the part developers can influence most, so that is covered in detail.</p>
+
+  <h3 id="pw-env">Environments and pipeline</h3>
+  <p>A change moves <b>DEV &rarr; TEST &rarr; QUAL &rarr; PROD</b>. The branch decides which environment the tests run against.</p>
+  <div class="dt-wrap"><table class="dt">
+    <tr><th>Branch</th><th>Environment</th><th>URL</th></tr>
+    <tr><td><code>neos-test</code></td><td>TEST (NEOSTEST, test1)</td><td><a href="https://neos-test1.appsqual.eurovisionservices.com/login">https://neos-test1.appsqual.eurovisionservices.com/login</a></td></tr>
+    <tr><td><code>main</code></td><td>QUAL</td><td><a href="https://neosweb.appsqual.eurovisionservices.com/">https://neosweb.appsqual.eurovisionservices.com/</a></td></tr>
+  </table></div>
+
+  <h4>How the tests are run</h4>
+  <ul>
+    <li>Pipelines are executed in <b>GitLab</b>.</li>
+    <li>Everyone with the <b>Owner</b> or <b>Maintainer</b> role on the GitLab project can run the tests.</li>
+    <li>The Bitbucket repository URL is stored in the <code>gitlab.yaml</code> file.</li>
+    <li>Tests run inside a <b>Docker</b> container. Its settings are in the <code>Dockerfile</code> in the GitLab repository. Change the environment there, not inside individual tests.</li>
+  </ul>
+
+  <h3 id="pw-gitlab">Running Playwright tests on the CI server (GitLab)</h3>
+  <p>Project: <a href="https://gitlab.eurovisionservices.com:7443/qa/neos-playwright" target="_blank" rel="noopener">gitlab.eurovisionservices.com:7443/qa/neos-playwright</a></p>
+  <ol class="steps">
+    <li>Log in to GitLab with the credentials provided by the DevOps team, and open the project above.</li>
+    <li>In the left pane, select <b>Build</b>, then <b>Pipelines</b>.</li>
+    <li>Set the variable to <code>True</code>, select the branch you want to run, and select <b>Run pipeline</b>.</li>
+  </ol>
+  <div class="dt-wrap"><table class="dt">
+    <tr><th>Branch to select</th><th>Runs the tests on</th></tr>
+    <tr><td><code>main</code></td><td>QUAL</td></tr>
+    <tr><td><code>neos-test</code></td><td>NEOSTEST (TEST)</td></tr>
+  </table></div>
+
+  <h3 id="pw-commands">Commands</h3>
+  <p>These are the main commands you get when Playwright is installed. Run them from the project folder.</p>
+  <div class="dt-wrap"><table class="dt">
+    <tr><th>Command</th><th>What it does</th></tr>
+    <tr><td><code>npx playwright test</code></td><td>Runs all tests.</td></tr>
+    <tr><td><code>npx playwright test --headed</code></td><td>Runs in headed mode, so you can see the browser.</td></tr>
+    <tr><td><code>npx playwright test tests/your-test.spec.ts</code></td><td>Runs one specific test file.</td></tr>
+    <tr><td><code>npx playwright test --ui</code></td><td>Runs in UI mode: step through tests, see screenshots and a timeline.</td></tr>
+  </table></div>
+  <div class="copyblock"><button class="copy" type="button">Copy</button><pre>npx playwright test
+npx playwright test --headed
+npx playwright test tests/your-test.spec.ts
+npx playwright test --ui</pre></div>
+
+  <h4>Also useful</h4>
+  <div class="dt-wrap"><table class="dt">
+    <tr><th>Command</th><th>What it does</th></tr>
+    <tr><td><code>npx playwright test --debug</code></td><td>Runs with the Playwright Inspector for step-by-step debugging.</td></tr>
+    <tr><td><code>npx playwright test -g "TC01"</code></td><td>Runs only tests whose title matches.</td></tr>
+    <tr><td><code>npx playwright show-report</code></td><td>Opens the HTML report from the last run.</td></tr>
+    <tr><td><code>npx playwright codegen &lt;url&gt;</code></td><td>Records your clicks as code. Use it only as a starting point: replace the locators with preferred ones and move the setup into the shared test frame.</td></tr>
+    <tr><td><code>npx playwright install</code></td><td>Installs the browsers Playwright needs.</td></tr>
+  </table></div>
+
+  <h4>Debugging with <code>page.pause()</code></h4>
+  <div class="copyblock"><button class="copy" type="button">Copy</button><pre>await page.pause();</pre></div>
+  <p>Add this line to stop the test at that point and open the debugger, so you can inspect the page and try locators. It needs a headed run. <b>Remove it before committing.</b></p>
+
+  <h3 id="pw-write">How tests are written</h3>
+  <ul>
+    <li>Tests are <b>TypeScript</b> files (<code>.spec.ts</code>).</li>
+    <li>Every test uses the <b>shared test frame</b>. Do not repeat login or setup in each test.</li>
+    <li>Every test ends with an <b>assertion</b>. A test that only clicks does not prove anything.</li>
+    <li>Name tests after the story's test cases (TC01, TC02), so the ticket and the test line up.</li>
+    <li>Never put passwords or secrets in a test file.</li>
+  </ul>
+  <p>Illustrative shape (the real file and frame names are in the repository):</p>
+  <div class="copyblock"><button class="copy" type="button">Copy</button><pre>import { test, expect } from '../frame';   // shared test frame
+
+test('TC01 Add a destination', async ({ page }) => {
+  // steps
+  await page.getByRole('button', { name: 'Add New' }).click();
+  // ...
+
+  // assertion at the end
+  await expect(page.getByRole('row', { name: /Concertgebouw/ })).toBeVisible();
+});</pre></div>
+
+  <h3 id="pw-locators">Locators</h3>
+  <p>Pick the first one in this list that gives a single, stable match. Locators should describe what a user sees or what the element is, so tests survive layout and styling changes.</p>
+  <div class="dt-wrap"><table class="dt">
+    <tr><th>#</th><th>Locator</th><th>Use for</th><th>Example</th></tr>
+    <tr><td>1</td><td><code>getByRole</code></td><td>Buttons, links, rows, checkboxes, headings. The default choice.</td><td><code>page.getByRole('button', { name: 'Add New' })</code></td></tr>
+    <tr><td>2</td><td><code>getByLabel</code></td><td>Form fields with a label.</td><td><code>page.getByLabel('Passphrase')</code></td></tr>
+    <tr><td>3</td><td><code>getByPlaceholder</code></td><td>Inputs with placeholder text.</td><td><code>page.getByPlaceholder('Filter results...')</code></td></tr>
+    <tr><td>4</td><td><code>getByText</code></td><td>Non-interactive text, such as a status or message.</td><td><code>page.getByText('REQUESTED')</code></td></tr>
+    <tr><td>5</td><td><code>getByTitle</code></td><td>Elements with a title (tooltip).</td><td><code>page.getByTitle('Permanent record')</code></td></tr>
+    <tr><td>6</td><td><code>getByAltText</code></td><td>Images with alt text.</td><td><code>page.getByAltText('Logo')</code></td></tr>
+    <tr><td>7</td><td><code>getByTestId</code></td><td>When none of the above is stable. See the next section.</td><td><code>page.getByTestId('destinations-add-new')</code></td></tr>
+    <tr><td>8</td><td><code>locator()</code> (CSS / XPath)</td><td>Last resort. Avoid long or position-based selectors.</td><td><code>page.locator('table.tech-table')</code></td></tr>
+  </table></div>
+  <p>Icon-only buttons are only findable by role if they have an accessible name, which is why section 04 requires a tooltip and accessible label on every icon button. For rows, find the row by its content, then act inside it:</p>
+  <div class="copyblock"><button class="copy" type="button">Copy</button><pre>const row = page.getByRole('row', { name: /25-325238/ });
+await row.getByRole('button', { name: 'Row actions' }).click();</pre></div>
+
+  <h3 id="pw-testid">Requesting a data-testid from developers</h3>
+  <p>If no good locator exists, QA asks development to add a <code>data-testid</code> attribute. First check whether an accessible fix is better: a missing label or <code>aria-label</code> helps real users too, and then <code>getByRole</code> works without a test id.</p>
+  <ol class="steps">
+    <li>Try the locators in order, 1 to 6. Check that the match is unique and does not depend on position or changing text.</li>
+    <li>If it is still not good enough, raise a request in the Jira ticket (or a linked sub-task) using the template below.</li>
+    <li>Development adds the attribute to the element.</li>
+    <li>QA uses <code>getByTestId</code> in the test.</li>
+  </ol>
+  <div class="copyblock"><button class="copy" type="button">Copy request template</button><pre>data-testid request
+Ticket / screen:
+Element (what it is, what it does):
+Locators tried and why each is not suitable:
+  [e.g. getByRole matches 3 buttons / text changes by language / icon has no label]
+Suggested id: [area-element, e.g. destinations-add-new]</pre></div>
+  <h4>Naming</h4>
+  <ul>
+    <li>Lower-case with hyphens: <code>area-element</code> or <code>area-element-action</code>.</li>
+    <li>Name the purpose, not the position or look: <code>transmission-send-synopsis</code>, not <code>third-button</code> or <code>blue-button</code>.</li>
+    <li>Ids stay stable. Changing or removing one means updating the tests, so mention it in the ticket.</li>
+    <li>Do not add test ids to every element. Only where a good locator is missing.</li>
+  </ul>
+
+  <h3 id="pw-guides">Related guides</h3>
+  <ul>
+    <li><a href="https://workspace.eurovisionservices.com/spaces/BSIP/pages/416417201/NEOS+-+QA+Test+Automation+Users" target="_blank" rel="noopener">NEOS - QA Test Automation Users</a></li>
+    <li><a href="https://workspace.eurovisionservices.com/spaces/BSIP/pages/416418102/NEOS+-+QA+Test+Plan" target="_blank" rel="noopener">NEOS - QA Test Plan</a></li>
+    <li><a href="https://workspace.eurovisionservices.com/spaces/BSIP/pages/441420877/NEOS-+QA+Best+Practices+for+UI+UX+Design+in+NEOSWEB" target="_blank" rel="noopener">NEOS - QA Best Practices for UI/UX Design in NEOSWEB</a></li>
+  </ul>
+</section>
+
+<footer class="doc-foot">
+  <p><b>Core principle.</b> NEOS should feel like <i>one application</i>, not a collection of independently designed features. Five stable journeys. A small set of reusable UI patterns. Clear happy paths. Short acceptance criteria. Explicit scope. Custom UI only when justified.</p>
+  <p><b>To confirm with the product owner:</b> the baseline decisions in section 03, the exact set of lifecycle statuses, whether the column chooser should appear on every data table, the label names in section 01, whether tests go to Bitbucket or GitLab, and the draft personas and roles in section 07.</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+/* ---------- Journeys ---------- */
+(function(){
+  var J = [
+    {t:"Journey 1 \u2014 Create & manage a transmission, then send synopsis", ex:true,
+     g:"As an operator, I want to configure a transmission and send the correct synopsis so it is ready for delivery and downstream processing.",
+     f:["Create / open Event","Create / open Transmission","Configure Origin","Configure Destinations","Configure Technical Requirements","Configure relevant periods / timing","Validate transmission","Send Synopsis","Transmission becomes SYNCHRONIZED / ready","Downstream processing continues"],
+     s:["Transmission creation","Origin","Destinations","Technical Requirements","Transmission periods","Customer Order / Participation relationship","Synopsis","Transmission status","Validation","Send Synopsis","Synchronization status","Error / warning handling"],
+     r:"A feature supporting transmission configuration should fit into this flow rather than introduce a separate workflow. \u201cAdd SRT Connect destination\u201d fits at steps 4 and 5: Transmission \u2192 Destinations \u2192 Technical Requirement \u2192 SRT Connect."},
+    {t:"Journey 2 \u2014 Configure video path",
+     g:"As an operator, I want to configure and validate the video path so the transmission has the correct technical route from origin to destination.",
+     f:["Open Transmission","Select / configure Origin","Select Destination","Configure Technical Requirement","Select / allocate required resources","Validate video path","Video path is ready","Transmission can proceed"],
+     s:["Origin","Destination","Technical Destination","Technical Requirement","Video Profile","Bitrate","Video Standard","Encryption","Resource / path selection","Video path status","Validation","Errors / warnings"],
+     r:"New video-path functionality must answer: where does this fit into the existing path from Origin \u2192 Destination \u2192 Technical Requirement \u2192 Resource? If it cannot be answered, clarify before development."},
+    {t:"Journey 3 \u2014 Configure & provision SRT Connect",
+     g:"As an operator, I want to configure an SRT Connect destination and provision the required service so the transmission can be delivered through SRT Connect.",
+     f:["Customer Order / Participation","Transmission","Destination","System = POP SRT Connect","Technical Requirement","SRT service allocated","Passphrase / required parameters generated","Send Synopsis","SRT provisioning","Provisioning succeeds","Synchronized / ready"],
+     fail:["SRT provisioning fails","Retry","Success, or failure after retry","Incident / actionable error"],
+     s:["SRT Connect destination","SRT service allocation","SRT capacity","SRT passphrase","Provisioning and status","Retry","Clash detection","Capacity alerts","Incident creation","EVC View status"],
+     r:"SRT features stay connected to the transmission and resource model. Avoid a separate SRT-specific workflow when Transmission \u2192 Destination \u2192 Technical Requirement \u2192 Resource can represent the requirement."},
+    {t:"Journey 4 \u2014 Resource allocation & capacity management",
+     g:"As a planner / operator, I want to allocate and manage resources so the required capacity is available when the transmission or event needs it.",
+     f:["Identify required capacity","Select / create Network","Define Network Periods","Request required capacity","Allocate available resources","Validate allocation","Resource is reserved","Transmission can use resource"],
+     s:["Resources and hierarchy","Network and network periods","Resource periods","SRT capacity","Requested vs allocated capacity","Resource clashes","Capacity warnings","Availability","Re-allocation","Reservations","Forecasting"],
+     r:"Reuse the existing booking / reservation concepts. Distinguish Requested (what the user wants) from Allocated (what the system could actually reserve), and use that pair for every resource type. Do not introduce a separate allocation model without a demonstrated business need."},
+    {t:"Journey 5 \u2014 Customer order, participation, delivery & EVC View",
+     g:"As an operator / planner, I want to connect customer order information to the required transmissions and services, and follow delivery status in EVC View, so commercial and technical delivery stay connected.",
+     f:["Customer Order","Participation","Transmission","Destination","Technical Requirement","Resource / service","Delivery","Follow delivery and provisioning status in EVC View","Status / completion"],
+     s:["Customer Order","Participation","Transmission relationship","Product","Technical Requirement","Invoice / Work Order","Fees","Commercial status","Technical status","Delivery status","EVC View"],
+     r:"Commercial and technical information stay connected through the existing domain relationships. Avoid duplicate data-entry flows where information already exists elsewhere. EVC View shows the status of what the other journeys created; configuration stays in the journey that owns it."},
+    {t:"Journey 6 \u2014 Reserved", reserved:true,
+     g:"Only use this slot when a feature cannot be placed on journeys 1 to 5 or treated as a supporting capability, and the team agrees a new end-to-end journey is needed. Define it in the same format: a goal, numbered steps, a failure path, supporting features and a scope rule."}
+  ];
+  function steps(a,cls){ return '<ol class="steps'+(cls?' '+cls:'')+'">'+a.map(function(x){return '<li><span>'+x+'</span></li>';}).join('')+'</ol>'; }
+  var host = document.getElementById('journeyList'), html = '';
+  J.forEach(function(j){
+    if(j.reserved){ html += '<div class="journey reserved"><h4>'+j.t+'</h4><p class="goal" style="margin:0">'+j.g+'</p></div>'; return; }
+    html += '<div class="journey'+(j.ex?' complete-example':'')+'"><h4>'+j.t+(j.ex?'<span class="badge">Complete example</span>':'')+'</h4><p class="goal">'+j.g+'</p>';
+    html += '<div class="flow-label">Happy path</div>'+steps(j.f);
+    if(j.fail){ html += '<div class="flow-label">Failure path</div>'+steps(j.fail,'fail'); }
+    html += '<details><summary>Supporting features and scope rule</summary>';
+    html += '<p class="flow-label" style="margin-top:12px">Typical supporting features</p><p style="font-size:14px">'+j.s.join(' &middot; ')+'</p>';
+    html += '<div class="rule"><b>Scope rule.</b> '+j.r+'</div></details></div>';
+  });
+  host.innerHTML = html;
+})();
+
+/* ---------- Clipboard ---------- */
+function copyText(text, btn){
+  var done = function(){ var o = btn.textContent; btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = o; }, 1400); };
+  var fallback = function(){
+    var ta = document.createElement('textarea'); ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){ btn.textContent = 'Select and copy manually'; }
+    document.body.removeChild(ta);
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+}
+
+/* ---------- Code view for each demo ---------- */
+function prettyHTML(html){
+  html = html.replace(/\s*(onclick|ondblclick)="[^"]*"/g,'').replace(/<!--[\s\S]*?-->/g,'');
+  var parts = html.replace(/>\s+</g,'><').replace(/></g,'>\n<').split('\n'), out = [], depth = 0;
+  var voidRe = /^<(input|br|img|hr|meta|link)\b/i;
+  parts.forEach(function(line){
+    line = line.trim(); if(!line) return;
+    var closing = /^<\//.test(line);
+    var selfContained = /^<([a-z0-9]+)[^>]*>.*<\/\1>$/i.test(line) || voidRe.test(line);
+    if(closing) depth = Math.max(0, depth-1);
+    out.push(new Array(depth+1).join('  ') + line);
+    if(!closing && !selfContained && /^<[a-z]/i.test(line) && !/\/>$/.test(line)) depth++;
+  });
+  return out.join('\n');
+}
+document.querySelectorAll('.pattern .demo').forEach(function(demo){
+  var box = document.createElement('details'); box.className = 'codebox';
+  box.innerHTML = '<summary>View HTML</summary><button class="copy" type="button">Copy HTML</button><pre></pre>';
+  var code = prettyHTML(demo.innerHTML);
+  box.querySelector('pre').textContent = code;
+  box.querySelector('.copy').addEventListener('click', function(){ copyText(code, this); });
+  demo.closest('.canvas').insertAdjacentElement('afterend', box);
+});
+
+document.querySelectorAll('.copyblock .copy').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var src = btn.getAttribute('data-source');
+    var text = src ? document.getElementById(src).textContent : btn.parentNode.querySelector('pre').textContent;
+    copyText(text, btn);
+  });
+});
+(function(){
+  var css = document.getElementById('neos-css').textContent.trim();
+  var pre = document.getElementById('cssPreview'); if(pre) pre.textContent = css;
+})();
+
+/* ---------- Page link for Jira snippets ---------- */
+(function(){
+  var link = location.href.split('#')[0];
+  document.querySelectorAll('pre').forEach(function(pre){
+    if(pre.textContent.indexOf('{{LINK}}') > -1){ pre.textContent = pre.textContent.split('{{LINK}}').join(link); }
+  });
+})();
+
+/* ---------- Demo behaviours (illustrative) ---------- */
+function closeAllMenus(except){
+  document.querySelectorAll('.neos .dropdown-menu.open').forEach(function(m){ if(m !== except) m.classList.remove('open'); });
+}
+document.addEventListener('click', function(e){
+  var menuBtn = e.target.closest('[data-menu]');
+  if(menuBtn){
+    var menu = menuBtn.nextElementSibling; closeAllMenus(menu); menu.classList.toggle('open');
+    document.querySelectorAll('.neos .filter-box.open').forEach(function(b){ b.classList.remove('open'); });
+    return;
+  }
+  var fb = e.target.closest('[data-filter]');
+  if(fb){ var box = document.getElementById(fb.getAttribute('data-filter')); var was = box.classList.contains('open'); document.querySelectorAll('.neos .filter-box.open').forEach(function(b){ b.classList.remove('open'); }); if(!was) box.classList.add('open'); closeAllMenus(); return; }
+  var open = e.target.closest('[data-open]');
+  if(open){ document.getElementById(open.getAttribute('data-open')).classList.add('open'); closeAllMenus(); return; }
+  var close = e.target.closest('[data-close]');
+  if(close){ document.getElementById(close.getAttribute('data-close')).classList.remove('open'); return; }
+  var ov = e.target.classList && e.target.classList.contains('modal-overlay');
+  if(ov){ e.target.classList.remove('open'); return; }
+  var fold = e.target.closest('[data-fold]');
+  if(fold){ var row = document.getElementById(fold.getAttribute('data-fold')); var isOpen = fold.classList.toggle('open'); row.hidden = !isOpen; fold.setAttribute('aria-expanded', isOpen); return; }
+  var tr = e.target.closest('[data-tree]');
+  if(tr){
+    var id = tr.getAttribute('data-tree'), expanded = tr.getAttribute('aria-expanded') === 'true';
+    tr.setAttribute('aria-expanded', !expanded);
+    tr.querySelector('.material-symbols-outlined').textContent = expanded ? 'chevron_right' : 'expand_more';
+    tr.closest('table').querySelectorAll('[data-parent="'+id+'"]').forEach(function(r){ r.hidden = expanded; r.style.display = expanded ? 'none' : ''; });
+    return;
+  }
+  var fee = e.target.closest('[data-addfee]');
+  if(fee){
+    var ref = fee.getAttribute('data-addfee');
+    var body = document.getElementById('feesBody'), row2 = document.createElement('tr');
+    row2.innerHTML = '<td></td><td><span class="status requested">NEW</span></td><td>'+ref+'</td><td>Manual adjustment</td><td>100.00</td><td class="td-actions"><button class="ellipsis material-symbols-outlined" type="button" data-menu aria-label="Row actions">more_horiz</button><div class="dropdown-menu"><button type="button"><span class="material-symbols-outlined">edit</span> Edit fee</button><button type="button" class="danger"><span class="material-symbols-outlined">delete</span> Delete fee</button></div></td>';
+    body.insertBefore(row2, body.firstChild);
+    document.getElementById('feeRef').textContent = ref;
+    var a = document.getElementById('feeAlert'); a.hidden = false; setTimeout(function(){ a.hidden = true; }, 4000);
+    closeAllMenus(); return;
+  }
+  closeAllMenus();
+  document.querySelectorAll('.neos .filter-box.open').forEach(function(b){ b.classList.remove('open'); });
+});
+document.querySelectorAll('[data-dbl]').forEach(function(row){
+  var id = row.getAttribute('data-dbl');
+  row.addEventListener('dblclick', function(){ document.getElementById(id).classList.add('open'); });
+  row.addEventListener('keydown', function(e){ if(e.key === 'Enter' && e.target === row){ document.getElementById(id).classList.add('open'); } });
+});
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){ document.querySelectorAll('.modal-overlay.open').forEach(function(m){ m.classList.remove('open'); }); closeAllMenus(); }
+});
+
+/* ---------- Nav highlight + theme ---------- */
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('#sideNav a'));
+  var map = {}; links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+  var targets = Object.keys(map).map(function(id){ return document.getElementById(id); }).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ links.forEach(function(l){ l.classList.remove('active'); }); var l = map[en.target.id]; if(l) l.classList.add('active'); } });
+    }, {rootMargin:'-10% 0px -80% 0px'});
+    targets.forEach(function(t){ io.observe(t); });
+  }
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    var root = document.documentElement, cur = root.getAttribute('data-theme');
+    var isDark = cur ? cur === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  });
+})();
+</script>
+</body>
+</html>
