@@ -43,7 +43,7 @@ under `source/<repo>/` **only to read them** — to ground stories in real `file
 A `Ready` story is the developer's input. They attach it to their own agent, e.g.
 `/forge stories/<KEY>-<slug>/story.md`, whose final judge grades the code against **these** ACs.
 So Part 1 must stand alone, ACs must be checkable, and Open questions must be empty before Ready.
-The user hands the story over through Jira (description = Part 1, `story.md` attached).
+The user hands the story over through Jira: description = Part 1; attached = `story.md`, `analysis.md` (its Impact map is where the developer's agent starts), mockup and screenshots if any. `notes.md` stays here.
 
 ## Git
 
@@ -75,11 +75,13 @@ The user hands the story over through Jira (description = Part 1, `story.md` att
 | Status about to become `Ready` | Walk the Definition of Ready and list what is missing |
 | User asks for a code change, or to push / open an MR on an application repo | Decline (read-only), offer to write it into the story for the developer |
 | `Code read at` is older than the latest `source/` commit and the story is not Done | Offer to re-check the `file:line` references |
+| Story is `ui-change` and about to become `Ready` | Propose `/revue-ux` |
+| Code was read and `analysis.md` has no Impact map, or an AC has no row in it | Propose to complete the Impact map — it is what the developer's agent starts from |
 | `story.md` grows past 120 lines | Propose moving evidence and inventories to `analysis.md` |
 
 ### End-of-story routine (show the plan, wait for approval, then run it)
 
-1. Story: status `Ready` (or `Done`), Definition of Ready checked, Jira block filled.
+1. Story: status `Ready` (or `Done`), Definition of Ready checked, Jira block filled; `/revue-ux` passed for a `ui-change` story; Impact map complete if code was read.
 2. Write missing `decisions/` files; update `CONTEXT.md` if glossary or scope changed.
 3. `notes.md`: final state and anything handed over.
 4. Commit `<KEY>: <summary>`, merge `story/<KEY>-…` into `main`, push.
@@ -97,6 +99,8 @@ The user hands the story over through Jira (description = Part 1, `story.md` att
 - `/nouvelle-story <title or Jira key>` — create the story folder and its branch.
 - `/reprendre <KEY>` — reload a story and its dependencies.
 - `/fin-story` — end-of-story routine.
+- `/revue-ux [KEY]` — UX review of the story and mockup against the NEOS UX playbook.
+- `/grill-me` — (sbxw) get challenged on the story's gaps before Ready.
 - `/forge` is installed but is **not** used in this workspace: it is the developer's tool.
 
 ## Style

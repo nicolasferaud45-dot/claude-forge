@@ -31,7 +31,7 @@ existing screen chrome** (tokens read from the app source).
 ```
 stories/<KEY>-<short-slug>/
   story.md          the story — template: story-template.md (next to this file)
-  analysis.md       optional: investigation, evidence, measurements, full inventories
+  analysis.md       Impact map + evidence — required as soon as code was read (analysis-template.md)
   mockup.html       optional, self-contained (playbook §4)
   screenshots/      mockup-NN-<state>.png
   notes.md          working notes: progress, open questions, next step (never pasted to Jira)
@@ -70,7 +70,20 @@ git archaeology · alternatives considered and why rejected · exhaustive consum
 SQL, DDL and code blocks longer than 5 lines · diagrams of current vs target state · full risk
 registers · detailed test plans. The story links the section: "(analysis §2.1)".
 
-Create `analysis.md` only when the investigation does not fit the limit; most UI stories don't need one.
+## Impact map — the hand-off to the developer's agent
+
+As soon as you read application code for a story, write `analysis.md` from `analysis-template.md`
+(next to this file), starting with the **Impact map**: one row per place the change touches —
+`file:lines`, the change in one line, the AC it serves, and a confidence
+(`verified` / `inferred` / `NOT checked`).
+
+The developer's agent (`/forge`) seeds its reconnaissance from this table and checks what moved
+since `Code read at`, instead of exploring from zero. So:
+- every AC that implies a code change has at least one row;
+- list known gaps as `NOT checked` rows — an honest gap saves more time than a confident guess;
+- the story's "For developers" bullets are the 6 rows that matter most, not a second list.
+
+A story with no code read (pure functional or UI-only) has no analysis file.
 
 ## Acceptance criteria
 

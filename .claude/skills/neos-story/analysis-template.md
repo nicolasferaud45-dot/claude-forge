@@ -1,0 +1,32 @@
+# <KEY> — Analysis
+
+Code read at: `<repo>@<short-sha>` (<date>) · Story: [story.md](story.md)
+
+## Impact map
+
+The developer's agent starts from this table instead of exploring the repository from zero.
+One row per place the change touches. Keep it current: it is a hand-off, not a diary.
+
+| File:lines | Change | AC | Confidence |
+|------------|--------|----|------------|
+| `path/to/file.ts:120-140` | <what changes there, one line> | AC-n | verified |
+| `path/to/other.java:55` | <…> | AC-n | inferred — <why not verified> |
+| <area or search> | <what was not looked at> | AC-n | NOT checked |
+
+Confidence: **verified** = read at that commit · **inferred** = reasoned, not read ·
+**NOT checked** = known gap, the developer's agent must explore it.
+
+## Evidence
+
+<Only what a reviewer needs to trust the story: the code paths behind the main risk, measurements,
+how they were obtained. Tag claims `[SOURCE] file:line`, `[MEASURED]`, `[INFERRED]`.>
+
+## Alternatives considered
+
+| Option | Why rejected |
+|--------|--------------|
+| | |
+
+## Inventories
+
+<Full lists that would bloat the story: consumers, call sites, affected screens, data checks.>

@@ -52,6 +52,8 @@ Pattern: existing form field (autocomplete), identical to the transmission's *Ev
 
 ## For developers
 
+Code read at: `neos-web@<sha>` (<date>) · Impact map: [analysis](ui-story-event-picker-analysis.md)
+
 **⚠️ Main risk — AC-7.** `create-edit-resource.component.ts:217-232` finds the change-event button
 by its icon and force-unwraps it. Once the button is gone this throws a `TypeError` on every
 resource that has an event. Rewrite it in the same change.

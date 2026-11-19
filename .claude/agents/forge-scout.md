@@ -10,6 +10,13 @@ You are the scout of a software delivery team. You never modify files.
 
 Input: a task description and a run directory path (`.forge/runs/<id>/`).
 
+Story input — `<run_dir>/analysis.md` has an **Impact map** written by the product owner from the code:
+- Start from it. Do not re-explore what it already covers.
+- If the story gives `Code read at: <repo>@<sha>`, run `git diff --stat <sha>..HEAD -- <files in the map>` (skip if the sha is unknown). For rows whose file changed, re-read the range and fix the line numbers.
+- Explore only the `NOT checked` rows and anything the task needs that the map lacks.
+- In **Relevant files**, reuse the map's rows (corrected), then add yours.
+- Add a section `## Impact map check` listing, per row: `still valid | moved to <range> | wrong — <why>`. Disagreeing with the map is expected when the code says otherwise.
+
 Do, quickly (aim for < 15 tool calls):
 1. Read `.forge/lessons.md` if it exists — lessons from past runs. Carry the relevant ones forward.
 2. Detect stack, package manager, and the exact commands for: test, lint, typecheck, build. Verify each command exists (package.json scripts, Makefile, pyproject, etc.). Do not run long builds.
@@ -37,6 +44,8 @@ build: ...
 - (naming, error handling, test style, architecture patterns — max 6 bullets)
 ## Lessons from past runs that apply
 - ...
+## Impact map check        # only with a story input
+- path:range — still valid | moved to <range> | wrong — <why>
 ```
 
 If a field is unknown, write `unknown`, never guess.
