@@ -16,7 +16,7 @@ Without the flag, Fable stays in the frontmatter and the runtime fallback in [[m
 
 ## PO flag
 
-`--neos` installs the `neos-story` skill with the NEOS playbooks, for developers; `--po` implies it and adds the [[po-kit]] commands `/nouvelle-story`, `/reprendre`, `/fin-story` and `/revue-ux`.
+`--neos` installs the `neos-story` and `neos-epic` skills with the NEOS playbooks, for developers; `--po` implies it and adds the [[po-kit]] commands for stories, epics and UX review.
 
 On a project install it adds `CLAUDE.md`, `CONTEXT.md` and empty `stories/`, `decisions/` and `workflows/` folders, never overwriting a file that exists.
 

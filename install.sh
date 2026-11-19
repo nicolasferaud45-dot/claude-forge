@@ -3,9 +3,10 @@
 #        ./install.sh [--no-fable] [--po] <project>  -> project install (<project>/.claude)
 # --no-fable: architect & judge installed on Opus (effort xhigh) for plans without Fable access.
 #             Without it, /forge still falls back to Opus automatically at runtime if Fable is unavailable.
-# --neos:     also install the neos-story skill with the NEOS playbooks (developers: /forge then
+# --neos:     also install the neos-story and neos-epic skills with the NEOS playbooks (developers: /forge then
 #             reviews UI against the NEOS UX playbook and reads stories written with it).
-# --po:       --neos + the product-owner kit: /nouvelle-story, /reprendre, /fin-story, /revue-ux;
+# --po:       --neos + the product-owner kit: /nouvelle-story, /reprendre, /fin-story, /revue-ux,
+#             /nouvel-epic, /question-dev;
 #             on a project install, also CLAUDE.md, CONTEXT.md, the stories/ layout and a read-only
 #             source/ folder (existing files are never overwritten).
 set -euo pipefail
@@ -43,26 +44,33 @@ else
   echo "skills/ read-only -> orchestrator installed as command: $DEST/commands/forge.md"
 fi
 
+# NEOS skills. Fallback when skills/ is read-only: the skill becomes a command, its supporting files
+# live outside commands/ (every .md there becomes a command) and its relative paths become absolute.
+install_neos_skill() {
+  local name="$1"
+  if skills_writable "$name"; then
+    cp -R "$SRC/skills/$name/." "$DEST/skills/$name/"
+    echo "neos: $name skill -> $DEST/skills/$name/"
+  else
+    local kit="$DEST/$name"
+    mkdir -p "$kit"
+    cp -R "$SRC/skills/$name/." "$kit/"
+    sed -E -e "s#\`(references|examples)/#\`$kit/\1/#g" \
+           -e "s#\.\./neos-story/#$DEST/neos-story/#g" \
+           -e "s#(^|[^/A-Za-z-])((story|analysis|epic|questions)-template\.md)#\1$kit/\2#g" \
+      "$SRC/skills/$name/SKILL.md" > "$DEST/commands/$name.md"
+    echo "neos: skills/ read-only -> $name installed as command: $DEST/commands/$name.md (files in $kit)"
+  fi
+}
 if [ "$NEOS" = 1 ]; then
   mkdir -p "$DEST/commands"
-  if skills_writable neos-story; then
-    cp -R "$SRC/skills/neos-story/." "$DEST/skills/neos-story/"
-    echo "neos: neos-story skill -> $DEST/skills/neos-story/"
-  else
-    # Command fallback: supporting files live outside commands/ (every .md there becomes a command),
-    # and the relative paths in the skill are rewritten to absolute ones.
-    KIT="$DEST/neos-story"
-    mkdir -p "$KIT"
-    cp -R "$SRC/skills/neos-story/." "$KIT/"
-    sed -e "s#\`references/#\`$KIT/references/#g" -e "s#story-template.md#$KIT/story-template.md#g" \
-      "$SRC/skills/neos-story/SKILL.md" > "$DEST/commands/neos-story.md"
-    echo "neos: skills/ read-only -> neos-story installed as command: $DEST/commands/neos-story.md (files in $KIT)"
-  fi
+  install_neos_skill neos-story
+  install_neos_skill neos-epic
 fi
 
 if [ "$PO" = 1 ]; then
-  cp "$SRC"/commands/nouvelle-story.md "$SRC"/commands/reprendre.md "$SRC"/commands/fin-story.md "$SRC"/commands/revue-ux.md "$DEST/commands/"
-  echo "po: /nouvelle-story /reprendre /fin-story /revue-ux -> $DEST/commands/"
+  cp "$SRC"/commands/nouvelle-story.md "$SRC"/commands/reprendre.md "$SRC"/commands/fin-story.md "$SRC"/commands/revue-ux.md "$SRC"/commands/nouvel-epic.md "$SRC"/commands/question-dev.md "$DEST/commands/"
+  echo "po: /nouvelle-story /reprendre /fin-story /revue-ux /nouvel-epic /question-dev -> $DEST/commands/"
   if [ -n "$PROJECT" ]; then
     for f in CLAUDE.md CONTEXT.md; do
       if [ ! -e "$PROJECT/$f" ]; then
@@ -71,10 +79,10 @@ if [ "$PO" = 1 ]; then
         echo "po: $PROJECT/$f exists, left untouched — merge templates/po-project/$f by hand"
       fi
     done
-    for d in stories decisions workflows; do
+    for d in stories epics decisions workflows; do
       mkdir -p "$PROJECT/$d"; [ -n "$(ls -A "$PROJECT/$d")" ] || touch "$PROJECT/$d/.gitkeep"
     done
-    echo "po: stories/ decisions/ workflows/ ready in $PROJECT"
+    echo "po: stories/ epics/ decisions/ workflows/ ready in $PROJECT"
     # Application code is cloned under source/ to be read, never committed here.
     touch "$PROJECT/.gitignore"
     grep -qxF 'source/' "$PROJECT/.gitignore" || { echo 'source/' >> "$PROJECT/.gitignore"; echo "po: source/ added to $PROJECT/.gitignore"; }

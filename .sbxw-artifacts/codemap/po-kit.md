@@ -47,3 +47,9 @@ It exists so the developer's agent does not redo the product owner's exploration
 `/revue-ux` reviews a story and its mockup against the NEOS UX playbook before Ready, because the PO usually has no UX designer.
 
 The same playbook reaches the developer side: `install.sh --neos` installs the skill, the orchestrator copies the playbook into the run, and `forge-ux` applies it ahead of generic design guidance, so the code is reviewed against the rules the story was written with.
+
+## Technical epics
+
+For a technical project the PO frames and the developer owns the solution: `neos-epic` writes an epic with outcome acceptance criteria and questions, never a solution.
+
+The PO wanted to initiate projects such as a Java 8 to 21 migration without challenging technical choices. The session's value is a first impact pass on the read-only code, family by family (exchange formats, dates and locales, connections, performance, runtime, dependencies, tests, operations), so the developer misses nothing; each family that applies becomes an Impact map row and an outcome AC. A no-solution rule turns any tool or path the agent is tempted to recommend into a question for the developer. The epic folder then serves as the PO's point of answer: `/question-dev` logs each developer question in `questions.md`, classifies it as PO decision, fact or developer decision, and drafts an answer the PO approves.

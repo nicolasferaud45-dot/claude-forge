@@ -20,6 +20,7 @@ stories/<KEY>-<slug>/story.md   the story (template from the neos-story skill), 
 stories/<KEY>-<slug>/analysis.md   optional: investigation, evidence, measurements
 stories/<KEY>-<slug>/notes.md   working notes: progress, next step, open questions
 stories/<KEY>-<slug>/mockup.html + screenshots/   optional
+epics/<KEY>-<slug>/            technical epic: epic.md, analysis.md, questions.md (dev Q&A log), notes.md
 decisions/D-NNN-<slug>.md       one validated business rule per file
 workflows/WF-NNN-<slug>.md      business workflows
 ```
@@ -44,6 +45,13 @@ A `Ready` story is the developer's input. They attach it to their own agent, e.g
 `/forge stories/<KEY>-<slug>/story.md`, whose final judge grades the code against **these** ACs.
 So Part 1 must stand alone, ACs must be checkable, and Open questions must be empty before Ready.
 The user hands the story over through Jira: description = Part 1; attached = `story.md`, `analysis.md` (its Impact map is where the developer's agent starts), mockup and screenshots if any. `notes.md` stays here.
+
+## Technical epics
+
+The PO frames, the developer owns the solution. The PO makes a first impact pass on the code so the
+developer misses nothing, writes outcome ACs, and stays the point of contact: the developer's questions
+are logged and answered in the epic's `questions.md`. A developer working in another sbxw sandbox can
+also ask this one directly (`ask_other_sandbox`); the PO approves each answer.
 
 ## Git
 
@@ -77,6 +85,9 @@ The user hands the story over through Jira: description = Part 1; attached = `st
 | `Code read at` is older than the latest `source/` commit and the story is not Done | Offer to re-check the `file:line` references |
 | Story is `ui-change` and about to become `Ready` | Propose `/revue-ux` |
 | Code was read and `analysis.md` has no Impact map, or an AC has no row in it | Propose to complete the Impact map — it is what the developer's agent starts from |
+| User wants to start a technical project (migration, upgrade, platform change) | Propose `/nouvel-epic` |
+| User pastes or quotes a developer's question | Propose `/question-dev` |
+| A draft for an epic names a tool, library or migration path as the way to do it | Turn it into a question for the developer |
 | `story.md` grows past 120 lines | Propose moving evidence and inventories to `analysis.md` |
 
 ### End-of-story routine (show the plan, wait for approval, then run it)
@@ -99,6 +110,8 @@ The user hands the story over through Jira: description = Part 1; attached = `st
 - `/nouvelle-story <title or Jira key>` — create the story folder and its branch.
 - `/reprendre <KEY>` — reload a story and its dependencies.
 - `/fin-story` — end-of-story routine.
+- `/nouvel-epic <title>` — frame a technical epic: impact pass, outcome ACs, questions for the developer. No solution.
+- `/question-dev <KEY> <question>` — log a developer's question and draft your answer.
 - `/revue-ux [KEY]` — UX review of the story and mockup against the NEOS UX playbook.
 - `/grill-me` — (sbxw) get challenged on the story's gaps before Ready.
 - `/forge` is installed but is **not** used in this workspace: it is the developer's tool.
