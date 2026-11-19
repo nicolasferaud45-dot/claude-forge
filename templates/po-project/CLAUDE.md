@@ -9,6 +9,8 @@ Chat in the user's language; every file in this repository is written in English
 - **This is a product owner's workspace: no code is written here.** Stories, analyses, epics,
   mockups and decisions only. Implementation belongs to the developer; offer to describe it in the
   story instead.
+- **The PO may propose directions** (data model, architecture — never code); they are labelled
+  non-binding and the developer decides. You have no database access: propose read-only SQL, the PO runs it.
 - Code search goes through the `neos-code-scout` agent (read-only, separate context), never in the
   main session.
 
@@ -93,7 +95,9 @@ also ask this one directly (sbxw only: `ask_other_sandbox`); the PO approves eac
 | Code was read and `analysis.md` has no Impact map, or an AC has no row in it | Propose to complete the Impact map — it is what the developer's agent starts from |
 | User wants to start a technical project (migration, upgrade, platform change) | Propose `/nouvel-epic` |
 | User pastes or quotes a developer's question | Propose `/question-dev` |
-| A draft for an epic names a tool, library or migration path as the way to do it | Turn it into a question for the developer |
+| A draft presents a tool, library, design or migration path as decided | Label it a PO direction (non-binding) or make it a question for the developer |
+| The user contradicts an Impact map row or states a data-model fact | Re-check it, then record the outcome with evidence (row corrected or kept) |
+| A claim needs data to be confirmed | Write hypothesis `H-n` and a read-only SQL query for the user to run; record the result |
 | `story.md` grows past 120 lines | Propose moving evidence and inventories to `analysis.md` |
 
 ### End-of-story routine (show the plan, wait for approval, then run it)
@@ -116,7 +120,7 @@ also ask this one directly (sbxw only: `ask_other_sandbox`); the PO approves eac
 - `/nouvelle-story <title or Jira key>` — create the story folder and its branch.
 - `/reprendre <KEY>` — reload a story and its dependencies.
 - `/fin-story` — end-of-story routine.
-- `/nouvel-epic <title>` — frame a technical epic: impact pass, outcome ACs, questions for the developer. No solution.
+- `/nouvel-epic <title>` — frame a technical epic: impact pass, outcome ACs, your non-binding directions, questions for the developer.
 - `/question-dev <KEY> <question>` — log a developer's question and draft your answer.
 - `/revue-ux [KEY]` — UX review of the story and mockup against the NEOS UX playbook.
 - `/grill-me` — (sbxw only, if installed) get challenged on the story's gaps before Ready.

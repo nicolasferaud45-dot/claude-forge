@@ -25,8 +25,8 @@ than release R1 show an empty audio list. Revisions from R1 onward are correct.
 
 ## Acceptance criteria
 
-- **AC-1** `TechnicalBase.audios` uses **`mappedBy = "technicalBase"`** with a `@ManyToOne` back-reference
-  on `TechnicalAudio`. A unidirectional `@JoinColumn` **fails** this AC (it saves zero audit rows).
+- **AC-1** No membership table remains, live or audit: neither `TechnicalBaseTechnicalAudio_AUD` nor any
+  replacement middle audit table exists after the change.
 - **AC-2** All 24.3 M existing audios have `technicalBaseId` filled, and the reconciliation query returns
   0 mismatches before the junction table is dropped.
 - **AC-3** A new audio writes 1 live row and 1 audit row.
@@ -47,15 +47,18 @@ than release R1 show an empty audio list. Revisions from R1 onward are correct.
 
 ## For developers
 
-**⚠️ Non-negotiable: bidirectional `mappedBy`.** The obvious "add a `@JoinColumn`" saves **zero** audit
-rows: Envers recreates a middle audit table (measured 42 vs 42 vs 24 audit rows — analysis §2.1).
+**⚠️ Measured constraint (AC-1, AC-3):** a child-side foreign key alone saves **zero** audit rows — Envers
+recreates a middle audit table (measured 42 vs 42 vs 24 audit rows — analysis §2.1).
+
+**Proposed direction (PO, non-binding — the developer decides):** the audio holds the foreign key to its
+technical base, with a bidirectional association so no middle audit table is generated (measured: 24 audit
+rows vs 42). Online migration in dual-write steps (rollout below).
 
 **⚠️ Most likely bug: Dozer deep copy.** Both `TechnicalAudioMapping` classes wildcard-map new
 fields. Add `.exclude("technicalBase")` to both, and prove it with gate G-5 as the **first task**.
 
-- **New field** on `TechnicalAudio`: `@ManyToOne(fetch = LAZY, optional = false)`,
-  `@JoinColumn(name = "technicalBaseId", nullable = false)`, plus `@JsonIgnore` (payload unchanged) and
-  `@DiffIgnore` (as `TechnicalRequirement.java:40`).
+- **Payload and audit diff unchanged (AC-5, AC-7):** the new parent reference must stay out of the JSON
+  payload and the audit diff — existing pattern: `TechnicalRequirement.java:40`.
 - **Set the back-reference** in the 4 adders: `addAudios` `TechnicalBase.java:190`, `setAudios` `:139`,
   `addAudio` ×2 `TechnicalRequirement.java:141`, `:145`. Removers need nothing (`orphanRemoval` deletes).
 - **Only direct persist:** `TransmissionApplyTemplateServiceImpl.java:381-383` is the only direct persist — it

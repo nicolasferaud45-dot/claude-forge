@@ -1,6 +1,6 @@
 ---
 name: neos-epic
-description: Frame a technical epic as a product owner (e.g. "migrate NEOS from Java 8 to 21") - a first impact pass on the code so the developer misses nothing, outcome acceptance criteria, an Impact map, questions for the developer, and a log of the developer's questions and the PO's answers. Never proposes a technical solution. Use for /nouvel-epic, /question-dev, or when the user wants to start or follow a technical project and give its ownership to a developer.
+description: Frame a technical epic as a product owner (e.g. "migrate NEOS from Java 8 to 21") - a first impact pass on the code so the developer misses nothing, outcome acceptance criteria, an Impact map, questions for the developer, and a log of the developer's questions and the PO's answers. Never decides a technical solution: the PO may propose non-binding directions, the developer decides. Use for /nouvel-epic, /question-dev, or when the user wants to start or follow a technical project and give its ownership to a developer.
 effort: high
 ---
 
@@ -8,8 +8,8 @@ effort: high
 
 Chat in the user's language; every file in English.
 
-**The product owner owns why, when, the constraints and what must stay true.
-The developer owns how: the solution, the breakdown into stories, the order, the estimates.**
+**The product owner owns why, when, the constraints and what must stay true, and may propose
+directions. The developer decides how: the solution, the breakdown into stories, the order, the estimates.**
 Every file this skill writes respects that line. You never write production code, a patch or a
 migration script — not even "to show".
 
@@ -55,14 +55,35 @@ Goal: the developer must not miss an impact. Not: decide anything.
 - **Acceptance criteria are outcomes**, observable without reading code: "ENET/BBS XML outputs are
   byte-identical", "journeys J1–J5 pass the existing Playwright suite", "batch X runs within today's time".
   Never a solution ("add dependency X", "use tool Y", "go through version Z first").
-- **Questions for the developer**: every choice you noticed but must not make, phrased as a question.
+- **Questions for the developer**: every choice you noticed, phrased as a question.
+- **Proposed directions**: the PO's leads, if any, in the epic's non-binding section.
 - **Decisions the PO must take**: what the PO will have to arbitrate (scope, dates, feature trade-offs).
 
-## The no-solution rule
+## The no-decision rule
 
-If you catch yourself writing "should", "must use", "recommend", "the best approach", or naming a tool,
-library or migration path as the way to go: turn it into a question for the developer, or drop it.
-Facts stay ("library X is not compatible with Java 21 [SOURCE]"); verdicts go.
+ACs are outcomes, never a prescribed solution ("add dependency X", "use tool Y", "go through version Z
+first" are not ACs). Facts stay ("library X is not compatible with Java 21 [SOURCE]"). A way to do it is
+either a **PO direction** — labelled non-binding, at data-model or architecture level, never code — or
+a **question for the developer**. If you catch yourself writing "must use" or "the best approach" as a
+decision, rewrite it as one of those two.
+
+## The PO's knowledge, hypotheses and directions
+
+The product owner may know parts of the system (e.g. the data model) better than the code shows.
+Their input is evidence: check it, never obey or argue blindly.
+
+- **Challenge both ways.** When the PO contradicts an Impact map row, or you doubt a claim of theirs,
+  re-check it (`neos-code-scout`, or a query below) and record the outcome with its evidence.
+- **Hypotheses → queries.** You have no database access. When a fact needs data, write hypothesis
+  `H-n` and a **read-only** SQL query for the PO to run (`SELECT` only; `LIMIT` or sampling on large
+  tables; say whether it should run on QUAL or a replica rather than PROD). Record the pasted result
+  as `[MEASURED]` in `analysis.md` → *Hypotheses*, with the query.
+- **Proposed directions are welcome, never decisions.** The PO may propose how the need could be met,
+  down to the **data model and architecture** (tables, relations, keys, cardinality, migration shape,
+  data flow) — never to code (classes, annotations, methods, patches). They go in a section titled
+  *Proposed directions (PO, non-binding — the developer decides)*, each with what it solves and its
+  evidence or known trade-offs. ACs stay outcomes, so whichever direction the developer picks can
+  satisfy them.
 
 ## 3. Answer the developer (`/question-dev`)
 

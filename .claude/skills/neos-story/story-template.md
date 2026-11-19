@@ -50,6 +50,8 @@ Code read at: `<repo>@<short-sha>` (<date>)
 
 <!-- ≤ 6 bullets. Evidence, measurements, alternatives and full inventories go to analysis.md. -->
 
+**Proposed direction (PO, non-binding — the developer decides):** <data-model / architecture level, ≤ 5 lines, with evidence — delete if none>
+
 ### Test cases
 
 | # | Scenario | Expected |

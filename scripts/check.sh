@@ -59,6 +59,12 @@ grep -q '\.forge/runs/' .claude/skills/forge/SKILL.md || fail "forge SKILL must 
 grep -q 'neos-code-scout' .claude/skills/neos-story/SKILL.md || fail "neos-story must delegate code search to neos-code-scout"
 grep -q 'neos-code-scout' .claude/skills/neos-epic/SKILL.md || fail "neos-epic must delegate code search to neos-code-scout"
 grep -qi 'no code is written here' templates/po-project/CLAUDE.md || fail "PO CLAUDE.md lost its no-code rule"
+for f in .claude/skills/neos-story/SKILL.md .claude/skills/neos-epic/SKILL.md templates/po-project/CLAUDE.md; do
+  grep -q 'non-binding' "$f" || fail "$f: PO directions must be labelled non-binding (the developer decides)"; done
+for f in .claude/skills/neos-story/analysis-template.md .claude/skills/neos-epic/analysis-template.md; do
+  grep -q '^## Hypotheses' "$f" || fail "$f: Hypotheses section (PO-run read-only queries) missing"; done
+grep -q 'PO directions (non-binding)' .claude/agents/forge-analyst.md && grep -q 'PO directions (non-binding)' .claude/agents/forge-architect.md \
+  || fail "forge analyst/architect must carry PO directions to the decision"
 ok "invariants"
 
 # 8. Installer: syntax + the four modes in throwaway dirs.

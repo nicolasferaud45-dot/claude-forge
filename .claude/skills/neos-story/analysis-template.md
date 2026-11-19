@@ -24,11 +24,17 @@ Confidence: **verified** = read at that commit · **inferred** = reasoned, not r
 <Only what a reviewer needs to trust the story: the code paths behind the main risk, measurements,
 how they were obtained. Tag claims `[SOURCE] file:line`, `[MEASURED]`, `[INFERRED]`.>
 
-## Alternatives considered (functional options only — never a technical design)
+## Hypotheses
 
-| Option | Why rejected |
-|--------|--------------|
-| | |
+| # | Hypothesis | Query (read-only, run by the PO) | Result | Verdict |
+|---|------------|----------------------------------|--------|---------|
+| H-1 | <what we believe> | `SELECT …` | <pasted result, date, env> | confirmed / refuted |
+
+## Directions considered (PO, non-binding — the developer decides)
+
+| Direction (data model / architecture level) | What it solves | Evidence / trade-offs |
+|---------------------------------------------|----------------|-----------------------|
+| | | |
 
 ## Inventories
 

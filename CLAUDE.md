@@ -17,8 +17,8 @@ here is applied by `install.sh` to real projects, so it is held to these rules *
      `scripts/check.sh`; a reference read "always" must be needed always.
 2. **Consistency review**: the same rule must read the same in README, `templates/po-project/CLAUDE.md`,
    skills, commands, agents and the code map. Grep for the old wording and update every copy.
-3. **Role boundaries** hold: the PO kit never writes code; an epic never proposes a technical solution; a
-   story says where and what must change, never how to design it;
+3. **Role boundaries** hold: the PO kit never writes code; the PO may propose directions down to the data
+   model and architecture, always labelled non-binding — the developer decides; ACs stay outcomes;
    reviewers never edit; the tester never touches production code.
 4. **Run `scripts/check.sh`** — a hook also runs it on `git commit` and blocks on failure. Add a check
    there when you introduce a new invariant.

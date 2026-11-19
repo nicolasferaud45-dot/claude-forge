@@ -64,12 +64,30 @@ this story as its brief and its judge grades the code against these ACs, so Part
 - **⚠️ Main risk** first: the single thing most likely to break or cost the most, with `file:line`.
   Two ⚠️ at most.
 - **≤ 6 bullets**, each "where + what must change, `file:line`" — and an existing pattern to reuse when
-  there is one. Never a new design: how to build it is the developer's call.
+  there is one. A PO direction (see below) goes in its own short block, labelled non-binding.
 - **Test cases** — 3 to 6 rows.
 - **Scope** — out of scope, and what was not verified.
 - Technical stories may add one compact table (e.g. rollout steps, one line per step).
 
 **Whole story: target ≤ 90 lines, hard limit 120.** Over the limit → move content to `analysis.md`.
+
+## The PO's knowledge, hypotheses and directions
+
+The product owner may know parts of the system (e.g. the data model) better than the code shows.
+Their input is evidence: check it, never obey or argue blindly.
+
+- **Challenge both ways.** When the PO contradicts an Impact map row, or you doubt a claim of theirs,
+  re-check it (`neos-code-scout`, or a query below) and record the outcome with its evidence.
+- **Hypotheses → queries.** You have no database access. When a fact needs data, write hypothesis
+  `H-n` and a **read-only** SQL query for the PO to run (`SELECT` only; `LIMIT` or sampling on large
+  tables; say whether it should run on QUAL or a replica rather than PROD). Record the pasted result
+  as `[MEASURED]` in `analysis.md` → *Hypotheses*, with the query.
+- **Proposed directions are welcome, never decisions.** The PO may propose how the need could be met,
+  down to the **data model and architecture** (tables, relations, keys, cardinality, migration shape,
+  data flow) — never to code (classes, annotations, methods, patches). They go in a section titled
+  *Proposed directions (PO, non-binding — the developer decides)*, each with what it solves and its
+  evidence or known trade-offs. ACs stay outcomes, so whichever direction the developer picks can
+  satisfy them.
 
 ## What goes to `analysis.md`, not the story
 

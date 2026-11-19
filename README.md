@@ -18,12 +18,14 @@ Pour écrire des stories NEOS avec Claude, en gardant un historique repris d'une
 | `/nouvelle-story <titre ou clé Jira>` | Crée `stories/<KEY>-<slug>/story.md` + `notes.md` et propose la branche `story/<KEY>-…` |
 | `/reprendre <KEY>` | Recharge la story, ses notes et ses dépendances (`Depends on`) |
 | `/fin-story` | Clôture : Definition of Ready, décisions, commit, fusion dans `main` |
-| `/nouvel-epic <titre>` | Epic technique : première passe d'impact sur le code, AC de résultat, questions pour le dev. **Aucune solution** : le dev garde l'ownership et fait son découpage en stories. |
+| `/nouvel-epic <titre>` | Epic technique : première passe d'impact sur le code, AC de résultat, tes **pistes non contraignantes** (niveau data model / architecture), questions pour le dev. Le dev tranche et fait son découpage en stories. |
 | `/question-dev <KEY> <question>` | Consigne une question du dev dans `questions.md` et prépare ta réponse (à valider) |
 | `/revue-ux [KEY]` | Revue UX de la story et de la maquette contre le playbook NEOS, avant Ready |
 | `CLAUDE.md` (projet) | Règles de travail : Claude détecte une fin de story ou un changement de sujet et **propose** l'action (jamais de commit/push sans accord) |
 
 Passage au dev : le dev reçoit dans Jira la partie 1 de la story, `story.md` et `analysis.md`. L'**Impact map** en tête d'`analysis.md` (fichier:lignes, changement, AC, confiance) est le point de départ de son agent : `/forge story.md` vérifie ce qui a bougé depuis `Code read at` et n'explore que les trous. Le juge note le code contre les AC du PO. Le code applicatif est en **lecture seule** côté PO (`source/`).
+
+Ton expertise compte : Claude vérifie quand tu le contredis, te propose des **requêtes SQL en lecture seule** à lancer pour valider ses hypothèses (il n'a pas accès à la base), et consigne tes résultats. Tes pistes de solution sont bienvenues jusqu'au niveau data model / architecture, marquées « non-binding » : le dev décide.
 
 Règles d'or : **les fichiers sont la mémoire, pas la conversation** · une session = une story · `main` = référentiel validé, une branche par story, fusionnée à la fin.
 
