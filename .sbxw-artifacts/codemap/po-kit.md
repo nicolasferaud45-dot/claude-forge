@@ -46,7 +46,7 @@ It exists so the developer's agent does not redo the product owner's exploration
 
 `/revue-ux` reviews a story and its mockup against the NEOS UX playbook before Ready, because the PO usually has no UX designer.
 
-The same playbook reaches the developer side: `install.sh --neos` installs the skill, the orchestrator copies the playbook into the run, and `forge-ux` applies it ahead of generic design guidance, so the code is reviewed against the rules the story was written with.
+The same playbook reaches the developer side: `install.sh --neos` installs only the playbook (not the PO skills, whose descriptions would load into every developer session), the orchestrator copies it into the run, and `forge-ux` applies it ahead of generic design guidance, so the code is reviewed against the rules the story was written with.
 
 ## Technical epics
 

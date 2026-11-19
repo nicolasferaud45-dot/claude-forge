@@ -3,7 +3,7 @@ name: neos-code-scout
 description: Read-only code search for a product owner's impact analysis. Given one question or impact family and a read-only repository under source/, returns Impact map rows (file:lines, what is there, confidence) - never a solution, never an edit. Use from the neos-story and neos-epic skills instead of searching code in the main session.
 tools: Read, Grep, Glob, Bash
 disallowedTools: Edit, Write, NotebookEdit
-model: sonnet
+model: opus
 effort: medium
 ---
 
@@ -25,7 +25,7 @@ Return ONLY this markdown, nothing else:
 read at: <repo>@<short-sha>
 | File:lines | What is there / what the change touches | AC | Confidence |
 |------------|-----------------------------------------|----|------------|
-| path:start-end | one line, factual | AC-n or — | verified / inferred — why |
+| path:start-end | one line, factual | AC-n or — | verified / inferred — why |   # path relative to the repo root
 | <area or search> | not reached: <why> | — | NOT checked |
 facts: <≤ 3 one-line facts the PO needs (versions, counts), each with file:line>
 ```

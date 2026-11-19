@@ -1,7 +1,7 @@
 ---
 name: neos-epic
 description: Frame a technical epic as a product owner (e.g. "migrate NEOS from Java 8 to 21") - a first impact pass on the code so the developer misses nothing, outcome acceptance criteria, an Impact map, questions for the developer, and a log of the developer's questions and the PO's answers. Never proposes a technical solution. Use for /nouvel-epic, /question-dev, or when the user wants to start or follow a technical project and give its ownership to a developer.
-effort: xhigh
+effort: high
 ---
 
 # neos-epic — frame a technical epic, give the solution to the developer
@@ -18,7 +18,7 @@ migration script — not even "to show".
 ```
 epics/<KEY>-<slug>/
   epic.md        one page — template: epic-template.md (next to this file)
-  analysis.md    Impact map + evidence — template: ../neos-story/analysis-template.md
+  analysis.md    Impact map + facts — template: analysis-template.md (next to this file)
   questions.md   log of the developer's questions and the PO's answers — template: questions-template.md
   notes.md       PO working notes, never handed over
 ```
@@ -29,8 +29,9 @@ The developer's stories live elsewhere (their breakdown). The epic links them wh
 
 Goal: the developer must not miss an impact. Not: decide anything.
 
-1. Read the project's `CONTEXT.md`, the UX playbook journeys (`../neos-story/references/ux-playbook.md` §1),
-   and the read-only code under `source/` (`git -C source/<repo> pull --ff-only` first; record the sha).
+1. Read the project's `CONTEXT.md` and the UX playbook journeys (`../neos-story/references/ux-playbook.md` §1).
+   Update the read-only clone (`git -C source/<repo> pull --ff-only`) and record its sha — the code itself is
+   read by `neos-code-scout`, not in this session.
 2. Build the impact list **by family**. For a platform or library change, start from these and drop the
    ones the code shows are not concerned:
    - **Exchange formats** — XML, JSON, e-mails, files, external feeds: output must stay identical.
@@ -43,7 +44,7 @@ Goal: the developer must not miss an impact. Not: decide anything.
    - **Operations** — environments (TEST → QUAL → PROD), monitoring, runbooks, rollback.
    For other technical epics, derive the families from the change in the same spirit.
    **Search through the `neos-code-scout` agent: one call per family, all families in parallel
-   (one message)**, each with the repo path and the family's question. Keep only the rows it returns;
+   (one message)**, each with the repo path, the family's question and `effort: "high"` on the call — indirect impacts are what an epic must not miss. Keep only the rows it returns;
    open a file yourself only to check a doubtful row, by line range.
 3. For each family that applies: where it lives in the code (`file:line`, confidence
    `verified / inferred / NOT checked`) → Impact map in `analysis.md`; and what must remain true → an AC.

@@ -41,7 +41,7 @@ Playbooks : `.claude/skills/neos-story/references/` (version agent) et `docs/pla
 | forge-reviewer | correction, design, perf | Opus 5.5 | |
 | forge-security | OWASP/CWE, secrets, deps | Opus 5.5 | |
 | forge-ux | UX, a11y WCAG, DX CLI/API — applique le playbook UX du projet (NEOS) en priorité, sinon frontend-design | Sonnet 5.5 | |
-| neos-code-scout | recherche de code en lecture seule pour l'analyse d'impact du PO (renvoie des lignes d'Impact map) | Sonnet 5.5 | sort l'exploration du code de la session principale (Opus) |
+| neos-code-scout | recherche de code en lecture seule pour l'analyse d'impact du PO (renvoie des lignes d'Impact map) | Opus 5.5 (medium story, high epic) | contexte séparé : la session du PO garde les conclusions, pas les fichiers ; Opus pour ne rater aucun impact indirect |
 | forge-judge | vérifie chaque AC, note, ship/rework, écrit les leçons | Fable 5.2 | dernier verrou, appelé 1-2 fois |
 
 ## Boucles de rétroaction (toutes plafonnées)
@@ -71,7 +71,7 @@ Plafond atteint ou aucun progrès entre deux tours → escalade vers toi, pas de
 - **Sorties silencieuses** : tests/builds redirigés dans `$RUN/logs/`, lecture de `tail`/`grep` seulement.
 - **Orchestrateur léger** : il lit les verdicts (`jq`, `head`), pas les rapports.
 - **Taille S** : pas d'architecte (Fable) — le plan tient dans le brief.
-- **Effort** : tester et ux en `medium`.
+- **Effort** : tester et ux en `medium` (ux en `high` sur les tâches L), voir le tableau de routage.
 - **Tests sans agent quand ils passent** : le testeur écrit les tests en parallèle du builder sans les lancer ; l'orchestrateur lance la suite lui-même et n'appelle le testeur (mode triage) qu'en cas d'échec. Fichiers de tests d'acceptation réservés au testeur → pas de conflit d'édition.
 - **Juge** : réutilise les logs de checks si l'arbre git n'a pas changé (même tree id), et se concentre sur les critères d'acceptation.
 - **Leçons** : `.forge/lessons.md` plafonné à 25 lignes.

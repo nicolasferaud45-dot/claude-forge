@@ -9,7 +9,7 @@ Chat in the user's language; every file in this repository is written in English
 - **This is a product owner's workspace: no code is written here.** Stories, analyses, epics,
   mockups and decisions only. Implementation belongs to the developer; offer to describe it in the
   story instead.
-- Code search goes through the `neos-code-scout` agent (read-only, cheaper model), never in the
+- Code search goes through the `neos-code-scout` agent (read-only, separate context), never in the
   main session.
 
 - **Files are the memory, not the conversation.** Anything decided ends up in a file and is committed.
@@ -23,7 +23,7 @@ Chat in the user's language; every file in this repository is written in English
 ```
 CONTEXT.md                      product, scope, glossary, personas, links
 stories/<KEY>-<slug>/story.md   the story (template from the neos-story skill), ≤ 120 lines
-stories/<KEY>-<slug>/analysis.md   optional: investigation, evidence, measurements
+stories/<KEY>-<slug>/analysis.md   Impact map + evidence — required once code was read
 stories/<KEY>-<slug>/notes.md   working notes: progress, next step, open questions
 stories/<KEY>-<slug>/mockup.html + screenshots/   optional
 epics/<KEY>-<slug>/            technical epic: epic.md, analysis.md, questions.md (dev Q&A log), notes.md
@@ -48,7 +48,7 @@ under `source/<repo>/` **only to read them** — to ground stories in real `file
 ## Hand-off to development
 
 A `Ready` story is the developer's input. They attach it to their own agent, e.g.
-`/forge stories/<KEY>-<slug>/story.md`, whose final judge grades the code against **these** ACs.
+`/forge <path to the attached story.md>`, whose final judge grades the code against **these** ACs.
 So Part 1 must stand alone, ACs must be checkable, and Open questions must be empty before Ready.
 The user hands the story over through Jira: description = Part 1; attached = `story.md`, `analysis.md` (its Impact map is where the developer's agent starts), mockup and screenshots if any. `notes.md` stays here.
 
@@ -57,7 +57,7 @@ The user hands the story over through Jira: description = Part 1; attached = `st
 The PO frames, the developer owns the solution. The PO makes a first impact pass on the code so the
 developer misses nothing, writes outcome ACs, and stays the point of contact: the developer's questions
 are logged and answered in the epic's `questions.md`. A developer working in another sbxw sandbox can
-also ask this one directly (`ask_other_sandbox`); the PO approves each answer.
+also ask this one directly (sbxw only: `ask_other_sandbox`); the PO approves each answer.
 
 ## Git
 
@@ -72,7 +72,7 @@ also ask this one directly (`ask_other_sandbox`); the PO approves each answer.
 2. User names a story → read `story.md`, `notes.md` and every file in its `Depends on` cell.
    Summarise in ≤ 5 lines: goal, status, where we are, open questions. Check the current branch;
    offer to switch or create it, and to bring in new commits from `main`.
-3. User names nothing → list stories whose status is not `Done` (key, title, status, next step
+3. User names nothing → list stories and epics whose status is not `Done` (key, title, status, next step
    from `notes.md`) and propose to resume one or create a new one.
 
 ## Detect and propose — stop and offer the action as a numbered list
@@ -119,7 +119,7 @@ also ask this one directly (`ask_other_sandbox`); the PO approves each answer.
 - `/nouvel-epic <title>` — frame a technical epic: impact pass, outcome ACs, questions for the developer. No solution.
 - `/question-dev <KEY> <question>` — log a developer's question and draft your answer.
 - `/revue-ux [KEY]` — UX review of the story and mockup against the NEOS UX playbook.
-- `/grill-me` — (sbxw) get challenged on the story's gaps before Ready.
+- `/grill-me` — (sbxw only, if installed) get challenged on the story's gaps before Ready.
 - `/forge` is installed but is **not** used in this workspace: it is the developer's tool.
 
 ## Style

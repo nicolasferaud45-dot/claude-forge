@@ -41,6 +41,7 @@ stories/<KEY>-<short-slug>/
   mockup.html       optional, self-contained (playbook §4)
   screenshots/      mockup-NN-<state>.png
   notes.md          working notes: progress, open questions, next step (never pasted to Jira)
+  questions.md      optional: developer questions and answers (/question-dev), template in neos-epic
 ```
 
 `<KEY>` is the Jira key (`NEOSAM-5216`). Without one, use the next free `US-NNN`.
@@ -62,7 +63,8 @@ this story as its brief and its judge grades the code against these ACs, so Part
   Application code is **read-only** for the product owner (`source/<repo>/`): read it, never change it.
 - **⚠️ Main risk** first: the single thing most likely to break or cost the most, with `file:line`.
   Two ⚠️ at most.
-- **≤ 6 bullets**, each "what to do + `file:line`". Reuse before new code.
+- **≤ 6 bullets**, each "where + what must change, `file:line`" — and an existing pattern to reuse when
+  there is one. Never a new design: how to build it is the developer's call.
 - **Test cases** — 3 to 6 rows.
 - **Scope** — out of scope, and what was not verified.
 - Technical stories may add one compact table (e.g. rollout steps, one line per step).
@@ -79,9 +81,9 @@ registers · detailed test plans. The story links the section: "(analysis §2.1)
 ## Impact map — the hand-off to the developer's agent
 
 **Search code through the `neos-code-scout` agent, never in this session.** One call per question
-or area, independent calls in parallel (one message). It is read-only, runs on a cheaper model, and
+or area, independent calls in parallel (one message). It is read-only, works in its own context, and
 returns Impact map rows only — your context keeps conclusions, not Java files. Open a file yourself
-only to check one row you doubt, by line range.
+only to check one row you doubt, by line range. Default effort (medium) is enough for a story's narrow scope.
 
 As soon as you read application code for a story, write `analysis.md` from `analysis-template.md`
 (next to this file), starting with the **Impact map**: one row per place the change touches —

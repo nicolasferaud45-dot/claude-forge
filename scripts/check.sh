@@ -71,8 +71,13 @@ for f in CLAUDE.md CONTEXT.md .gitignore .claude/settings.json .claude/agents/ne
   [ -e "$T/po/$f" ] || fail "install --po: missing $f"; done
 python3 -m json.tool "$T/po/.claude/settings.json" >/dev/null 2>&1 || fail "install --po: settings.json is not valid JSON"
 grep -q 'Edit(./source/\*\*)' "$T/po/.claude/settings.json" || fail "install --po: source/ not read-only"
+[ -d "$T/po/source" ] || fail "install --po: source/ folder missing"
+grep -q '.claude/forge/ux-playbook.md' .claude/skills/forge/SKILL.md || fail "forge SKILL does not look for the --neos playbook path"
+awk '/^## 0\. Setup/{s=1} /^## 1\. Scout/{exit} s&&/Story input/{f=1} END{exit !f}' .claude/skills/forge/SKILL.md || fail "story input must be handled in Setup, before the scout"
 ./install.sh --neos "$T/neos" >/dev/null || fail "install --neos failed"
 [ -e "$T/neos/CLAUDE.md" ] && fail "install --neos must not write CLAUDE.md"
+[ -e "$T/neos/.claude/forge/ux-playbook.md" ] || fail "install --neos: UX playbook missing"
+[ -e "$T/neos/.claude/skills/neos-story" ] && fail "install --neos must not install PO skills"
 ./install.sh "$T/plain" >/dev/null || fail "plain install failed"
 [ -e "$T/plain/.claude/skills/neos-story" ] && fail "plain install must not add NEOS skills"
 chmod a-w "$T/home/.claude/skills"

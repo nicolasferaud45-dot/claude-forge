@@ -8,6 +8,7 @@ here is applied by `install.sh` to real projects, so it is held to these rules *
 1. **Efficiency review** of what you touched:
    - Model and effort fit the job (table in `.claude/skills/forge/SKILL.md` → *Model & effort routing*):
      mechanical work on haiku/sonnet, judgment on opus, Fable only where depth pays (M/L design, final gate).
+     Never trade recall for cost where a miss is expensive (impact analysis, security, final gate).
    - Code exploration never happens in a main session: it goes to a read-only agent
      (`forge-scout` in the pipeline, `neos-code-scout` for the PO) that returns rows, not files.
    - Agents get **paths, not contents**; outputs are verdicts or rows, not reports; long command
@@ -16,7 +17,8 @@ here is applied by `install.sh` to real projects, so it is held to these rules *
      `scripts/check.sh`; a reference read "always" must be needed always.
 2. **Consistency review**: the same rule must read the same in README, `templates/po-project/CLAUDE.md`,
    skills, commands, agents and the code map. Grep for the old wording and update every copy.
-3. **Role boundaries** hold: the PO kit never writes code and never proposes a technical solution;
+3. **Role boundaries** hold: the PO kit never writes code; an epic never proposes a technical solution; a
+   story says where and what must change, never how to design it;
    reviewers never edit; the tester never touches production code.
 4. **Run `scripts/check.sh`** — a hook also runs it on `git commit` and blocks on failure. Add a check
    there when you introduce a new invariant.
@@ -29,7 +31,10 @@ here is applied by `install.sh` to real projects, so it is held to these rules *
 - Subagent frontmatter: `model` (haiku/sonnet/opus/fable/full id/inherit), `effort` (low…max),
   `tools`, `disallowedTools`. The Agent call can override `model` (alias only) and `effort`.
 - Skill/command frontmatter `model` and `effort` apply **to the current turn only**.
-- The built-in Explore agent runs on the session's model (Opus here) — use a dedicated agent for cheap search.
+- The built-in Explore agent runs on the session's model — use a dedicated agent to keep search out of the
+  main context and to control its model (`neos-code-scout` is on Opus on purpose: recall over cost).
 - `permissions.deny` blocks in every mode, `bypassPermissions` included; a single-segment pattern
-  like `node_modules/**` matches at any depth. It does not stop a script that opens files itself.
+  like `node_modules/**` matches at any depth. It does not stop a script that opens files itself, nor
+  Bash writes: read-only agents that keep Bash (scouts, reviewers) are read-only **by prompt**; the hard
+  guarantee for `source/` is a read-only repository token.
 - Opus 5.5 at `medium` matches Opus 5 at `high`; 5.5 models default to `medium`.

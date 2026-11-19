@@ -61,12 +61,13 @@ The orchestrator itself only routes work; the main session does not need Fable. 
    - `$RUN/delta-i.patch` = `git diff $(cat tree-<i-1>.txt) $(cat tree-i.txt)` (for re-reviews, i ≥ 2)
    Not a git repo: write the changed-file list to `$RUN/files.txt` instead.
 5. `mkdir -p $RUN/logs`. Track progress with the task tool: one item per phase below.
+6. **Story input.** If the prompt is, or points to, a story file (a `story.md` with numbered `AC-n`, e.g. from the `neos-story` skill, often attached to a Jira ticket), copy it to `$RUN/story.md`, and the `analysis.md` beside it (if any) to `$RUN/analysis.md` — before the scout runs, which seeds from its Impact map. Its ACs are the product owner's contract: if its *Open questions* section is not empty, show those questions to the user and ask whether to proceed before any agent runs. Tell every later agent that `story.md` exists.
+7. **UX playbook.** If a project UX playbook exists — first found of `docs/ux-playbook.md`, `.claude/forge/ux-playbook.md`, `~/.claude/forge/ux-playbook.md`, `.claude/skills/neos-story/references/ux-playbook.md`, `~/.claude/skills/neos-story/references/ux-playbook.md`, `~/.claude/neos-story/references/ux-playbook.md` — copy it to `$RUN/ux-playbook.md`. The UX reviewer applies it.
 
 ## 1. Scout (haiku)
 
-Agent `forge-scout` with the prompt + `$RUN`. Save its output to `$RUN/scout.md`. With a story input, the scout starts from the story's Impact map (see its definition) — the product owner's analysis is the starting point, not something to redo.
+Agent `forge-scout` with the prompt + `$RUN`. Save its output to `$RUN/scout.md`. With a story input (Setup §6), the scout starts from the story's Impact map (see its definition) — the product owner's analysis is the starting point, not something to redo.
 
-**UX playbook.** If a project UX playbook exists — first found of `docs/ux-playbook.md`, `.claude/skills/neos-story/references/ux-playbook.md`, `~/.claude/skills/neos-story/references/ux-playbook.md`, `~/.claude/neos-story/references/ux-playbook.md` — copy it to `$RUN/ux-playbook.md`. The UX reviewer applies it.
 
 Pick the pipeline from the triage (flags override):
 
@@ -78,7 +79,7 @@ Pick the pipeline from the triage (flags override):
 
 With a story input and size S, the brief's ACs are the story's `AC-n`, copied verbatim.
 
-## Model & effort routing (per Agent call — overrides the agent's frontmatter)
+## Model & effort routing (per Agent call — overrides the agent's frontmatter unless the cell says *frontmatter*)
 
 Spend where quality pays (design, code, final gate on real work); save on mechanical or small work.
 Overrides are passed as `model` (alias) and `effort` on the Agent call.
@@ -87,20 +88,19 @@ Overrides are passed as `model` (alias) and `effort` on the Agent call.
 |---|---|---|---|---|
 | scout | haiku · low | haiku · low | haiku · low | mechanical; seeded by the story's Impact map when there is one |
 | analyst | — | opus · high (**sonnet · medium** with a story input) | same as M | with a story the ACs already exist: it copies and checks |
-| architect | — | fable · high | fable · high | depth pays, 1–3 calls |
+| architect | — | frontmatter (fable · high) | frontmatter (fable · high) | depth pays, 1–3 calls; no override, so `--no-fable` installs stay on Opus |
 | critic | — | opus · high | opus · **xhigh** | independent model from the architect |
 | builder | opus · high | opus · **xhigh** | opus · **xhigh** | code quality is the product |
 | tester | sonnet · medium | sonnet · medium | sonnet · medium | volume, independence |
 | reviewer | **sonnet · high** | opus · high | opus · **xhigh** | small diffs do not need Opus |
 | security | opus · high | opus · **xhigh** | opus · **xhigh** | only when security-sensitive |
 | ux | sonnet · medium | sonnet · medium | sonnet · high | rules come from the playbook |
-| judge | **opus · high** | fable · high | fable · high | Fable only where there is enough to judge |
+| judge | **opus · high** | frontmatter (fable · high) | frontmatter (fable · high) | Fable only where there is enough to judge |
 
-Fable fallback (below) still applies to every fable row. Record the routing actually used in `$RUN/models.txt`.
+The Fable fallback above applies to every *frontmatter (fable)* cell. Record the routing actually used in `$RUN/models.txt`.
 
 ## 2. Analysis (opus)
 
-**Story input.** If the prompt is, or points to, a story file (a `story.md` with numbered `AC-n`, e.g. from the `neos-story` skill), copy it to `$RUN/story.md`, and the `analysis.md` beside it (if any) to `$RUN/analysis.md`; tell the scout and the analyst. Its ACs are the product owner's contract: if its *Open questions* section is not empty, show those questions to the user and ask whether to proceed before any agent runs.
 
 Agent `forge-analyst` → `$RUN/brief.md`. If it returns blocking questions, ask the user with AskUserQuestion (all in one call), append answers to `brief.md` under `## Answers`, continue.
 
@@ -152,7 +152,7 @@ while active and iter <= 3:
     if not blocking: break
     if blocking ids == previous iteration's blocking ids: escalate (no progress)
     builder(fix, those findings files)
-    tester runs suite (regression check); failures go to the builder in the same iteration
+    you run the test suite (regression check, as in §4); on failure call the tester in triage mode, failures go to the builder in the same iteration
     re-run reviewers in `active` with their previous findings + builder log
     iter += 1
 ```
