@@ -41,6 +41,8 @@ Pattern: <A–I / existing field type / custom (justified below) / No UI change 
 
 ## For developers
 
+Code read at: `<repo>@<short-sha>` (<date>)
+
 **⚠️ Main risk:** <the one thing most likely to break or cost the most, with `file:line`>
 
 - **<topic>:** <what to do, `file:line`>

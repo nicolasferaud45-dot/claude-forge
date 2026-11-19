@@ -64,7 +64,9 @@ The orchestrator itself only routes work; the main session does not need Fable. 
 
 ## 1. Scout (haiku)
 
-Agent `forge-scout` with the prompt + `$RUN`. Save its output to `$RUN/scout.md`.
+Agent `forge-scout` with the prompt + `$RUN`. Save its output to `$RUN/scout.md`. With a story input, the scout starts from the story's Impact map (see its definition) — the product owner's analysis is the starting point, not something to redo.
+
+**UX playbook.** If a project UX playbook exists — first found of `docs/ux-playbook.md`, `.claude/skills/neos-story/references/ux-playbook.md`, `~/.claude/skills/neos-story/references/ux-playbook.md`, `~/.claude/neos-story/references/ux-playbook.md` — copy it to `$RUN/ux-playbook.md`. The UX reviewer applies it.
 
 Pick the pipeline from the triage (flags override):
 
@@ -75,6 +77,8 @@ Pick the pipeline from the triage (flags override):
 | L | yes | 2–3 options | ≤ 2 | yes | reviewer + security + ux if has_ui | yes |
 
 ## 2. Analysis (opus)
+
+**Story input.** If the prompt is, or points to, a story file (a `story.md` with numbered `AC-n`, e.g. from the `neos-story` skill), copy it to `$RUN/story.md`, and the `analysis.md` beside it (if any) to `$RUN/analysis.md`; tell the scout and the analyst. Its ACs are the product owner's contract: if its *Open questions* section is not empty, show those questions to the user and ask whether to proceed before any agent runs.
 
 Agent `forge-analyst` → `$RUN/brief.md`. If it returns blocking questions, ask the user with AskUserQuestion (all in one call), append answers to `brief.md` under `## Answers`, continue.
 
@@ -145,7 +149,7 @@ Agent `forge-judge` (model per the Fable fallback rules) with `$RUN` and the dif
 ## 7. Report to the user
 
 Lead with what now works and how to try it (a command or URL). Then, short:
-- judge score and AC table (met / not met)
+- judge score and AC table (met / not met) — with a story input, the story's `AC-n` first, under their original ids, so the product owner can check them one by one
 - loop counts (critique rounds, test iterations, review iterations) — visible feedback on the pipeline itself
 - models actually used for architect and judge (Fable or Opus fallback)
 - residual risks and minor findings not fixed

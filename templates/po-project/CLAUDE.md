@@ -24,6 +24,27 @@ decisions/D-NNN-<slug>.md       one validated business rule per file
 workflows/WF-NNN-<slug>.md      business workflows
 ```
 
+## Source code is read-only
+
+The product owner writes stories; developers write code. Application repositories are cloned
+under `source/<repo>/` **only to read them** — to ground stories in real `file:line` evidence.
+
+- Never edit, create or delete a file under `source/`. Never commit, push, or open a merge request
+  there. Never run `/forge` or any build that writes into it.
+- Before reading, update the clone: `git -C source/<repo> pull --ff-only`. Record the commit you
+  read in the story (`Code read at: <repo>@<short-sha>`), so the developer knows how fresh the
+  `file:line` references are.
+- If the user asks for a code change: say it belongs to a developer, and offer to put it in the
+  story's developer section instead.
+- `source/` is git-ignored here: code never enters this repository.
+
+## Hand-off to development
+
+A `Ready` story is the developer's input. They attach it to their own agent, e.g.
+`/forge stories/<KEY>-<slug>/story.md`, whose final judge grades the code against **these** ACs.
+So Part 1 must stand alone, ACs must be checkable, and Open questions must be empty before Ready.
+The user hands the story over through Jira: description = Part 1; attached = `story.md`, `analysis.md` (its Impact map is where the developer's agent starts), mockup and screenshots if any. `notes.md` stays here.
+
 ## Git
 
 - `main` = validated reference, shared by every session and sandbox.
@@ -52,11 +73,15 @@ workflows/WF-NNN-<slug>.md      business workflows
 | A change touches a `Done` story | Say so: new story, or explicit reopening |
 | The story is `ui-change` and has no mockup | Offer to build one |
 | Status about to become `Ready` | Walk the Definition of Ready and list what is missing |
+| User asks for a code change, or to push / open an MR on an application repo | Decline (read-only), offer to write it into the story for the developer |
+| `Code read at` is older than the latest `source/` commit and the story is not Done | Offer to re-check the `file:line` references |
+| Story is `ui-change` and about to become `Ready` | Propose `/revue-ux` |
+| Code was read and `analysis.md` has no Impact map, or an AC has no row in it | Propose to complete the Impact map — it is what the developer's agent starts from |
 | `story.md` grows past 120 lines | Propose moving evidence and inventories to `analysis.md` |
 
 ### End-of-story routine (show the plan, wait for approval, then run it)
 
-1. Story: status `Ready` (or `Done`), Definition of Ready checked, Jira block filled.
+1. Story: status `Ready` (or `Done`), Definition of Ready checked, Jira block filled; `/revue-ux` passed for a `ui-change` story; Impact map complete if code was read.
 2. Write missing `decisions/` files; update `CONTEXT.md` if glossary or scope changed.
 3. `notes.md`: final state and anything handed over.
 4. Commit `<KEY>: <summary>`, merge `story/<KEY>-…` into `main`, push.
@@ -74,7 +99,9 @@ workflows/WF-NNN-<slug>.md      business workflows
 - `/nouvelle-story <title or Jira key>` — create the story folder and its branch.
 - `/reprendre <KEY>` — reload a story and its dependencies.
 - `/fin-story` — end-of-story routine.
-- `/forge <task>` — hand a ready story to the forge delivery pipeline (code changes).
+- `/revue-ux [KEY]` — UX review of the story and mockup against the NEOS UX playbook.
+- `/grill-me` — (sbxw) get challenged on the story's gaps before Ready.
+- `/forge` is installed but is **not** used in this workspace: it is the developer's tool.
 
 ## Style
 
