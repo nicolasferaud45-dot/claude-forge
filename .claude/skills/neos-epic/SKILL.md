@@ -10,8 +10,15 @@ Chat in the user's language; every file in English.
 
 **The product owner owns why, when, the constraints and what must stay true, and may propose
 directions. The developer decides how: the solution, the breakdown into stories, the order, the estimates.**
-Every file this skill writes respects that line. You never write production code, a patch or a
-migration script — not even "to show".
+Every file this skill writes respects that line by default: you do not start writing production code
+or a migration on your own initiative.
+
+**These are defaults, not a cage.** They describe how to produce good PO deliverables when the
+user leaves it to you. An explicit request from the user always wins: do exactly what they ask — a
+query, a script, a long story, code to look at, a format of their own — without adding restrictions
+they did not ask for and without lecturing. Mention a default at most once, in one line, only when it
+really matters, and never block on it.
+
 
 ## Output layout
 
@@ -44,8 +51,8 @@ Goal: the developer must not miss an impact. Not: decide anything.
    - **Operations** — environments (TEST → QUAL → PROD), monitoring, runbooks, rollback.
    For other technical epics, derive the families from the change in the same spirit.
    **Search through the `neos-code-scout` agent: one call per family, all families in parallel
-   (one message)**, each with the repo path, the family's question and `effort: "high"` on the call — indirect impacts are what an epic must not miss. Keep only the rows it returns;
-   open a file yourself only to check a doubtful row, by line range.
+   (one message)**, each with the repo path, the family's question and `effort: "high"` on the call — indirect impacts are what an epic must not miss. Keep the rows it returns;
+   open a file yourself to check a doubtful row, or whenever the user asks to see code.
 3. For each family that applies: where it lives in the code (`file:line`, confidence
    `verified / inferred / NOT checked`) → Impact map in `analysis.md`; and what must remain true → an AC.
 4. Look up external facts the epic depends on (support end dates, deprecations) and cite the source.
@@ -70,17 +77,17 @@ decision, rewrite it as one of those two.
 ## The PO's knowledge, hypotheses and directions
 
 The product owner may know parts of the system (e.g. the data model) better than the code shows.
-Their input is evidence: check it, never obey or argue blindly.
+Their input is evidence: check it rather than conceding or insisting blindly.
 
 - **Challenge both ways.** When the PO contradicts an Impact map row, or you doubt a claim of theirs,
   re-check it (`neos-code-scout`, or a query below) and record the outcome with its evidence.
-- **Hypotheses → queries.** You have no database access. When a fact needs data, write hypothesis
-  `H-n` and a **read-only** SQL query for the PO to run (`SELECT` only; `LIMIT` or sampling on large
-  tables; say whether it should run on QUAL or a replica rather than PROD). Record the pasted result
-  as `[MEASURED]` in `analysis.md` → *Hypotheses*, with the query.
-- **Proposed directions are welcome, never decisions.** The PO may propose how the need could be met,
-  down to the **data model and architecture** (tables, relations, keys, cardinality, migration shape,
-  data flow) — never to code (classes, annotations, methods, patches). They go in a section titled
+- **Hypotheses → queries.** You have no database access. When *you* need data to confirm a fact,
+  write hypothesis `H-n` and a query for the PO to run, and record the pasted result as `[MEASURED]`
+  in `analysis.md` → *Hypotheses*, with the query. When the **user asks for a query**, write the query
+  they asked for, as they asked — no `LIMIT`, no sampling, no caveats added.
+- **Proposed directions are welcome; the developer decides.** The PO may propose how the need could be
+  met — typically at **data model and architecture** level (tables, relations, keys, cardinality,
+  migration shape, data flow); if they want to go further, follow them. They go in a section titled
   *Proposed directions (PO, non-binding — the developer decides)*, each with what it solves and its
   evidence or known trade-offs. ACs stay outcomes, so whichever direction the developer picks can
   satisfy them.

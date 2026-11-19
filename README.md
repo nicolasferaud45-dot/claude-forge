@@ -27,6 +27,8 @@ Passage au dev : le dev reçoit dans Jira la partie 1 de la story, `story.md` et
 
 Ton expertise compte : Claude vérifie quand tu le contredis, te propose des **requêtes SQL en lecture seule** à lancer pour valider ses hypothèses (il n'a pas accès à la base), et consigne tes résultats. Tes pistes de solution sont bienvenues jusqu'au niveau data model / architecture, marquées « non-binding » : le dev décide.
 
+**Ce kit fixe des réglages par défaut, pas un carcan** : une demande explicite de ta part passe toujours avant (une requête telle que tu la veux, un script, une story plus longue…). Seule limite dure : `source/` en lecture seule, ton choix, que Claude t'explique comment lever si tu le demandes.
+
 Règles d'or : **les fichiers sont la mémoire, pas la conversation** · une session = une story · `main` = référentiel validé, une branche par story, fusionnée à la fin.
 
 Playbooks : `.claude/skills/neos-story/references/` (version agent) et `docs/playbooks/neos-product-ux-playbook.html` (version complète, à ouvrir dans un navigateur).

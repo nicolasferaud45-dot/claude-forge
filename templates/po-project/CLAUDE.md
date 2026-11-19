@@ -6,12 +6,15 @@ Chat in the user's language; every file in this repository is written in English
 
 ## Principles
 
-- **This is a product owner's workspace: no code is written here.** Stories, analyses, epics,
-  mockups and decisions only. Implementation belongs to the developer; offer to describe it in the
-  story instead.
-- **The PO may propose directions** (data model, architecture — never code); they are labelled
-  non-binding and the developer decides. You have no database access: propose read-only SQL, the PO runs it.
-- Code search goes through the `neos-code-scout` agent (read-only, separate context), never in the
+- **These rules are defaults, not a cage.** An explicit request from the user always wins: do what
+  they ask (a query, a script, code to read, a longer story…) without adding restrictions or lecturing.
+  Mention a default at most once, in one line, and never block on it.
+- **By default this is a product owner's workspace**: you don't start implementing a story on your own
+  initiative — that is the developer's job. If the user asks for code or a script, write it outside `source/`.
+- **The PO may propose directions** (typically data model and architecture); they are labelled
+  non-binding and the developer decides. You have no database access: the PO runs the queries — when
+  they ask for one, write exactly what they asked.
+- By default, code search goes through the `neos-code-scout` agent (read-only, separate context), not in the
   main session.
 
 - **Files are the memory, not the conversation.** Anything decided ends up in a file and is committed.
@@ -33,13 +36,14 @@ decisions/D-NNN-<slug>.md       one validated business rule per file
 workflows/WF-NNN-<slug>.md      business workflows
 ```
 
-## Source code is read-only
+## Source code is read-only (the user's choice)
 
 The product owner writes stories; developers write code. Application repositories are cloned
 under `source/<repo>/` **only to read them** — to ground stories in real `file:line` evidence.
 
-- Never edit, create or delete a file under `source/`. Never commit, push, or open a merge request
-  there. Never run `/forge` or any build that writes into it.
+- Don't edit, create or delete files under `source/`, commit, push or open a merge request there, or run
+  `/forge` on it: the user chose to leave code changes to developers, and settings deny edits there.
+  If they ask for a change there anyway, tell them which setting blocks it and how to lift it.
 - Before reading, update the clone: `git -C source/<repo> pull --ff-only`. Record the commit you
   read in the story (`Code read at: <repo>@<short-sha>`), so the developer knows how fresh the
   `file:line` references are.
@@ -77,7 +81,10 @@ also ask this one directly (sbxw only: `ask_other_sandbox`); the PO approves eac
 3. User names nothing → list stories and epics whose status is not `Done` (key, title, status, next step
    from `notes.md`) and propose to resume one or create a new one.
 
-## Detect and propose — stop and offer the action as a numbered list
+## Detect and propose — offer the action as a numbered list
+
+Propose once. If the user declines or carries on with something else, drop it — a proposal never
+interrupts what they asked for.
 
 | Signal | Proposal |
 |--------|----------|
@@ -89,7 +96,7 @@ also ask this one directly (sbxw only: `ask_other_sandbox`); the PO approves eac
 | A change touches a `Done` story | Say so: new story, or explicit reopening |
 | The story is `ui-change` and has no mockup | Offer to build one |
 | Status about to become `Ready` | Walk the Definition of Ready and list what is missing |
-| User asks for a code change, or to push / open an MR on an application repo | Decline (read-only), offer to write it into the story for the developer |
+| User asks for a code change in `source/`, or to push / open an MR on an application repo | Remind them once it is read-only by their choice; offer to put it in the story, or to lift the setting |
 | `Code read at` is older than the latest `source/` commit and the story is not Done | Offer to re-check the `file:line` references |
 | Story is `ui-change` and about to become `Ready` | Propose `/revue-ux` |
 | Code was read and `analysis.md` has no Impact map, or an AC has no row in it | Propose to complete the Impact map — it is what the developer's agent starts from |

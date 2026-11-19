@@ -58,7 +58,11 @@ ok "size budgets"
 grep -q '\.forge/runs/' .claude/skills/forge/SKILL.md || fail "forge SKILL must ignore .forge/runs/ only (lessons are committed)"
 grep -q 'neos-code-scout' .claude/skills/neos-story/SKILL.md || fail "neos-story must delegate code search to neos-code-scout"
 grep -q 'neos-code-scout' .claude/skills/neos-epic/SKILL.md || fail "neos-epic must delegate code search to neos-code-scout"
-grep -qi 'no code is written here' templates/po-project/CLAUDE.md || fail "PO CLAUDE.md lost its no-code rule"
+for f in .claude/skills/neos-story/SKILL.md .claude/skills/neos-epic/SKILL.md templates/po-project/CLAUDE.md; do
+  grep -qi 'defaults, not a cage' "$f" || fail "$f: lost the 'defaults, not a cage' principle (explicit request wins)"
+  grep -qi "don't start implementing\|do not start implementing\|do not start writing production code" "$f" || fail "$f: lost the default 'PO does not implement on its own initiative'"
+done
+grep -nE 'hard limit|Decline \(read-only\)|`LIMIT` or sampling' .claude/skills/*/SKILL.md templates/po-project/CLAUDE.md && fail "restrictive wording is back (see lines above)"
 for f in .claude/skills/neos-story/SKILL.md .claude/skills/neos-epic/SKILL.md templates/po-project/CLAUDE.md; do
   grep -q 'non-binding' "$f" || fail "$f: PO directions must be labelled non-binding (the developer decides)"; done
 for f in .claude/skills/neos-story/analysis-template.md .claude/skills/neos-epic/analysis-template.md; do

@@ -17,13 +17,16 @@ here is applied by `install.sh` to real projects, so it is held to these rules *
      `scripts/check.sh`; a reference read "always" must be needed always.
 2. **Consistency review**: the same rule must read the same in README, `templates/po-project/CLAUDE.md`,
    skills, commands, agents and the code map. Grep for the old wording and update every copy.
-3. **Role boundaries** hold: the PO kit never writes code; the PO may propose directions down to the data
+3. **Defaults, not a cage.** The kit must never make Claude less capable than vanilla Claude: every PO rule
+   is a default the user's explicit request overrides. Hard limits only where the user chose them
+   (`source/` read-only) or for safety. A new rule that would refuse or water down a plain request is a bug.
+4. **Role boundaries** hold: the PO kit never writes code; the PO may propose directions down to the data
    model and architecture, always labelled non-binding — the developer decides; ACs stay outcomes;
    reviewers never edit; the tester never touches production code.
-4. **Run `scripts/check.sh`** — a hook also runs it on `git commit` and blocks on failure. Add a check
+5. **Run `scripts/check.sh`** — a hook also runs it on `git commit` and blocks on failure. Add a check
    there when you introduce a new invariant.
-5. **Update the code map** (`.sbxw-artifacts/codemap/`) and keep its checker clean.
-6. **Branch + PR**, never a direct commit on `main`. The PR body lists what the efficiency and
+6. **Update the code map** (`.sbxw-artifacts/codemap/`) and keep its checker clean.
+7. **Branch + PR**, never a direct commit on `main`. The PR body lists what the efficiency and
    consistency reviews found, and what was not tested for real.
 
 ## Facts verified in the Claude Code docs (Nov 2026)
