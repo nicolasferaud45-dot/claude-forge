@@ -27,8 +27,8 @@ than release R1 show an empty audio list. Revisions from R1 onward are correct.
 
 - **AC-1** No membership table remains, live or audit: neither `TechnicalBaseTechnicalAudio_AUD` nor any
   replacement middle audit table exists after the change.
-- **AC-2** All 24.3 M existing audios have `technicalBaseId` filled, and the reconciliation query returns
-  0 mismatches before the junction table is dropped.
+- **AC-2** Every existing audio still belongs to the same technical base after the change — a reconciliation
+  against today's data shows 0 mismatches.
 - **AC-3** A new audio writes 1 live row and 1 audit row.
 - **AC-4** Every audio flow (template, path change, D2F, participation, schedule booking, external API,
   manual edit) gives the same audio list before and after.
@@ -66,7 +66,7 @@ fields. Add `.exclude("technicalBase")` to both, and prove it with gate G-5 as t
 - **No consumer reads the tables**: every read goes through `TechnicalBase.getAudios()`
   (13 consumers checked — analysis §5).
 
-### Rollout (details and DDL: transition plan — do not execute from here)
+### Rollout — PO direction, non-binding (details: transition plan; the developer decides)
 
 | Step | What | Reversible |
 |------|------|-----------|
@@ -74,7 +74,7 @@ fields. Add `.exclude("technicalBase")` to both, and prove it with gate G-5 as t
 | R1 | Dual-write release (junction + FK), Dozer excludes, back-reference in adders | ✅ |
 | R1b–c | Backfill 24.3 M rows out-of-band (30–90 min, paced); soak until drift = 0 | ✅ |
 | R2 | *(optional)* FK constraint / `NOT NULL` after a full orphan sweep | ✅ |
-| R3 | `mappedBy` release | ✅ |
+| R3 | Switch reads to the new link | ✅ |
 | R4 | Drop both junction tables, ≥ 2 weeks after R3 | 🔴 no |
 | R5 | Remove dual-write code (ticket raised with R1) | ✅ |
 

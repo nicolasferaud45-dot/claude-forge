@@ -79,13 +79,19 @@ fi
 
 if [ "$PO" = 1 ]; then
   cp "$SRC"/commands/nouvelle-story.md "$SRC"/commands/reprendre.md "$SRC"/commands/fin-story.md "$SRC"/commands/revue-ux.md "$SRC"/commands/nouvel-epic.md "$SRC"/commands/question-dev.md "$DEST/commands/"
+  [ -n "$PROJECT" ] || echo "po: global install — no project settings written; source/ read-only rules come with a project install (./install.sh --po <project>)"
   echo "po: /nouvelle-story /reprendre /fin-story /revue-ux /nouvel-epic /question-dev -> $DEST/commands/"
   if [ -n "$PROJECT" ]; then
     for f in CLAUDE.md CONTEXT.md; do
       if [ ! -e "$PROJECT/$f" ]; then
         cp "$ROOT/templates/po-project/$f" "$PROJECT/$f"; echo "po: $f -> $PROJECT/$f"
       else
-        echo "po: $PROJECT/$f exists, left untouched — merge templates/po-project/$f by hand"
+        if [ "$f" = CLAUDE.md ] && ! grep -qF "$(sed -n 2p "$ROOT/templates/po-project/CLAUDE.md")" "$PROJECT/$f"; then
+          echo "po: ⚠ $PROJECT/CLAUDE.md is from an older kit version and now contradicts the skills."
+          echo "    Ask Claude: \"Merge $ROOT/templates/po-project/CLAUDE.md into CLAUDE.md, keeping my own rules\""
+        else
+          echo "po: $PROJECT/$f exists, left untouched — merge templates/po-project/$f by hand if needed"
+        fi
       fi
     done
     for d in stories epics decisions workflows; do

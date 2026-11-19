@@ -58,7 +58,7 @@ The PO wanted to initiate projects such as a Java 8 to 21 migration without chal
 
 The PO knows the data model well and must be able to challenge Claude, test hypotheses with data and propose leads, without the kit getting in the way.
 
-An earlier version banned any solution from PO documents; the PO found that too strict, citing a data-model refactoring where challenging Claude and running queries for it had been decisive. Both skills now share one rule: when the PO contradicts an Impact map row, Claude re-checks and records the outcome; facts that need data become hypotheses with read-only SQL the PO runs, recorded as measured in the analysis; and PO directions are allowed down to data model and architecture, never code, always labelled non-binding. On the developer side the analyst copies them into the brief and the architect must adopt or reject each with a technical reason. `scripts/check.sh` guards these invariants.
+An earlier version banned any solution from PO documents; the PO found that too strict, citing a data-model refactoring where challenging Claude and running queries for it had been decisive. Both skills now share one rule: when the PO contradicts an Impact map row, Claude re-checks and records the outcome; facts that need data become hypotheses with read-only SQL the PO runs, recorded as measured in the analysis; and PO directions sit typically at data model and architecture level, code-level only when the PO asks and then as a hint, always labelled non-binding. On the developer side the analyst copies them into the brief and the architect must adopt or reject each with a technical reason. `scripts/check.sh` guards these invariants.
 
 ## Defaults, not a cage
 

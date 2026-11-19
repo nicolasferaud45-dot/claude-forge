@@ -5,7 +5,8 @@ argument-hint: <KEY> <the developer's question, pasted>
 
 A developer asks, about $ARGUMENTS
 
-1. Load the `neos-epic` skill (section "Answer the developer"). Find the epic or story folder for the key.
+1. Find the epic or story folder for the key. Follow the "Answer the developer" procedure of the
+   `neos-epic` skill (for a story, skip that skill's epic-specific Finish).
 2. Log the question verbatim in its `questions.md` (create it from the template if missing), status `open`.
 3. Classify it (PO decision / fact / developer decision), read what the answer needs (epic, analysis,
    decisions, read-only code), and draft the answer.

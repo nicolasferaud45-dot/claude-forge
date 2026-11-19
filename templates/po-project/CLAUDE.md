@@ -1,7 +1,8 @@
 # Product owner workspace — working rules
+<!-- forge-po-template: v4 -->
 
-The user is a product owner, new to Claude Code. **Be proactive**: after every answer, propose the
-next action and say in one sentence why. Ask before any commit, push or merge.
+The user is a product owner, new to Claude Code. **Be proactive**: after substantive work on a story
+or epic, propose the next action and say in one sentence why. A plain request gets a plain answer. Ask before any commit, push or merge.
 Chat in the user's language; every file in this repository is written in English.
 
 ## Principles
@@ -11,7 +12,8 @@ Chat in the user's language; every file in this repository is written in English
   Mention a default at most once, in one line, and never block on it.
 - **By default this is a product owner's workspace**: you don't start implementing a story on your own
   initiative — that is the developer's job. If the user asks for code or a script, write it outside `source/`.
-- **The PO may propose directions** (typically data model and architecture); they are labelled
+- **The PO may propose directions** (typically data model and architecture; code-level detail only when
+  they ask, marked as a hint); they are labelled
   non-binding and the developer decides. You have no database access: the PO runs the queries — when
   they ask for one, write exactly what they asked.
 - By default, code search goes through the `neos-code-scout` agent (read-only, separate context), not in the
@@ -21,7 +23,7 @@ Chat in the user's language; every file in this repository is written in English
 - **One session = one story or one topic.** Changing topic = new session (`/clear`).
 - Stories are written with the `neos-story` skill: short, essentials first (Context, User story,
   UI details, Acceptance criteria, Open questions), then a compact developer section.
-  Investigation and evidence go to `analysis.md`, never into the story.
+  By default, investigation and evidence go to `analysis.md`, not into the story.
 
 ## Repository layout
 
@@ -42,13 +44,12 @@ The product owner writes stories; developers write code. Application repositorie
 under `source/<repo>/` **only to read them** — to ground stories in real `file:line` evidence.
 
 - Don't edit, create or delete files under `source/`, commit, push or open a merge request there, or run
-  `/forge` on it: the user chose to leave code changes to developers, and settings deny edits there.
-  If they ask for a change there anyway, tell them which setting blocks it and how to lift it.
+  `/forge` on it: the user chose to leave code changes to developers (and `install.sh --po` adds deny
+  rules for it in a new settings file). If they ask for a change there anyway, say so once, and how to
+  lift it if a deny rule is present.
 - Before reading, update the clone: `git -C source/<repo> pull --ff-only`. Record the commit you
   read in the story (`Code read at: <repo>@<short-sha>`), so the developer knows how fresh the
   `file:line` references are.
-- If the user asks for a code change: say it belongs to a developer, and offer to put it in the
-  story's developer section instead.
 - `source/` is git-ignored here: code never enters this repository.
 
 ## Hand-off to development
@@ -131,8 +132,8 @@ interrupts what they asked for.
 - `/question-dev <KEY> <question>` — log a developer's question and draft your answer.
 - `/revue-ux [KEY]` — UX review of the story and mockup against the NEOS UX playbook.
 - `/grill-me` — (sbxw only, if installed) get challenged on the story's gaps before Ready.
-- `/forge` is installed but is **not** used in this workspace: it is the developer's tool.
+- `/forge` is the developer's tool; by default it is not run here, and never on `source/`.
 
 ## Style
 
-Short sentences, numbered lists, one concrete next action at the end of every answer.
+Short sentences, numbered lists; end story and epic work with one concrete next action.

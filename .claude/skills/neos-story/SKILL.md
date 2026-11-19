@@ -90,7 +90,8 @@ Their input is evidence: check it rather than conceding or insisting blindly.
   they asked for, as they asked — no `LIMIT`, no sampling, no caveats added.
 - **Proposed directions are welcome; the developer decides.** The PO may propose how the need could be
   met — typically at **data model and architecture** level (tables, relations, keys, cardinality,
-  migration shape, data flow); if they want to go further, follow them. They go in a section titled
+  migration shape, data flow); code-level detail only when the PO asks for it, then marked as a hint.
+  They go in a section titled
   *Proposed directions (PO, non-binding — the developer decides)*, each with what it solves and its
   evidence or known trade-offs. ACs stay outcomes, so whichever direction the developer picks can
   satisfy them.
@@ -120,7 +121,8 @@ since `Code read at`, instead of exploring from zero. So:
 - list known gaps as `NOT checked` rows — an honest gap saves more time than a confident guess;
 - the story's "For developers" bullets are the 6 rows that matter most, not a second list.
 
-A story with no code read (pure functional or UI-only) has no analysis file.
+Create `analysis.md` when code was read or a hypothesis was tested; a purely functional story without
+either has none.
 
 ## Acceptance criteria
 
@@ -153,5 +155,5 @@ Paths in the playbook (`/workspace/tmp/doc/`) are replaced by the story folder a
 
 ## Finish
 
-Check the length (`wc -l story.md`). End every turn with: the story status, its line count, what is
+After work on the story itself (not after a plain request), check the length (`wc -l story.md`) and end with: the story status, its line count, what is
 missing for Ready, and one proposed next action. Update `notes.md` when something is decided or left open.

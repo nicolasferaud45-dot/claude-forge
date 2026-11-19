@@ -20,8 +20,9 @@ here is applied by `install.sh` to real projects, so it is held to these rules *
 3. **Defaults, not a cage.** The kit must never make Claude less capable than vanilla Claude: every PO rule
    is a default the user's explicit request overrides. Hard limits only where the user chose them
    (`source/` read-only) or for safety. A new rule that would refuse or water down a plain request is a bug.
-4. **Role boundaries** hold: the PO kit never writes code; the PO may propose directions down to the data
-   model and architecture, always labelled non-binding — the developer decides; ACs stay outcomes;
+4. **Role boundaries** hold: by default the PO kit does not implement; PO directions are typically at data
+   model and architecture level (code-level only when the PO asks, as a hint), always labelled non-binding —
+   the developer decides; ACs stay outcomes;
    reviewers never edit; the tester never touches production code.
 5. **Run `scripts/check.sh`** — a hook also runs it on `git commit` and blocks on failure. Add a check
    there when you introduce a new invariant.

@@ -77,7 +77,7 @@ Pick the pipeline from the triage (flags override):
 | M | yes | 2–3 options | ≤ 1 | yes | reviewer + security if sensitive + ux if has_ui | yes |
 | L | yes | 2–3 options | ≤ 2 | yes | reviewer + security + ux if has_ui | yes |
 
-With a story input and size S, the brief's ACs are the story's `AC-n`, copied verbatim.
+With a story input and size S, the brief's ACs are the story's `AC-n`, copied verbatim, and its PO directions go into `## PO directions (non-binding)`; the brief's Steps say which one is followed or why not.
 
 ## Model & effort routing (per Agent call — overrides the agent's frontmatter unless the cell says *frontmatter*)
 
@@ -174,6 +174,7 @@ Lead with what now works and how to try it (a command or URL). Then, short:
 - judge score and AC table (met / not met) — with a story input, the story's `AC-n` first, under their original ids, so the product owner can check them one by one
 - loop counts (critique rounds, test iterations, review iterations) — visible feedback on the pipeline itself
 - models and efforts actually used per role (from `models.txt`), Fable fallback included
+- PO directions (story input): adopted or rejected, with the reason — the PO does not read `plan.md`
 - residual risks and minor findings not fixed
 - path to `$RUN/` for full artifacts
 

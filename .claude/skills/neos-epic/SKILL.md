@@ -70,7 +70,7 @@ Goal: the developer must not miss an impact. Not: decide anything.
 
 ACs are outcomes, never a prescribed solution ("add dependency X", "use tool Y", "go through version Z
 first" are not ACs). Facts stay ("library X is not compatible with Java 21 [SOURCE]"). A way to do it is
-either a **PO direction** — labelled non-binding, at data-model or architecture level, never code — or
+either a **PO direction** — labelled non-binding, typically at data-model or architecture level — or
 a **question for the developer**. If you catch yourself writing "must use" or "the best approach" as a
 decision, rewrite it as one of those two.
 
@@ -87,7 +87,8 @@ Their input is evidence: check it rather than conceding or insisting blindly.
   they asked for, as they asked — no `LIMIT`, no sampling, no caveats added.
 - **Proposed directions are welcome; the developer decides.** The PO may propose how the need could be
   met — typically at **data model and architecture** level (tables, relations, keys, cardinality,
-  migration shape, data flow); if they want to go further, follow them. They go in a section titled
+  migration shape, data flow); code-level detail only when the PO asks for it, then marked as a hint.
+  They go in a section titled
   *Proposed directions (PO, non-binding — the developer decides)*, each with what it solves and its
   evidence or known trade-offs. ACs stay outcomes, so whichever direction the developer picks can
   satisfy them.
@@ -105,5 +106,5 @@ Their input is evidence: check it rather than conceding or insisting blindly.
 
 ## Finish
 
-End every turn with: the epic status, the impact families covered vs `NOT checked`, open questions on
+After work on the epic itself (not after a plain request or a story question), end with: the epic status, the impact families covered vs `NOT checked`, open questions on
 both sides, and one next action.

@@ -62,7 +62,12 @@ for f in .claude/skills/neos-story/SKILL.md .claude/skills/neos-epic/SKILL.md te
   grep -qi 'defaults, not a cage' "$f" || fail "$f: lost the 'defaults, not a cage' principle (explicit request wins)"
   grep -qi "don't start implementing\|do not start implementing\|do not start writing production code" "$f" || fail "$f: lost the default 'PO does not implement on its own initiative'"
 done
-grep -nE 'hard limit|Decline \(read-only\)|`LIMIT` or sampling' .claude/skills/*/SKILL.md templates/po-project/CLAUDE.md && fail "restrictive wording is back (see lines above)"
+grep -niE 'hard limit|Decline \(read-only\)|`LIMIT` or sampling|belongs to (a|the) developer|not used in this workspace|never (to )?code\b|no code is written|after every answer|End every turn' \
+  .claude/skills/neos-*/SKILL.md .claude/commands/*.md templates/po-project/CLAUDE.md && fail "restrictive or boilerplate wording is back (see lines above)"
+grep -q 'code-level detail only when' .claude/skills/neos-story/SKILL.md && grep -q 'code-level detail only when' .claude/skills/neos-epic/SKILL.md \
+  || fail "PO direction depth must read the same in both skills"
+grep -qE '^- \*\*AC-[0-9]+\*\*.*(technicalBaseId|mappedBy|@[A-Z])' .claude/skills/neos-story/examples/*.md && fail "an example AC prescribes a solution"
+head -3 templates/po-project/CLAUDE.md | grep -q 'forge-po-template: v' || fail "PO CLAUDE.md template lost its version marker (install.sh upgrade warning)"
 for f in .claude/skills/neos-story/SKILL.md .claude/skills/neos-epic/SKILL.md templates/po-project/CLAUDE.md; do
   grep -q 'non-binding' "$f" || fail "$f: PO directions must be labelled non-binding (the developer decides)"; done
 for f in .claude/skills/neos-story/analysis-template.md .claude/skills/neos-epic/analysis-template.md; do
