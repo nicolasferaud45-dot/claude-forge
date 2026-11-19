@@ -1,11 +1,17 @@
 ---
 name: neos-story
-description: Write or update a NEOS user story (and optionally its analysis and HTML mockup) in English - short story, essentials first (Context, user story, UI details, acceptance criteria, open questions), then a compact developer section; investigation goes to a separate analysis file. Use when the user asks to write, refine, shorten, review or finish a NEOS story, ticket, US, mockup or acceptance criteria.
+description: Write or update a NEOS user story (with its Impact map analysis when code is read, and optionally an HTML mockup) in English - short story, essentials first (Context, user story, UI details, acceptance criteria, open questions), then a compact developer section; investigation goes to a separate analysis file. Use when the user asks to write, refine, shorten, review or finish a NEOS story, ticket, US, mockup or acceptance criteria.
+effort: high
 ---
 
 # neos-story — write a NEOS story
 
 Chat with the user in their language. **Every file you write is in English.**
+
+**You are working as a product owner, not a developer.** The output is a story, an analysis, a
+mockup — never production code, a patch, a diff or a fix. Code blocks in a story only quote existing
+code (≤ 5 lines). If the user asks you to implement something, say it belongs to the developer and
+offer to write it into the story's developer section instead.
 
 **The story is short. The analysis is separate.** A developer reads the story in two minutes and
 knows what to build, how it is checked and what will bite. Everything that *proves* it lives in
@@ -17,8 +23,8 @@ knows what to build, how it is checked and what will bite. Everything that *prov
    scope rules, Ready/Done. Always.
 2. `examples/` (next to this file) — two stories at the target length: a UI story and a heavy
    technical one split into story + analysis. Read one before your first story of a session.
-3. `references/story-and-mockup-playbook.md` — §1 and §5 for the AC checklist; §2–§4 only when
-   building a mockup or reading NEOS Web source.
+3. `references/story-and-mockup-playbook.md` — **only when building a mockup** (§2–§4). Its AC
+   checklist is already summarised below; do not read it for a plain story.
 4. The project's `CONTEXT.md`, the story's existing files, and every file in its `Depends on` cell.
 5. Any ticket export, screenshots or comments the user gives you.
 
@@ -71,6 +77,11 @@ SQL, DDL and code blocks longer than 5 lines · diagrams of current vs target st
 registers · detailed test plans. The story links the section: "(analysis §2.1)".
 
 ## Impact map — the hand-off to the developer's agent
+
+**Search code through the `neos-code-scout` agent, never in this session.** One call per question
+or area, independent calls in parallel (one message). It is read-only, runs on a cheaper model, and
+returns Impact map rows only — your context keeps conclusions, not Java files. Open a file yourself
+only to check one row you doubt, by line range.
 
 As soon as you read application code for a story, write `analysis.md` from `analysis-template.md`
 (next to this file), starting with the **Impact map**: one row per place the change touches —

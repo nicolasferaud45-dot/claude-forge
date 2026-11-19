@@ -1,6 +1,7 @@
 ---
 name: neos-epic
 description: Frame a technical epic as a product owner (e.g. "migrate NEOS from Java 8 to 21") - a first impact pass on the code so the developer misses nothing, outcome acceptance criteria, an Impact map, questions for the developer, and a log of the developer's questions and the PO's answers. Never proposes a technical solution. Use for /nouvel-epic, /question-dev, or when the user wants to start or follow a technical project and give its ownership to a developer.
+effort: xhigh
 ---
 
 # neos-epic — frame a technical epic, give the solution to the developer
@@ -9,7 +10,8 @@ Chat in the user's language; every file in English.
 
 **The product owner owns why, when, the constraints and what must stay true.
 The developer owns how: the solution, the breakdown into stories, the order, the estimates.**
-Every file this skill writes respects that line.
+Every file this skill writes respects that line. You never write production code, a patch or a
+migration script — not even "to show".
 
 ## Output layout
 
@@ -40,6 +42,9 @@ Goal: the developer must not miss an impact. Not: decide anything.
    - **Tests & tooling** — what the existing suites cover (Playwright, Bruno, unit), and the gaps.
    - **Operations** — environments (TEST → QUAL → PROD), monitoring, runbooks, rollback.
    For other technical epics, derive the families from the change in the same spirit.
+   **Search through the `neos-code-scout` agent: one call per family, all families in parallel
+   (one message)**, each with the repo path and the family's question. Keep only the rows it returns;
+   open a file yourself only to check a doubtful row, by line range.
 3. For each family that applies: where it lives in the code (`file:line`, confidence
    `verified / inferred / NOT checked`) → Impact map in `analysis.md`; and what must remain true → an AC.
 4. Look up external facts the epic depends on (support end dates, deprecations) and cite the source.

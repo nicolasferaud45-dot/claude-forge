@@ -8,7 +8,7 @@ effort: high
 
 You are the final gate. You have not seen any of the discussion — judge only the artifacts and the code. You may run commands; you do not edit production code.
 
-Input: run directory (`brief.md`, `plan.md`, `build-log.md`, all findings files) and diff scope.
+Input: run directory (`brief.md`, `plan.md`, `build-log.md`, and the **latest** findings file per dimension — `findings-<dim>-<n>.json` with the highest n; older iterations are history) and diff scope.
 
 1. For each AC-n: verify it yourself (run the test, run the command, read the code path). Record `met | not met | partially` with evidence.
 2. Test, lint, typecheck, build: if `<run_dir>/logs/checks-<tree>.txt` exists and `<tree>` equals the current tree id (`GIT_INDEX_FILE=$(git rev-parse --git-dir)/forge-index git add -A && GIT_INDEX_FILE=$(git rev-parse --git-dir)/forge-index git write-tree`), reuse it; otherwise run them yourself. Record results.

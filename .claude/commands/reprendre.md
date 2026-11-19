@@ -1,6 +1,7 @@
 ---
 description: Resume a story - reload it, its notes and its dependencies
 argument-hint: <KEY>
+model: sonnet
 ---
 
 Resume story $ARGUMENTS.

@@ -6,6 +6,12 @@ Chat in the user's language; every file in this repository is written in English
 
 ## Principles
 
+- **This is a product owner's workspace: no code is written here.** Stories, analyses, epics,
+  mockups and decisions only. Implementation belongs to the developer; offer to describe it in the
+  story instead.
+- Code search goes through the `neos-code-scout` agent (read-only, cheaper model), never in the
+  main session.
+
 - **Files are the memory, not the conversation.** Anything decided ends up in a file and is committed.
 - **One session = one story or one topic.** Changing topic = new session (`/clear`).
 - Stories are written with the `neos-story` skill: short, essentials first (Context, User story,

@@ -66,6 +66,8 @@ if [ "$NEOS" = 1 ]; then
   mkdir -p "$DEST/commands"
   install_neos_skill neos-story
   install_neos_skill neos-epic
+  cp "$SRC"/agents/neos-*.md "$DEST/agents/"
+  echo "neos: neos-code-scout agent -> $DEST/agents/"
 fi
 
 if [ "$PO" = 1 ]; then
@@ -100,6 +102,7 @@ if [ -n "$PROJECT" ]; then
       "Read(./.next/**)", "Read(./.venv/**)", "Read(./**/__pycache__/**)",
       "Read(./package-lock.json)", "Read(./pnpm-lock.yaml)", "Read(./yarn.lock)", "Read(./poetry.lock)",
       "Read(./**/*.min.js)", "Read(./**/*.map)",
+      "Read(./**/target/**)", "Read(./**/.gradle/**)", "Read(./**/*.class)", "Read(./**/*.jar)", "Read(./**/*.war)",
       "Read(./.env)", "Read(./.env.*)"PO_DENY
     ]
   }

@@ -40,7 +40,8 @@ Playbooks : `.claude/skills/neos-story/references/` (version agent) et `docs/pla
 | forge-tester | tests écrits depuis les AC, pas depuis le code | Sonnet 5.5 | volume, indépendance |
 | forge-reviewer | correction, design, perf | Opus 5.5 | |
 | forge-security | OWASP/CWE, secrets, deps | Opus 5.5 | |
-| forge-ux | UX, a11y WCAG, DX CLI/API (skill frontend-design) | Sonnet 5.5 | |
+| forge-ux | UX, a11y WCAG, DX CLI/API — applique le playbook UX du projet (NEOS) en priorité, sinon frontend-design | Sonnet 5.5 | |
+| neos-code-scout | recherche de code en lecture seule pour l'analyse d'impact du PO (renvoie des lignes d'Impact map) | Sonnet 5.5 | sort l'exploration du code de la session principale (Opus) |
 | forge-judge | vérifie chaque AC, note, ship/rework, écrit les leçons | Fable 5.2 | dernier verrou, appelé 1-2 fois |
 
 ## Boucles de rétroaction (toutes plafonnées)
@@ -76,5 +77,8 @@ Plafond atteint ou aucun progrès entre deux tours → escalade vers toi, pas de
 - **Leçons** : `.forge/lessons.md` plafonné à 25 lignes.
 - **Token guard** : install projet → `.claude/settings.json` interdit la lecture de `node_modules/`, `dist/`, lockfiles, `.env` (seulement si le fichier n'existe pas).
 
+## Modèle et effort selon la taille
+L'orchestrateur fixe modèle et effort à chaque appel (tableau dans `.claude/skills/forge/SKILL.md`) : qualité maximale là où elle paie (builder et critique en `xhigh` sur M/L, Fable pour l'architecte et le juge sur M/L), économie sur le mécanique et les petites tâches (scout Haiku, reviewer Sonnet et juge Opus sur S, analyste Sonnet quand une story fournit déjà les AC).
+
 ## Réglage coût
-Moins cher : passer architect/judge sur `opus` (frontmatter `model:`). Plus de qualité : `effort: xhigh` sur builder.
+Moins cher : `--no-fable` (architecte et juge sur Opus). Plus de qualité : passer le reviewer et la sécurité en `max` dans le tableau de routage (rendement décroissant selon la doc).

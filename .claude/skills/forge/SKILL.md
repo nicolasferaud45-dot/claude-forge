@@ -51,7 +51,7 @@ The orchestrator itself only routes work; the main session does not need Fable. 
 
 1. Create `RUN=.forge/runs/<YYYYMMDD-HHMM>-<slug>/`. Write the raw prompt to `$RUN/prompt.md`.
 2. If git: record `BASE=$(git rev-parse HEAD)` in `$RUN/base.txt`. If the tree is dirty, tell the user and ask whether to continue. If not a git repo, `git init` only with the user's consent; otherwise reviewers get an explicit file list.
-3. Make sure `.forge/` is in `.gitignore` (ask before editing it if the file is tracked and the user hasn't run forge before).
+3. Make sure `.forge/runs/` is in `.gitignore` — **not** `.forge/`: `.forge/lessons.md` is the pipeline's memory across runs and sandboxes and must be committed (ask before editing `.gitignore` if it is tracked and the user hasn't run forge before).
 4. Snapshots (git only) — record the working tree as a tree id without touching the user's index or making commits:
    ```
    snap() { I="$(git rev-parse --git-dir)/forge-index"; GIT_INDEX_FILE="$I" git add -A && GIT_INDEX_FILE="$I" git write-tree; }
@@ -75,6 +75,28 @@ Pick the pipeline from the triage (flags override):
 | S | skip — you write a 5-line brief with ACs | skip — add a `## Steps` list (≤ 5) to the brief; the builder works from it | 0 | yes | reviewer (+security if sensitive) | yes |
 | M | yes | 2–3 options | ≤ 1 | yes | reviewer + security if sensitive + ux if has_ui | yes |
 | L | yes | 2–3 options | ≤ 2 | yes | reviewer + security + ux if has_ui | yes |
+
+With a story input and size S, the brief's ACs are the story's `AC-n`, copied verbatim.
+
+## Model & effort routing (per Agent call — overrides the agent's frontmatter)
+
+Spend where quality pays (design, code, final gate on real work); save on mechanical or small work.
+Overrides are passed as `model` (alias) and `effort` on the Agent call.
+
+| Agent | S | M | L | Why |
+|---|---|---|---|---|
+| scout | haiku · low | haiku · low | haiku · low | mechanical; seeded by the story's Impact map when there is one |
+| analyst | — | opus · high (**sonnet · medium** with a story input) | same as M | with a story the ACs already exist: it copies and checks |
+| architect | — | fable · high | fable · high | depth pays, 1–3 calls |
+| critic | — | opus · high | opus · **xhigh** | independent model from the architect |
+| builder | opus · high | opus · **xhigh** | opus · **xhigh** | code quality is the product |
+| tester | sonnet · medium | sonnet · medium | sonnet · medium | volume, independence |
+| reviewer | **sonnet · high** | opus · high | opus · **xhigh** | small diffs do not need Opus |
+| security | opus · high | opus · **xhigh** | opus · **xhigh** | only when security-sensitive |
+| ux | sonnet · medium | sonnet · medium | sonnet · high | rules come from the playbook |
+| judge | **opus · high** | fable · high | fable · high | Fable only where there is enough to judge |
+
+Fable fallback (below) still applies to every fable row. Record the routing actually used in `$RUN/models.txt`.
 
 ## 2. Analysis (opus)
 
@@ -151,7 +173,7 @@ Agent `forge-judge` (model per the Fable fallback rules) with `$RUN` and the dif
 Lead with what now works and how to try it (a command or URL). Then, short:
 - judge score and AC table (met / not met) — with a story input, the story's `AC-n` first, under their original ids, so the product owner can check them one by one
 - loop counts (critique rounds, test iterations, review iterations) — visible feedback on the pipeline itself
-- models actually used for architect and judge (Fable or Opus fallback)
+- models and efforts actually used per role (from `models.txt`), Fable fallback included
 - residual risks and minor findings not fixed
 - path to `$RUN/` for full artifacts
 
