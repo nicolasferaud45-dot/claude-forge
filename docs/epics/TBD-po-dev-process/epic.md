@@ -12,6 +12,13 @@ The team has never agreed rules on what the PO hands to developers. Until now th
 - When the MR is not good enough the developer recodes everything: the work is done twice. The PO does not want to challenge code, so the MR cannot be corrected by discussion.
 - Preparing the MR takes the PO a lot of time that is not spent on other tasks.
 
+## Agreed with the developers
+
+- The PO delivers **no MR**. The developer owns the solution and the code.
+- **Small bug fix:** the PO documents the code to change in the story. This is the only code detail the PO hands over.
+- **HTML mockups** stay a PO deliverable: the developers find them very useful.
+- **Splitting:** Claude warns the PO when a story should be split: too long, 10 or more ACs, ACs deliverable separately, or several screens or areas.
+
 ## Expected outcome
 
 The PO hands over a clear need and the developer owns the solution, with rules both sides have agreed and written down.
@@ -25,7 +32,7 @@ The PO hands over a clear need and the developer owns the solution, with rules b
 ## Acceptance criteria (outcomes)
 
 - **AC-1** The team has a written rule on what the PO hands over for a story, a bug and a technical epic.
-- **AC-2** The rule states that the developer owns the solution and the code; the PO delivers no MR by default.
+- **AC-2** The rule states that the developer owns the solution and the code; the PO delivers no MR.
 - **AC-3** A developer can start a handed-over item without asking the PO for missing context, or the rule says how to ask.
 - **AC-4** The rule says what the PO expects back from the developer: questions before coding, status, points needing a PO decision.
 - **AC-5** The rule says how a developer disagrees with a PO direction, and who decides.
@@ -40,7 +47,8 @@ Diagram: `.sbxw-artifacts/archify/workflow-po-dev-handoff-20261120-071813/po-dev
 - An `analysis.md` beside it with an **Impact map** (place, change, AC served, confidence). A starting point to check, not an order.
 - For bugs: steps with environment and test data, expected and actual result, impact, since when, probable causes with confidence.
 - **Proposed directions**, at data-model or architecture level, always marked non-binding. The developer adopts or rejects each with a technical reason.
-- No application code: the PO's access to it is read-only.
+- **HTML mockups** of the screens, kept as a standing artifact.
+- For a small bug fix: the code to change, documented in the story. No MR, no application code written: the PO's access is read-only.
 
 ## What the PO expects (to discuss)
 
@@ -51,28 +59,22 @@ Diagram: `.sbxw-artifacts/archify/workflow-po-dev-handoff-20261120-071813/po-dev
 
 ## Proposed directions (PO, non-binding — the developer decides)
 
-- None yet. A possible lead for the meeting: try the handoff above on one real story and review it together afterwards. It solves the double work; its trade-off is a first story that may be slower.
+- None yet.
 
 ## Questions for the developers
 
 1. What is the minimum a developer needs in a story to start without coming back to the PO?
 2. Is the Impact map useful as a starting point, or noise? What would make it better?
-3. Is there any case where a PO-written MR helps (a typo, a text change), and who would decide?
+3. What is a "small" bug fix: where is the line between documenting the code and leaving it to the developer?
 4. How should a developer reject a PO direction, and where should it be recorded?
 5. How fast should the PO answer a developer's question?
 6. **Where does the PO commit stories, analyses and bug files?** Open point: the PO's own repository (today a branch per story, merged at the end), the developers' repository, or Jira only? Who can read it, and what does the developer receive?
 
 ## Decisions the PO will take
 
-- Whether the PO stops giving MRs by default once the rule is agreed.
 - Response time commitment for developer questions.
 
 ## Roles
 
 - **Developer / lead:** solution, code, breakdown into stories, order, estimates, technical risks.
 - **PO:** the need, priority, constraints, arbitration, acceptance against the ACs.
-- **Expected from the developer:** open questions early, the points needing a PO decision, status at each sprint review.
-
-## Stories
-
-- None yet.

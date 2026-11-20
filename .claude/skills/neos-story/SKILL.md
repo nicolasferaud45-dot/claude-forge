@@ -77,6 +77,10 @@ this story as its brief and its judge grades the code against these ACs, so Part
 **Whole story: target ≤ 90 lines.** Past ~120, suggest moving evidence to `analysis.md` — unless the
 user wants it in the story.
 
+**Warn when a story should be split** (once, with a proposed breakdown; the user decides whether splitting is worth it): it still runs past ~120
+lines after evidence moved to `analysis.md`; it has 10 or more ACs; its ACs form groups that
+could be delivered and accepted separately; or it spans several screens, journeys or Impact map areas.
+
 ## The PO's knowledge, hypotheses and directions
 
 The product owner may know parts of the system (e.g. the data model) better than the code shows.

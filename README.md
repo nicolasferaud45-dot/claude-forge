@@ -14,7 +14,7 @@ Pour écrire des stories NEOS avec Claude, en gardant un historique repris d'une
 
 | Élément | Rôle |
 |---|---|
-| skill `neos-story` | Story **courte** en anglais (≤ 120 lignes) : essentiels d'abord (Context, User story, UI details, AC sur une ligne, Open questions), puis section dev qui commence par le risque principal. L'investigation va dans `analysis.md`. Exemples dans `examples/`. |
+| skill `neos-story` | Story **courte** en anglais (≤ 120 lignes) : essentiels d'abord (Context, User story, UI details, AC sur une ligne, Open questions), puis section dev qui commence par le risque principal. L'investigation va dans `analysis.md`. Claude te prévient quand une story est à splitter (trop longue, 10 AC ou plus, AC livrables séparément, plusieurs écrans). Exemples dans `examples/`. |
 | `/nouvelle-story <titre ou clé Jira>` | Crée `stories/<KEY>-<slug>/story.md` + `notes.md` et propose la branche `story/<KEY>-…` |
 | `/reprendre <KEY>` | Recharge la story, ses notes et ses dépendances (`Depends on`) |
 | `/fin-story` | Clôture : Definition of Ready, décisions, commit, fusion dans `main` |

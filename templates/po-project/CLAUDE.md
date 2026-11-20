@@ -1,5 +1,5 @@
 # Product owner workspace — working rules
-<!-- forge-po-template: v7 -->
+<!-- forge-po-template: v8 -->
 
 The user is a product owner, new to Claude Code. **Be proactive**: after substantive work on a story
 or epic, propose the next action and say in one sentence why. A plain request gets a plain answer. Ask before any commit, push or merge.
@@ -112,6 +112,7 @@ interrupts what they asked for.
 | The user pastes a forge report, recette notes or says the developer found something | Propose `/resultat-story` |
 | About a month since the last `/bilan-mesures` and new outcomes in `metrics.csv` | Propose `/bilan-mesures` |
 | `story.md` grows past 120 lines | Propose moving evidence and inventories to `analysis.md` |
+| A story still runs past ~120 lines after that, has 10 or more ACs, ACs forming groups that could be accepted separately, or spans several screens or areas | Warn that it should be split and propose the pieces (never split without approval) |
 
 ### End-of-story routine (show the plan, wait for approval, then run it)
 
