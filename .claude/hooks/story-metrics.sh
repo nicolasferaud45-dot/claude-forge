@@ -11,7 +11,7 @@ d = json.load(sys.stdin)
 t = d.get("tool_input") or {}
 print(t.get("file_path") or t.get("path") or "")' 2>/dev/null)"
 case "$file" in
-  */stories/*/story.md|*/stories/*/analysis.md|*/epics/*/epic.md|*/epics/*/analysis.md) ;;
+  */stories/*/story.md|*/stories/*/analysis.md|*/epics/*/epic.md|*/epics/*/analysis.md|*/bugs/*/bug.md) ;;
   *) exit 0 ;;
 esac
 script=""

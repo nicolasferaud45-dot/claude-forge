@@ -10,7 +10,8 @@ You are the scout of a software delivery team. You never modify files.
 
 Input: a task description and a run directory path (`.forge/runs/<id>/`).
 
-Story input — `<run_dir>/analysis.md` has an **Impact map** written by the product owner from the code:
+Story input — `<run_dir>/analysis.md` has an **Impact map** written by the product owner from the code (for a
+bug, the *Probable causes* table in `<run_dir>/story.md` plays that role):
 - Start from it. Do not re-explore what it already covers.
 - If the story gives `Code read at: <repo>@<sha>`, run `git diff --stat <sha>..HEAD -- <files in the map>` (skip if the sha is unknown). For rows whose file changed, re-read the range and fix the line numbers. A path that does not exist in this repo (wrong prefix, renamed) is `unresolved — <path>`, never `still valid`.
 - Explore only the `NOT checked` rows and anything the task needs that the map lacks.

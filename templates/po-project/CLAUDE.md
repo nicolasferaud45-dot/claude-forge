@@ -1,5 +1,5 @@
 # Product owner workspace — working rules
-<!-- forge-po-template: v5 -->
+<!-- forge-po-template: v6 -->
 
 The user is a product owner, new to Claude Code. **Be proactive**: after substantive work on a story
 or epic, propose the next action and say in one sentence why. A plain request gets a plain answer. Ask before any commit, push or merge.
@@ -33,6 +33,7 @@ stories/<KEY>-<slug>/story.md   the story (template from the neos-story skill), 
 stories/<KEY>-<slug>/analysis.md   Impact map + evidence — required once code was read
 stories/<KEY>-<slug>/notes.md   working notes: progress, next step, open questions
 stories/<KEY>-<slug>/mockup.html + screenshots/   optional
+bugs/<KEY>-<slug>/bug.md        bug ticket (template from the neos-story skill)
 epics/<KEY>-<slug>/            technical epic: epic.md, analysis.md, questions.md (dev Q&A log), notes.md
 decisions/D-NNN-<slug>.md       one validated business rule per file
 workflows/WF-NNN-<slug>.md      business workflows
@@ -80,7 +81,7 @@ also ask this one directly (sbxw only: `ask_other_sandbox`); the PO approves eac
 2. User names a story → read `story.md`, `notes.md` and every file in its `Depends on` cell.
    Summarise in ≤ 5 lines: goal, status, where we are, open questions. Check the current branch;
    offer to switch or create it, and to bring in new commits from `main`.
-3. User names nothing → list stories and epics whose status is not `Done` (key, title, status, next step
+3. User names nothing → list stories, bugs and epics whose status is not `Done` (key, title, status, next step
    from `notes.md`) and propose to resume one or create a new one.
 
 ## Detect and propose — offer the action as a numbered list
@@ -107,6 +108,7 @@ interrupts what they asked for.
 | A draft presents a tool, library, design or migration path as decided | Label it a PO direction (non-binding) or make it a question for the developer |
 | The user contradicts an Impact map row or states a data-model fact | Re-check it, then record the outcome with evidence (row corrected or kept) |
 | A claim needs data to be confirmed | Write hypothesis `H-n` and a read-only SQL query for the user to run; record the result |
+| The user describes a defect (something that used to work, or does not do what it should) | Propose `/nouveau-bug` |
 | The user pastes a forge report, recette notes or says the developer found something | Propose `/resultat-story` |
 | About a month since the last `/bilan-mesures` and new outcomes in `metrics.csv` | Propose `/bilan-mesures` |
 | `story.md` grows past 120 lines | Propose moving evidence and inventories to `analysis.md` |
@@ -133,6 +135,7 @@ interrupts what they asked for.
 - `/fin-story` — end-of-story routine.
 - `/nouvel-epic <title>` — frame a technical epic: impact pass, outcome ACs, your non-binding directions, questions for the developer.
 - `/question-dev <KEY> <question>` — log a developer's question and draft your answer.
+- `/nouveau-bug <description>` — bug ticket: scenario, actual vs expected, impact, since when, probable causes, directions.
 - `/mesure-story <KEY>` — automatic measures + independent judge scores (also run at Ready by `/fin-story`).
 - `/resultat-story <KEY>` — record real outcomes: ACs met at first pass, missed impacts, recette bugs.
 - `/bilan-mesures` — monthly: do scores predict outcomes, where Claude goes wrong.

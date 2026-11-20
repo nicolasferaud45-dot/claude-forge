@@ -81,9 +81,10 @@ fi
 
 if [ "$PO" = 1 ]; then
   cp "$SRC"/commands/nouvelle-story.md "$SRC"/commands/reprendre.md "$SRC"/commands/fin-story.md "$SRC"/commands/revue-ux.md "$SRC"/commands/nouvel-epic.md "$SRC"/commands/question-dev.md \
-     "$SRC"/commands/mesure-story.md "$SRC"/commands/resultat-story.md "$SRC"/commands/bilan-mesures.md "$DEST/commands/"
+     "$SRC"/commands/mesure-story.md "$SRC"/commands/resultat-story.md "$SRC"/commands/bilan-mesures.md \
+     "$SRC"/commands/nouveau-bug.md "$DEST/commands/"
   [ -n "$PROJECT" ] || echo "po: global install — no project settings written; source/ read-only rules come with a project install (./install.sh --po <project>)"
-  echo "po: /nouvelle-story /reprendre /fin-story /revue-ux /nouvel-epic /question-dev /mesure-story /resultat-story /bilan-mesures -> $DEST/commands/"
+  echo "po: /nouvelle-story /reprendre /fin-story /revue-ux /nouvel-epic /question-dev /mesure-story /resultat-story /bilan-mesures /nouveau-bug -> $DEST/commands/"
   if [ -n "$PROJECT" ]; then
     for f in CLAUDE.md CONTEXT.md; do
       if [ ! -e "$PROJECT/$f" ]; then
@@ -97,10 +98,10 @@ if [ "$PO" = 1 ]; then
         fi
       fi
     done
-    for d in stories epics decisions workflows; do
+    for d in stories bugs epics decisions workflows; do
       mkdir -p "$PROJECT/$d"; [ -n "$(ls -A "$PROJECT/$d")" ] || touch "$PROJECT/$d/.gitkeep"
     done
-    echo "po: stories/ epics/ decisions/ workflows/ ready in $PROJECT"
+    echo "po: stories/ bugs/ epics/ decisions/ workflows/ ready in $PROJECT"
     # Application code is cloned under source/ to be read, never committed here.
     touch "$PROJECT/.gitignore"
     grep -qxF 'source/' "$PROJECT/.gitignore" || { echo 'source/' >> "$PROJECT/.gitignore"; echo "po: source/ added to $PROJECT/.gitignore"; }

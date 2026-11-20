@@ -70,10 +70,11 @@ def measure(folder, root):
     m["key"] = "-".join(m["key"])
     story = read(os.path.join(folder, "story.md"))
     epic = read(os.path.join(folder, "epic.md"))
-    doc = story if story is not None else epic
+    bug = read(os.path.join(folder, "bug.md"))
+    doc = next((d for d in (story, epic, bug) if d is not None), None)
     if doc is None:
-        sys.exit(f"no story.md or epic.md in {folder}")
-    m["kind"] = "story" if story is not None else "epic"
+        sys.exit(f"no story.md, epic.md or bug.md in {folder}")
+    m["kind"] = "story" if story is not None else "epic" if epic is not None else "bug"
     lines = doc.splitlines()
     m["lines"] = len(lines)
     rule = next((i for i, l in enumerate(lines) if re.fullmatch(r"-{3,}\s*", l)), None)
@@ -88,7 +89,8 @@ def measure(folder, root):
         vals = [c.strip() for c in first_table[2].strip("|").split("|")]
         meta = dict(zip(heads, vals))
     m["status"] = meta.get("status", "")
-    wanted = ["status", "journey", "labels"] if m["kind"] == "story" else ["status", "owner (solution)", "deadline"]
+    wanted = {"story": ["status", "journey", "labels"], "epic": ["status", "owner (solution)", "deadline"],
+              "bug": ["status", "severity", "env"]}[m["kind"]]
     m["meta_missing"] = ";".join(k for k in wanted if not meta.get(k) or meta[k].startswith("<") or "·" in meta[k])
 
     # acceptance criteria
@@ -162,6 +164,26 @@ def measure(folder, root):
         m["ac_changed_after_ready"] = len(now ^ then) // 2 + abs(len(now) - len(then)) % 2
     else:
         m["ac_changed_after_ready"] = ""
+    if m["kind"] == "bug":
+        heads = [l[3:].strip().lower() for l in lines[: m["part1_lines"]] if l.startswith("## ")]
+        need = ["scenario", "actual result", "expected result", "impact", "since when"]
+        m["bug_missing"] = ";".join(n for n in need if not any(h.startswith(n) for h in heads))
+        scen = "\n".join(section(doc, "Scenario"))
+        m["bug_missing"] += "" if re.search(r"Environment:\s*[^<\s]", scen) else ";environment"
+        m["bug_missing"] += "" if re.search(r"Test data:\s*[^<\s]", scen) else ";test data"
+        m["bug_missing"] = m["bug_missing"].strip(";")
+        cz = []
+        on = False
+        for l in doc.splitlines():
+            if l.startswith("### "):
+                on = l.lower().startswith("### probable causes")
+                continue
+            if on and l.startswith("|"):
+                cz.append(l)
+        crow = [c for c in cz[2:] if re.search(r"\|\s*\d+\s*\|", c)]
+        m["impact_rows"] = len(crow)
+        m["not_checked"] = sum(1 for c in crow if "NOT checked" in c)
+        m["ac_count"] = len(re.findall(r"^\|\s*TC\d+", doc, re.M))
     m["_ac_lines"] = ac_lines
     return m
 
@@ -169,6 +191,18 @@ def measure(folder, root):
 def attention(m):
     """(label, value, ok) for the measures with a threshold."""
     story = m["kind"] == "story"
+    if m["kind"] == "bug":
+        checks = [
+            ("lines", m["lines"], m["lines"] <= 80),
+            ("essentials above the rule (target ≈ 40)", m["part1_lines"], m["part1_lines"] <= 50),
+            ("missing essentials", m.get("bug_missing") or 0, not m.get("bug_missing")),
+            ("metadata to fill", m["meta_missing"] or 0, not m["meta_missing"]),
+            ("test cases", m["ac_count"], m["ac_count"] >= 1),
+            ("probable causes with evidence", m["impact_rows"], True),
+        ]
+        if m["status"].lower().startswith(("ready", "in dev", "done")):
+            checks.append(("probable causes at Ready", m["impact_rows"], m["impact_rows"] >= 1))
+        return checks
     checks = [
         ("lines", m["lines"], m["lines"] <= (120 if story else 80)),
         ("part 1 lines (target ≈ 45)", m["part1_lines"], (m["part1_lines"] <= 55) if story else True),

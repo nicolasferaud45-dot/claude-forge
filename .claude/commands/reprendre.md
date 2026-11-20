@@ -6,8 +6,8 @@ model: sonnet
 
 Resume story $ARGUMENTS.
 
-1. Find the folder `stories/$ARGUMENTS-*/` or `epics/$ARGUMENTS-*/`. Read `CONTEXT.md`, its `story.md` or
-   `epic.md`, its `notes.md` and open entries of `questions.md` if any, and every file in its
+1. Find the folder `stories/$ARGUMENTS-*/`, `epics/$ARGUMENTS-*/` or `bugs/$ARGUMENTS-*/`. Read `CONTEXT.md`,
+   its `story.md`, `epic.md` or `bug.md`, its `notes.md` and open entries of `questions.md` if any, and every file in its
    `Depends on` cell.
 2. Check the current branch; propose to switch to `story/$ARGUMENTS-…` and to bring in new
    commits from `main`.

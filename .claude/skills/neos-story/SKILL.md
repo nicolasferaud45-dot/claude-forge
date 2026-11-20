@@ -147,10 +147,19 @@ either has none.
 - **Shortening an existing story:** move, never delete — evidence goes to `analysis.md`, kept intact.
 - Before Ready, walk the Definition of Ready in the UX playbook and list what is missing.
 
+## Bugs
+
+A bug is written from `bug-template.md` into `bugs/<KEY>-<slug>/bug.md` (example: `examples/bug-NEOSAM-9001.md`).
+Essentials above the rule: scenario with environment and test data, actual result, expected result,
+impact (who, frequency, workaround, risk), since when. Below: probable causes with evidence and
+confidence (search with `neos-code-scout`; with a good and a bad version, look at the commits between
+them on the affected files), non-binding directions, test cases. The expected result and the test cases
+are the developer's contract.
+
 ## Measures
 
 A hook refreshes the automatic measures in `metrics.csv` whenever `story.md` or `analysis.md` is saved
-and reports only what needs attention: mention it in one line if relevant, never block on it.
+(or `bug.md`) and reports only what needs attention: mention it in one line if relevant, never block on it.
 `/mesure-story` adds an independent judge's scores; `/resultat-story` records real outcomes.
 
 ## Mockup (only when asked, or for a `ui-change` story when the user agrees)

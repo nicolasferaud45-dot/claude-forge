@@ -20,6 +20,7 @@ Pour écrire des stories NEOS avec Claude, en gardant un historique repris d'une
 | `/fin-story` | Clôture : Definition of Ready, décisions, commit, fusion dans `main` |
 | `/nouvel-epic <titre>` | Epic technique : première passe d'impact sur le code, AC de résultat, tes **pistes non contraignantes** (niveau data model / architecture), questions pour le dev. Le dev tranche et fait son découpage en stories. |
 | `/question-dev <KEY> <question>` | Consigne une question du dev dans `questions.md` et prépare ta réponse (à valider) |
+| `/nouveau-bug <description>` | Ticket de bug : scénario (avec environnement et données de test), résultat actuel / attendu, impact, depuis quand, causes probables avec preuve et confiance, pistes non contraignantes, test cases |
 | `/revue-ux [KEY]` | Revue UX de la story et de la maquette contre le playbook NEOS, avant Ready |
 | `CLAUDE.md` (projet) | Règles de travail : Claude détecte une fin de story ou un changement de sujet et **propose** l'action (jamais de commit/push sans accord) |
 

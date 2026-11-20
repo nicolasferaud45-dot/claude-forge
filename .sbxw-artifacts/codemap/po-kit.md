@@ -71,3 +71,9 @@ The PO asked for this after seeing rules such as an automatic `LIMIT` on queries
 PO deliverables are measured on three levels — automatic, an independent judge, and real outcomes — and the measures inform without ever blocking.
 
 The PO asked how to measure the quality of a story or a query. [[.claude/skills/neos-story/scripts/story_metrics.py]] computes the deterministic measures (length, ACs, solution-shaped ACs, Impact map coverage, paths that exist at the `Code read at` commit, commits since, cross-checked hypotheses, corrections logged in `notes.md`, developer questions, ACs changed since the Ready snapshot) and upserts them into the project's `metrics.csv`. A PostToolUse hook, [[.claude/hooks/story-metrics.sh]], runs it whenever a story or analysis is saved and tells Claude only what needs attention, so the automatic layer costs no tokens. `/mesure-story` forks a separate Opus agent that never saw the writing conversation to score testability, comprehension, coverage, consistency and UX; `/fin-story` runs it at Ready and snapshots the ACs. `/resultat-story` records first-pass ACs, missed impacts and recette bugs from a missing AC, and `/bilan-mesures` checks monthly whether the judge's scores predict those outcomes. `scripts/check.sh` requires the kit's own examples to pass the measures and the hook to write the journal.
+
+## Bugs
+
+A bug ticket follows the PO's own five sections plus three the playbook requires before development: environment and test data, impact, and since when.
+
+`/nouveau-bug` writes `bugs/<KEY>-<slug>/bug.md` from the neos-story bug template; the version range in *Since when* lets the code scout list the commits between a good and a bad release. The same measures script handles bugs, and on the developer side forge treats a bug file as a story input: the expected result and test cases become the ACs, and the probable-causes table seeds the scout like an Impact map.

@@ -120,7 +120,10 @@ cp -R .claude/skills/neos-story "$M/.claude/skills/"
 printf '{"tool_name":"Write","tool_input":{"file_path":"%s"}}' "$M/stories/NEOSAM-1-ui/story.md" \
   | CLAUDE_PROJECT_DIR="$M" bash .claude/hooks/story-metrics.sh >/dev/null || fail "story-metrics hook failed"
 grep -q '^NEOSAM-1,story' "$M/metrics.csv" 2>/dev/null || fail "story-metrics hook did not write metrics.csv"
-ok "story measures: examples clean, hook writes metrics.csv"
+mkdir -p "$M/bugs/NEOSAM-9001-pass"; cp .claude/skills/neos-story/examples/bug-NEOSAM-9001.md "$M/bugs/NEOSAM-9001-pass/bug.md"
+out=$(python3 -I "$SM" "$M/bugs/NEOSAM-9001-pass" --brief 2>&1) || fail "story_metrics.py crashed on the example bug: $out"
+[ -z "$out" ] || fail "example bug does not meet the kit's own measures: $out"
+ok "story measures: examples clean (stories and bug), hook writes metrics.csv"
 
 # 10. Code map.
 if command -v node >/dev/null && [ -f /home/agent/.sbxw/codemap/check-codemap.mjs ]; then
