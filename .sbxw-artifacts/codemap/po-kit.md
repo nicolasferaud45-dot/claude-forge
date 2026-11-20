@@ -12,7 +12,7 @@ The order is the PO's requirement: a reader who stops after part 1 must know wha
 
 A story targets about 90 lines, and past ~120 Claude suggests moving content to an `analysis.md` beside it, unless the PO wants it in the story.
 
-The PO found earlier stories too heavy: one ran to 700 lines mixing measurements, git archaeology and a migration plan with the requirement. The skill now moves evidence, inventories and long code blocks to the analysis file, keeps acceptance criteria to one line each (Given/When/Then only when the starting state matters), and opens the developer section with the main risk. Two stories at the target length sit in `.claude/skills/neos-story/examples/`.
+The PO found earlier stories too heavy: one ran to 700 lines mixing measurements, git archaeology and a migration plan with the requirement. The skill now moves evidence, inventories and long code blocks to the analysis file, keeps acceptance criteria to one line each (Given/When/Then only when the starting state matters), and opens the developer section with the main risk. Two stories at the target length sit in `.claude/skills/neos-story/examples/`. Claude also warns, once, when a story should be split: it is still past ~120 lines, has 10 or more ACs, has ACs that could be accepted separately, or spans several screens or areas; the PO decides.
 
 ## Playbooks
 
