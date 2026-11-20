@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "skipped",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "/private/tmp/tool-forge/claude-forge/.sbxw-artifacts/archify/workflow-po-dev-handoff-20261120-071813/candidate.json",
+    "sha256": "9e0d791a8681c35767f4722c4c999849498c9ec6d50761b28fc78a2a7f2e43d7",
+    "bytes": 2977
+  },
+  "artifact": {
+    "path": "/private/tmp/tool-forge/claude-forge/.sbxw-artifacts/archify/workflow-po-dev-handoff-20261120-071813/po-dev-handoff.html",
+    "sha256": "89c61e55fadd9f62fa364722b322f531255c82f4231781faacd9c4588cea3cc2",
+    "bytes": 756230
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "skipped"
+  },
+  "failedStage": "browser-check",
+  "diagnostics": [
+    {
+      "code": "viewer/chrome-unavailable",
+      "severity": "warning",
+      "message": "Chrome or Chromium is unavailable. Set ARCHIFY_CHROME to its executable path.",
+      "subject": {
+        "artifact": "/private/tmp/tool-forge/claude-forge/.sbxw-artifacts/archify/workflow-po-dev-handoff-20261120-071813/po-dev-handoff.html"
+      },
+      "evidence": {
+        "executable": null
+      },
+      "supportedFixes": [
+        "set ARCHIFY_CHROME to a Chrome or Chromium executable and rerun browser-check"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/private/tmp/tool-forge/claude-forge/.sbxw-artifacts/archify/workflow-po-dev-handoff-20261120-071813/po-dev-handoff.finalize.json",
+    "summaryReceipt": "/private/tmp/tool-forge/claude-forge/.sbxw-artifacts/archify/workflow-po-dev-handoff-20261120-071813/po-dev-handoff.finalize-summary.json",
+    "browserCheckReceipt": "/private/tmp/tool-forge/claude-forge/.sbxw-artifacts/archify/workflow-po-dev-handoff-20261120-071813/po-dev-handoff.browser-check.json"
+  },
+  "update": {
+    "status": "unavailable",
+    "installedVersion": null,
+    "availableVersion": null,
+    "releaseNotes": null,
+    "checkedAt": null,
+    "source": null,
+    "noticeRequired": false,
+    "noticeText": null,
+    "reason": "cache-valid"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 383
+}

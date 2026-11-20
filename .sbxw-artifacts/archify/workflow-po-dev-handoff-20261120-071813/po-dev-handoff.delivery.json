@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "12d831fc-ba3f-4324-b5d9-906b166f2953",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/private/tmp/tool-forge/claude-forge/.sbxw-artifacts/archify/workflow-po-dev-handoff-20261120-071813/candidate.json",
+  "output": "/private/tmp/tool-forge/claude-forge/.sbxw-artifacts/archify/workflow-po-dev-handoff-20261120-071813/po-dev-handoff.html",
+  "specification": {
+    "sha256": "9e0d791a8681c35767f4722c4c999849498c9ec6d50761b28fc78a2a7f2e43d7",
+    "bytes": 2977
+  },
+  "artifact": {
+    "sha256": "89c61e55fadd9f62fa364722b322f531255c82f4231781faacd9c4588cea3cc2",
+    "bytes": 756230
+  }
+}

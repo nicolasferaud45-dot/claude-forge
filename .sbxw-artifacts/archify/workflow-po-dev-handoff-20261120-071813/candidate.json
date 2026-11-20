@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "PO to developer handoff",
+    "quality_profile": "showcase",
+    "output": ".sbxw-artifacts/archify/workflow-po-dev-handoff-20261120-071813/po-dev-handoff.html"
+  },
+  "lanes": [
+    { "id": "po", "label": "Product owner" },
+    { "id": "dev", "label": "Developer" },
+    { "id": "forge", "label": "/forge pipeline" }
+  ],
+  "mainPath": ["need", "story", "ready", "takes", "run", "verdict", "review", "accept"],
+  "nodes": [
+    { "id": "need", "lane": "po", "col": 0, "type": "external", "label": "Need", "sublabel": "story, bug or epic", "width": 132 },
+    { "id": "story", "lane": "po", "col": 1, "type": "backend", "label": "Story + analysis", "sublabel": "written with Claude", "width": 132 },
+    { "id": "ready", "lane": "po", "col": 2, "type": "security", "label": "Ready", "sublabel": "AC + Impact map", "width": 132 },
+    { "id": "answers", "lane": "po", "col": 3, "type": "messagebus", "label": "PO answers", "sublabel": "decides or gives facts", "width": 132 },
+    { "id": "accept", "lane": "po", "col": 5, "type": "external", "label": "Acceptance", "sublabel": "checked against AC", "width": 132 },
+    { "id": "takes", "lane": "dev", "col": 3, "type": "backend", "label": "Takes the item", "sublabel": "owns the solution", "width": 132 },
+    { "id": "review", "lane": "dev", "col": 5, "type": "backend", "label": "Reviews + merges", "sublabel": "the developer's code", "width": 132 },
+    { "id": "run", "lane": "forge", "col": 4, "type": "cloud", "label": "Run /forge", "sublabel": "design, build, test", "width": 132 },
+    { "id": "verdict", "lane": "forge", "col": 5, "type": "security", "label": "Judge verdict", "sublabel": "ship or rework", "width": 132 }
+  ],
+  "edges": [
+    { "id": "need-story", "from": "need", "to": "story", "variant": "default" },
+    { "id": "story-ready", "from": "story", "to": "ready", "variant": "default" },
+    { "id": "ready-takes", "from": "ready", "to": "takes", "label": "story + analysis", "variant": "emphasis" },
+    { "id": "takes-run", "from": "takes", "to": "run", "label": "/forge story.md", "variant": "emphasis" },
+    { "id": "run-verdict", "from": "run", "to": "verdict", "variant": "default" },
+    { "id": "verdict-review", "from": "verdict", "to": "review", "variant": "default" },
+    { "id": "review-accept", "from": "review", "to": "accept", "variant": "emphasis" },
+    { "id": "takes-answers", "from": "takes", "to": "answers", "label": "questions", "variant": "dashed", "role": "branch" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "PO gives", "items": ["a short story with outcome AC", "an Impact map to check", "non-binding directions, no code"] },
+    { "dot": "emerald", "title": "PO expects", "items": ["questions before coding", "the developer owns the solution", "work judged against the AC"] },
+    { "dot": "amber", "title": "To settle in the epic", "items": ["where PO stories are committed"] }
+  ]
+}
