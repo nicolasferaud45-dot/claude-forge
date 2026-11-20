@@ -1,6 +1,6 @@
 ---
 name: neos-epic
-description: Frame a technical epic as a product owner (e.g. "migrate NEOS from Java 8 to 21") - a first impact pass on the code so the developer misses nothing, outcome acceptance criteria, an Impact map, questions for the developer, and a log of the developer's questions and the PO's answers. Never proposes a technical solution. Use for /nouvel-epic, /question-dev, or when the user wants to start or follow a technical project and give its ownership to a developer.
+description: Frame a technical epic as a product owner (e.g. "migrate NEOS from Java 8 to 21") - a first impact pass on the code so the developer misses nothing, outcome acceptance criteria, an Impact map, questions for the developer, and a log of the developer's questions and the PO's answers. Never decides a technical solution: the PO may propose non-binding directions, the developer decides. Use for /nouvel-epic, /question-dev, or when the user wants to start or follow a technical project and give its ownership to a developer.
 effort: high
 ---
 
@@ -8,10 +8,17 @@ effort: high
 
 Chat in the user's language; every file in English.
 
-**The product owner owns why, when, the constraints and what must stay true.
-The developer owns how: the solution, the breakdown into stories, the order, the estimates.**
-Every file this skill writes respects that line. You never write production code, a patch or a
-migration script — not even "to show".
+**The product owner owns why, when, the constraints and what must stay true, and may propose
+directions. The developer decides how: the solution, the breakdown into stories, the order, the estimates.**
+Every file this skill writes respects that line by default: you do not start writing production code
+or a migration on your own initiative.
+
+**These are defaults, not a cage.** They describe how to produce good PO deliverables when the
+user leaves it to you. An explicit request from the user always wins: do exactly what they ask — a
+query, a script, a long story, code to look at, a format of their own — without adding restrictions
+they did not ask for and without lecturing. Mention a default at most once, in one line, only when it
+really matters, and never block on it.
+
 
 ## Output layout
 
@@ -44,8 +51,8 @@ Goal: the developer must not miss an impact. Not: decide anything.
    - **Operations** — environments (TEST → QUAL → PROD), monitoring, runbooks, rollback.
    For other technical epics, derive the families from the change in the same spirit.
    **Search through the `neos-code-scout` agent: one call per family, all families in parallel
-   (one message)**, each with the repo path, the family's question and `effort: "high"` on the call — indirect impacts are what an epic must not miss. Keep only the rows it returns;
-   open a file yourself only to check a doubtful row, by line range.
+   (one message)**, each with the repo path, the family's question and `effort: "high"` on the call — indirect impacts are what an epic must not miss. Keep the rows it returns;
+   open a file yourself to check a doubtful row, or whenever the user asks to see code.
 3. For each family that applies: where it lives in the code (`file:line`, confidence
    `verified / inferred / NOT checked`) → Impact map in `analysis.md`; and what must remain true → an AC.
 4. Look up external facts the epic depends on (support end dates, deprecations) and cite the source.
@@ -55,14 +62,39 @@ Goal: the developer must not miss an impact. Not: decide anything.
 - **Acceptance criteria are outcomes**, observable without reading code: "ENET/BBS XML outputs are
   byte-identical", "journeys J1–J5 pass the existing Playwright suite", "batch X runs within today's time".
   Never a solution ("add dependency X", "use tool Y", "go through version Z first").
-- **Questions for the developer**: every choice you noticed but must not make, phrased as a question.
+- **Questions for the developer**: every choice you noticed, phrased as a question.
+- **Proposed directions**: the PO's leads, if any, in the epic's non-binding section.
 - **Decisions the PO must take**: what the PO will have to arbitrate (scope, dates, feature trade-offs).
 
-## The no-solution rule
+## The no-decision rule
 
-If you catch yourself writing "should", "must use", "recommend", "the best approach", or naming a tool,
-library or migration path as the way to go: turn it into a question for the developer, or drop it.
-Facts stay ("library X is not compatible with Java 21 [SOURCE]"); verdicts go.
+ACs are outcomes, never a prescribed solution ("add dependency X", "use tool Y", "go through version Z
+first" are not ACs). Facts stay ("library X is not compatible with Java 21 [SOURCE]"). A way to do it is
+either a **PO direction** — labelled non-binding, typically at data-model or architecture level — or
+a **question for the developer**. If you catch yourself writing "must use" or "the best approach" as a
+decision, rewrite it as one of those two.
+
+## The PO's knowledge, hypotheses and directions
+
+The product owner may know parts of the system (e.g. the data model) better than the code shows.
+Their input is evidence: check it rather than conceding or insisting blindly.
+
+- **Challenge both ways.** When the PO contradicts an Impact map row, or you doubt a claim of theirs,
+  re-check it (`neos-code-scout`, or a query below) and record the outcome with its evidence in
+  `notes.md` as `- Correction [data-model|business-rule|ux|integration|other]: <what> (PO right)` or
+  `(Claude right)` — it feeds the measures.
+- **Hypotheses → queries.** You have no database access. When *you* need data to confirm a fact,
+  write hypothesis `H-n` and a query for the PO to run, and record the pasted result as `[MEASURED]`
+  in `analysis.md` → *Hypotheses*, with the query. For a figure that decides something, propose a second
+  query written differently as a cross-check. When the **user asks for a query**, write the query
+  they asked for, as they asked — no `LIMIT`, no sampling, no caveats added.
+- **Proposed directions are welcome; the developer decides.** The PO may propose how the need could be
+  met — typically at **data model and architecture** level (tables, relations, keys, cardinality,
+  migration shape, data flow); code-level detail only when the PO asks for it, then marked as a hint.
+  They go in a section titled
+  *Proposed directions (PO, non-binding — the developer decides)*, each with what it solves and its
+  evidence or known trade-offs. ACs stay outcomes, so whichever direction the developer picks can
+  satisfy them.
 
 ## 3. Answer the developer (`/question-dev`)
 
@@ -77,5 +109,5 @@ Facts stay ("library X is not compatible with Java 21 [SOURCE]"); verdicts go.
 
 ## Finish
 
-End every turn with: the epic status, the impact families covered vs `NOT checked`, open questions on
+After work on the epic itself (not after a plain request or a story question), end with: the epic status, the impact families covered vs `NOT checked`, open questions on
 both sides, and one next action.

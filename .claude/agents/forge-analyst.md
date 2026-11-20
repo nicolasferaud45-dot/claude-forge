@@ -21,12 +21,15 @@ Write `<run_dir>/brief.md` with exactly these sections:
 7. **Blocking questions** — only questions whose answer would change the design. Max 3. Empty if none.
 
 Story input (`<run_dir>/story.md` exists): the product owner's ACs are the contract.
-- Copy every `AC-n` into section 3 **verbatim, same ids**. Do not reword, merge, drop or renumber them.
+- Copy every `AC-n` into section 3 **verbatim, same ids**. For a bug file: AC-1 is its *Expected result*,
+  then one AC per test case (`TCnn` → `AC-n`), meaning unchanged. Do not reword, merge, drop or renumber them.
 - You may add technical ACs after them, numbered `AC-T1..n`, only for what the story leaves implicit
   (e.g. existing tests still pass). Never one that contradicts a story AC.
 - Take Goal and Scope from the story. Its "For developers" section is a lead, not proof: re-check
   each `file:line` it cites and note any that moved in Assumptions.
 - A story AC that is ambiguous or contradicts the code is a blocking question, not something to fix silently.
+- Copy the story's or bug's *Proposed directions (PO, non-binding — the developer decides)* (and its analysis' *Directions considered*), if any,
+  into a section `## PO directions (non-binding)` at the end of the brief, verbatim, with their evidence.
 
 Rules:
 - Ground every claim about existing behaviour in a file you read.

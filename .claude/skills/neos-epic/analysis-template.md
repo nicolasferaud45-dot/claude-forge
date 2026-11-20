@@ -2,8 +2,8 @@
 
 Code read at: `<repo>@<short-sha>` (<date>) · Epic: [epic.md](epic.md)
 
-Paths are relative to the repository root. **Facts only** — no option, recommendation or design:
-choices belong in the epic's *Questions for the developer*.
+Paths are relative to the repository root. **Facts and tested hypotheses only** — the PO's directions
+live in `epic.md` (non-binding), choices in its *Questions for the developer*.
 
 ## Impact map
 
@@ -17,6 +17,12 @@ choices belong in the epic's *Questions for the developer*.
 | Family | Applies? | Why (fact, `file:line` or source) |
 |--------|----------|-----------------------------------|
 | Exchange formats | yes / no / NOT checked | |
+
+## Hypotheses
+
+| # | Hypothesis | Query (run by the PO) | Result | Verdict | Cross-checked |
+|---|------------|-----------------------|--------|---------|---------------|
+| H-1 | | `SELECT …` | | | yes — <second query> / no |
 
 ## External facts
 

@@ -61,7 +61,7 @@ The orchestrator itself only routes work; the main session does not need Fable. 
    - `$RUN/delta-i.patch` = `git diff $(cat tree-<i-1>.txt) $(cat tree-i.txt)` (for re-reviews, i ≥ 2)
    Not a git repo: write the changed-file list to `$RUN/files.txt` instead.
 5. `mkdir -p $RUN/logs`. Track progress with the task tool: one item per phase below.
-6. **Story input.** If the prompt is, or points to, a story file (a `story.md` with numbered `AC-n`, e.g. from the `neos-story` skill, often attached to a Jira ticket), copy it to `$RUN/story.md`, and the `analysis.md` beside it (if any) to `$RUN/analysis.md` — before the scout runs, which seeds from its Impact map. Its ACs are the product owner's contract: if its *Open questions* section is not empty, show those questions to the user and ask whether to proceed before any agent runs. Tell every later agent that `story.md` exists.
+6. **Story input.** If the prompt is, or points to, a story file (a `story.md` with numbered `AC-n`, e.g. from the `neos-story` skill, often attached to a Jira ticket), copy it to `$RUN/story.md`, and the `analysis.md` beside it (if any) to `$RUN/analysis.md` — before the scout runs, which seeds from its Impact map. Its ACs are the product owner's contract: if its *Open questions* section is not empty, show those questions to the user and ask whether to proceed before any agent runs. Tell every later agent that `story.md` exists. A **bug file** (`bug.md` from the `neos-story` bug template) is handled the same way: copy it to `$RUN/story.md`; its *Expected result* and *Test cases* are the contract, and its *Probable causes* table seeds the scout like an Impact map.
 7. **UX playbook.** If a project UX playbook exists — first found of `docs/ux-playbook.md`, `.claude/forge/ux-playbook.md`, `~/.claude/forge/ux-playbook.md`, `.claude/skills/neos-story/references/ux-playbook.md`, `~/.claude/skills/neos-story/references/ux-playbook.md`, `~/.claude/neos-story/references/ux-playbook.md` — copy it to `$RUN/ux-playbook.md`. The UX reviewer applies it.
 
 ## 1. Scout (haiku)
@@ -77,7 +77,7 @@ Pick the pipeline from the triage (flags override):
 | M | yes | 2–3 options | ≤ 1 | yes | reviewer + security if sensitive + ux if has_ui | yes |
 | L | yes | 2–3 options | ≤ 2 | yes | reviewer + security + ux if has_ui | yes |
 
-With a story input and size S, the brief's ACs are the story's `AC-n`, copied verbatim.
+With a story input and size S, the brief's ACs are the story's `AC-n`, copied verbatim (for a bug file: AC-1 = *Expected result*, then one AC per test case, `TCnn` → `AC-n`, noting the TC id), and its PO directions go into `## PO directions (non-binding)`; the brief's Steps say which one is followed or why not.
 
 ## Model & effort routing (per Agent call — overrides the agent's frontmatter unless the cell says *frontmatter*)
 
@@ -165,15 +165,18 @@ Minor/nit findings never block; list them in the final report.
 
 Agent `forge-judge` (model per the Fable fallback rules) with `$RUN` and the diff scope. Before calling it, `snap` and run test/lint/typecheck/build yourself into `$RUN/logs/checks-<tree>.txt` (tree id in the name); the judge reuses those logs when the tree id matches instead of re-running them, and spends its effort on AC verification. It writes `verdict.md` and appends lessons to `.forge/lessons.md`.
 
+- After the first judge call, copy `verdict.md` to `verdict-1.md` (a rework overwrites `verdict.md`).
 - `ship` → go to 7.
 - `rework` → one more pass: builder fixes the judge's remaining issues, tester re-runs, only the reviewers concerned by those issues re-review, then judge again. If it is still `rework`, stop and hand over to the user with the verdict.
 
 ## 7. Report to the user
 
 Lead with what now works and how to try it (a command or URL). Then, short:
-- judge score and AC table (met / not met) — with a story input, the story's `AC-n` first, under their original ids, so the product owner can check them one by one
+- judge score and AC table (met / not met) — with a story input, the story's `AC-n` first, under their original ids (and the `TCnn` they come from, for a bug), so the product owner can check them one by one
+- **first verdict**: "x/y story ACs met at the first verdict" (from `verdict-1.md`) — the PO records it with `/resultat-story`
 - loop counts (critique rounds, test iterations, review iterations) — visible feedback on the pipeline itself
 - models and efforts actually used per role (from `models.txt`), Fable fallback included
+- PO directions (story input): adopted or rejected, with the reason — the PO does not read `plan.md`
 - residual risks and minor findings not fixed
 - path to `$RUN/` for full artifacts
 

@@ -18,16 +18,31 @@ Pour écrire des stories NEOS avec Claude, en gardant un historique repris d'une
 | `/nouvelle-story <titre ou clé Jira>` | Crée `stories/<KEY>-<slug>/story.md` + `notes.md` et propose la branche `story/<KEY>-…` |
 | `/reprendre <KEY>` | Recharge la story, ses notes et ses dépendances (`Depends on`) |
 | `/fin-story` | Clôture : Definition of Ready, décisions, commit, fusion dans `main` |
-| `/nouvel-epic <titre>` | Epic technique : première passe d'impact sur le code, AC de résultat, questions pour le dev. **Aucune solution** : le dev garde l'ownership et fait son découpage en stories. |
+| `/nouvel-epic <titre>` | Epic technique : première passe d'impact sur le code, AC de résultat, tes **pistes non contraignantes** (niveau data model / architecture), questions pour le dev. Le dev tranche et fait son découpage en stories. |
 | `/question-dev <KEY> <question>` | Consigne une question du dev dans `questions.md` et prépare ta réponse (à valider) |
+| `/nouveau-bug <description>` | Ticket de bug : scénario (avec environnement et données de test), résultat actuel / attendu, impact, depuis quand, causes probables avec preuve et confiance, pistes non contraignantes, test cases |
 | `/revue-ux [KEY]` | Revue UX de la story et de la maquette contre le playbook NEOS, avant Ready |
 | `CLAUDE.md` (projet) | Règles de travail : Claude détecte une fin de story ou un changement de sujet et **propose** l'action (jamais de commit/push sans accord) |
 
 Passage au dev : le dev reçoit dans Jira la partie 1 de la story, `story.md` et `analysis.md`. L'**Impact map** en tête d'`analysis.md` (fichier:lignes, changement, AC, confiance) est le point de départ de son agent : `/forge story.md` vérifie ce qui a bougé depuis `Code read at` et n'explore que les trous. Le juge note le code contre les AC du PO. Le code applicatif est en **lecture seule** côté PO (`source/`).
 
+Ton expertise compte : Claude vérifie quand tu le contredis, te propose des **requêtes SQL en lecture seule** à lancer pour valider ses hypothèses (il n'a pas accès à la base), et consigne tes résultats. Tes pistes de solution sont bienvenues jusqu'au niveau data model / architecture, marquées « non-binding » : le dev décide.
+
+**Ce kit fixe des réglages par défaut, pas un carcan** : une demande explicite de ta part passe toujours avant (une requête telle que tu la veux, un script, une story plus longue…). Seule limite dure : `source/` en lecture seule, ton choix, que Claude t'explique comment lever si tu le demandes.
+
 Règles d'or : **les fichiers sont la mémoire, pas la conversation** · une session = une story · `main` = référentiel validé, une branche par story, fusionnée à la fin.
 
 Playbooks : `.claude/skills/neos-story/references/` (version agent) et `docs/playbooks/neos-product-ux-playbook.html` (version complète, à ouvrir dans un navigateur).
+
+## Mesures (kit PO)
+
+Les mesures **informent, elles ne bloquent jamais**.
+- **Automatiques** (longueur, AC, Impact map, chemins valides au commit lu, fraîcheur, hypothèses contre-vérifiées, corrections, questions du dev) : recalculées par un hook à chaque sauvegarde de `story.md` ou `analysis.md`, dans `metrics.csv`. Claude ne signale que ce qui dérape.
+- **Juge indépendant** (`/mesure-story`, lancé aussi à Ready par `/fin-story`) : testabilité, compréhension, couverture, cohérence, UX, notées de 1 à 5 par un agent qui n'a pas vu la conversation.
+- **Résultats réels** (`/resultat-story`) : AC validés du premier coup par forge, impacts manqués, bugs de recette dus à un AC manquant.
+- **Bilan mensuel** (`/bilan-mesures`) : les notes prédisent-elles les résultats ? Où Claude se trompe-t-il ?
+
+Script : `.claude/skills/neos-story/scripts/story_metrics.py <dossier> [--csv metrics.csv]`. `install.sh --po` ajoute le hook et les règles `source/` à un `settings.json` existant sans rien retirer.
 
 ## Agents et modèles
 | Agent | Rôle | Modèle | Pourquoi |

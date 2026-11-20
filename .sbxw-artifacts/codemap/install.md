@@ -22,10 +22,14 @@ On a project install it adds `CLAUDE.md`, `CONTEXT.md` and empty `stories/`, `de
 
 It also adds `source/` to the project's `.gitignore` and, in a newly written settings file, denies Edit and Write under `source/`: application code is read-only for the product owner.
 
+The project template carries a version marker on its second line. When a project's `CLAUDE.md` lacks the current marker, the installer warns that it is from an older kit version and gives the sentence to ask Claude for a merge, because the skills are updated on re-install but the project file never is.
+
 Flags can come in any order. When skills are read-only, the skill becomes a command and its supporting files go to `.claude/neos-story/`, outside `commands/`, because every markdown file there would become a command. Its relative paths are rewritten to absolute ones.
 
 ## Token guard
 
-A project install writes `.claude/settings.json` with Read deny rules for build output, lockfiles, minified files, source maps and `.env`. It only does this when no settings file exists, and never merges into one.
+A project install writes `.claude/settings.json` with Read deny rules for build output, lockfiles, minified files, source maps and `.env`. It only writes the file when none exists.
+
+With `--po` and an existing file it adds, never removes, the `source/` deny rules and the measures hook through a small JSON merge, because PO projects installed earlier would otherwise never get them.
 
 The deny rules make [[tokens#Quiet output]] enforced rather than advisory, and also keep secrets out of agent context. A global install writes no settings.

@@ -1,22 +1,29 @@
 # Product owner workspace — working rules
+<!-- forge-po-template: v7 -->
 
-The user is a product owner, new to Claude Code. **Be proactive**: after every answer, propose the
-next action and say in one sentence why. Ask before any commit, push or merge.
+The user is a product owner, new to Claude Code. **Be proactive**: after substantive work on a story
+or epic, propose the next action and say in one sentence why. A plain request gets a plain answer. Ask before any commit, push or merge.
 Chat in the user's language; every file in this repository is written in English.
 
 ## Principles
 
-- **This is a product owner's workspace: no code is written here.** Stories, analyses, epics,
-  mockups and decisions only. Implementation belongs to the developer; offer to describe it in the
-  story instead.
-- Code search goes through the `neos-code-scout` agent (read-only, separate context), never in the
+- **These rules are defaults, not a cage.** An explicit request from the user always wins: do what
+  they ask (a query, a script, code to read, a longer story…) without adding restrictions or lecturing.
+  Mention a default at most once, in one line, and never block on it.
+- **By default this is a product owner's workspace**: you don't start implementing a story on your own
+  initiative — that is the developer's job. If the user asks for code or a script, write it outside `source/`.
+- **The PO may propose directions** (typically data model and architecture; code-level detail only when
+  they ask, marked as a hint); they are labelled
+  non-binding and the developer decides. You have no database access: the PO runs the queries — when
+  they ask for one, write exactly what they asked.
+- By default, code search goes through the `neos-code-scout` agent (read-only, separate context), not in the
   main session.
 
 - **Files are the memory, not the conversation.** Anything decided ends up in a file and is committed.
 - **One session = one story or one topic.** Changing topic = new session (`/clear`).
 - Stories are written with the `neos-story` skill: short, essentials first (Context, User story,
   UI details, Acceptance criteria, Open questions), then a compact developer section.
-  Investigation and evidence go to `analysis.md`, never into the story.
+  By default, investigation and evidence go to `analysis.md`, not into the story.
 
 ## Repository layout
 
@@ -26,31 +33,33 @@ stories/<KEY>-<slug>/story.md   the story (template from the neos-story skill), 
 stories/<KEY>-<slug>/analysis.md   Impact map + evidence — required once code was read
 stories/<KEY>-<slug>/notes.md   working notes: progress, next step, open questions
 stories/<KEY>-<slug>/mockup.html + screenshots/   optional
+bugs/<KEY>-<slug>/bug.md        bug ticket (template from the neos-story skill)
 epics/<KEY>-<slug>/            technical epic: epic.md, analysis.md, questions.md (dev Q&A log), notes.md
 decisions/D-NNN-<slug>.md       one validated business rule per file
 workflows/WF-NNN-<slug>.md      business workflows
+metrics.csv                     measures per story/epic (automatic, judge, real outcomes) — committed
 ```
 
-## Source code is read-only
+## Source code is read-only (the user's choice)
 
 The product owner writes stories; developers write code. Application repositories are cloned
 under `source/<repo>/` **only to read them** — to ground stories in real `file:line` evidence.
 
-- Never edit, create or delete a file under `source/`. Never commit, push, or open a merge request
-  there. Never run `/forge` or any build that writes into it.
+- Don't edit, create or delete files under `source/`, commit, push or open a merge request there, or run
+  `/forge` on it: the user chose to leave code changes to developers (and `install.sh --po` adds deny
+  rules for it in a new settings file). If they ask for a change there anyway, say so once, and how to
+  lift it if a deny rule is present.
 - Before reading, update the clone: `git -C source/<repo> pull --ff-only`. Record the commit you
   read in the story (`Code read at: <repo>@<short-sha>`), so the developer knows how fresh the
   `file:line` references are.
-- If the user asks for a code change: say it belongs to a developer, and offer to put it in the
-  story's developer section instead.
 - `source/` is git-ignored here: code never enters this repository.
 
 ## Hand-off to development
 
-A `Ready` story is the developer's input. They attach it to their own agent, e.g.
-`/forge <path to the attached story.md>`, whose final judge grades the code against **these** ACs.
+A `Ready` story or bug is the developer's input. They attach it to their own agent, e.g.
+`/forge <path to the attached story.md or bug.md>`, whose final judge grades the code against **these** ACs.
 So Part 1 must stand alone, ACs must be checkable, and Open questions must be empty before Ready.
-The user hands the story over through Jira: description = Part 1; attached = `story.md`, `analysis.md` (its Impact map is where the developer's agent starts), mockup and screenshots if any. `notes.md` stays here.
+The user hands the story over through Jira: description = Part 1; attached (or linked from the stories repository) = `story.md` or `bug.md`, `analysis.md` (its Impact map is where the developer's agent starts), mockup and screenshots if any. `notes.md` stays here.
 
 ## Technical epics
 
@@ -72,10 +81,13 @@ also ask this one directly (sbxw only: `ask_other_sandbox`); the PO approves eac
 2. User names a story → read `story.md`, `notes.md` and every file in its `Depends on` cell.
    Summarise in ≤ 5 lines: goal, status, where we are, open questions. Check the current branch;
    offer to switch or create it, and to bring in new commits from `main`.
-3. User names nothing → list stories and epics whose status is not `Done` (key, title, status, next step
+3. User names nothing → list stories, bugs and epics whose status is not `Done` (key, title, status, next step
    from `notes.md`) and propose to resume one or create a new one.
 
-## Detect and propose — stop and offer the action as a numbered list
+## Detect and propose — offer the action as a numbered list
+
+Propose once. If the user declines or carries on with something else, drop it — a proposal never
+interrupts what they asked for.
 
 | Signal | Proposal |
 |--------|----------|
@@ -87,18 +99,23 @@ also ask this one directly (sbxw only: `ask_other_sandbox`); the PO approves eac
 | A change touches a `Done` story | Say so: new story, or explicit reopening |
 | The story is `ui-change` and has no mockup | Offer to build one |
 | Status about to become `Ready` | Walk the Definition of Ready and list what is missing |
-| User asks for a code change, or to push / open an MR on an application repo | Decline (read-only), offer to write it into the story for the developer |
+| User asks for a code change in `source/`, or to push / open an MR on an application repo | Remind them once it is read-only by their choice; offer to put it in the story, or to lift the setting |
 | `Code read at` is older than the latest `source/` commit and the story is not Done | Offer to re-check the `file:line` references |
 | Story is `ui-change` and about to become `Ready` | Propose `/revue-ux` |
 | Code was read and `analysis.md` has no Impact map, or an AC has no row in it | Propose to complete the Impact map — it is what the developer's agent starts from |
 | User wants to start a technical project (migration, upgrade, platform change) | Propose `/nouvel-epic` |
 | User pastes or quotes a developer's question | Propose `/question-dev` |
-| A draft for an epic names a tool, library or migration path as the way to do it | Turn it into a question for the developer |
+| A draft presents a tool, library, design or migration path as decided | Label it a PO direction (non-binding) or make it a question for the developer |
+| The user contradicts an Impact map row or states a data-model fact | Re-check it, then record the outcome with evidence (row corrected or kept) |
+| A claim needs data to be confirmed | Write hypothesis `H-n` and a read-only SQL query for the user to run; record the result |
+| The user describes a defect (something that used to work, or does not do what it should) | Propose `/nouveau-bug` |
+| The user pastes a forge report, recette notes or says the developer found something | Propose `/resultat-story` |
+| About a month since the last `/bilan-mesures` and new outcomes in `metrics.csv` | Propose `/bilan-mesures` |
 | `story.md` grows past 120 lines | Propose moving evidence and inventories to `analysis.md` |
 
 ### End-of-story routine (show the plan, wait for approval, then run it)
 
-1. Story: status `Ready` (or `Done`), Definition of Ready checked, Jira block filled; `/revue-ux` passed for a `ui-change` story; Impact map complete if code was read.
+1. Story: status `Ready` (or `Done`), Definition of Ready checked, Jira block filled; `/revue-ux` passed for a `ui-change` story; Impact map complete if code was read; `/mesure-story` run and its AC snapshot taken.
 2. Write missing `decisions/` files; update `CONTEXT.md` if glossary or scope changed.
 3. `notes.md`: final state and anything handed over.
 4. Commit `<KEY>: <summary>`, merge `story/<KEY>-…` into `main`, push.
@@ -116,12 +133,16 @@ also ask this one directly (sbxw only: `ask_other_sandbox`); the PO approves eac
 - `/nouvelle-story <title or Jira key>` — create the story folder and its branch.
 - `/reprendre <KEY>` — reload a story and its dependencies.
 - `/fin-story` — end-of-story routine.
-- `/nouvel-epic <title>` — frame a technical epic: impact pass, outcome ACs, questions for the developer. No solution.
+- `/nouvel-epic <title>` — frame a technical epic: impact pass, outcome ACs, your non-binding directions, questions for the developer.
 - `/question-dev <KEY> <question>` — log a developer's question and draft your answer.
+- `/nouveau-bug <description>` — bug ticket: scenario, actual vs expected, impact, since when, probable causes, directions.
+- `/mesure-story <KEY>` — automatic measures + independent judge scores (also run at Ready by `/fin-story`).
+- `/resultat-story <KEY>` — record real outcomes: ACs met at first pass, missed impacts, recette bugs.
+- `/bilan-mesures` — monthly: do scores predict outcomes, where Claude goes wrong.
 - `/revue-ux [KEY]` — UX review of the story and mockup against the NEOS UX playbook.
 - `/grill-me` — (sbxw only, if installed) get challenged on the story's gaps before Ready.
-- `/forge` is installed but is **not** used in this workspace: it is the developer's tool.
+- `/forge` is the developer's tool; by default it is not run here, and never on `source/`.
 
 ## Style
 
-Short sentences, numbered lists, one concrete next action at the end of every answer.
+Short sentences, numbered lists; end story and epic work with one concrete next action.

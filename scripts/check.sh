@@ -58,7 +58,22 @@ ok "size budgets"
 grep -q '\.forge/runs/' .claude/skills/forge/SKILL.md || fail "forge SKILL must ignore .forge/runs/ only (lessons are committed)"
 grep -q 'neos-code-scout' .claude/skills/neos-story/SKILL.md || fail "neos-story must delegate code search to neos-code-scout"
 grep -q 'neos-code-scout' .claude/skills/neos-epic/SKILL.md || fail "neos-epic must delegate code search to neos-code-scout"
-grep -qi 'no code is written here' templates/po-project/CLAUDE.md || fail "PO CLAUDE.md lost its no-code rule"
+for f in .claude/skills/neos-story/SKILL.md .claude/skills/neos-epic/SKILL.md templates/po-project/CLAUDE.md; do
+  grep -qi 'defaults, not a cage' "$f" || fail "$f: lost the 'defaults, not a cage' principle (explicit request wins)"
+  grep -qi "don't start implementing\|do not start implementing\|do not start writing production code" "$f" || fail "$f: lost the default 'PO does not implement on its own initiative'"
+done
+grep -niE 'hard limit|Decline \(read-only\)|`LIMIT` or sampling|belongs to (a|the) developer|not used in this workspace|never (to )?code\b|no code is written|after every answer|End every turn' \
+  .claude/skills/neos-*/SKILL.md .claude/commands/*.md templates/po-project/CLAUDE.md && fail "restrictive or boilerplate wording is back (see lines above)"
+grep -q 'code-level detail only when' .claude/skills/neos-story/SKILL.md && grep -q 'code-level detail only when' .claude/skills/neos-epic/SKILL.md \
+  || fail "PO direction depth must read the same in both skills"
+grep -qE '^- \*\*AC-[0-9]+\*\*.*(technicalBaseId|mappedBy|@[A-Z])' .claude/skills/neos-story/examples/*.md && fail "an example AC prescribes a solution"
+head -3 templates/po-project/CLAUDE.md | grep -q 'forge-po-template: v' || fail "PO CLAUDE.md template lost its version marker (install.sh upgrade warning)"
+for f in .claude/skills/neos-story/SKILL.md .claude/skills/neos-epic/SKILL.md templates/po-project/CLAUDE.md; do
+  grep -q 'non-binding' "$f" || fail "$f: PO directions must be labelled non-binding (the developer decides)"; done
+for f in .claude/skills/neos-story/analysis-template.md .claude/skills/neos-epic/analysis-template.md; do
+  grep -q '^## Hypotheses' "$f" || fail "$f: Hypotheses section (PO-run read-only queries) missing"; done
+grep -q 'PO directions (non-binding)' .claude/agents/forge-analyst.md && grep -q 'PO directions (non-binding)' .claude/agents/forge-architect.md \
+  || fail "forge analyst/architect must carry PO directions to the decision"
 ok "invariants"
 
 # 8. Installer: syntax + the four modes in throwaway dirs.
@@ -67,10 +82,16 @@ T=$(mktemp -d); trap 'chmod -R u+w "$T" 2>/dev/null; rm -rf "$T"' EXIT
 mkdir -p "$T/po" "$T/neos" "$T/plain" "$T/home/.claude/skills"
 ./install.sh --po "$T/po" >/dev/null || fail "install --po failed"
 for f in CLAUDE.md CONTEXT.md .gitignore .claude/settings.json .claude/agents/neos-code-scout.md \
-         .claude/skills/neos-story/SKILL.md .claude/skills/neos-epic/SKILL.md .claude/commands/nouvel-epic.md; do
+         .claude/skills/neos-story/SKILL.md .claude/skills/neos-epic/SKILL.md .claude/commands/nouvel-epic.md \
+         .claude/hooks/story-metrics.sh .claude/commands/mesure-story.md; do
   [ -e "$T/po/$f" ] || fail "install --po: missing $f"; done
 python3 -m json.tool "$T/po/.claude/settings.json" >/dev/null 2>&1 || fail "install --po: settings.json is not valid JSON"
 grep -q 'Edit(./source/\*\*)' "$T/po/.claude/settings.json" || fail "install --po: source/ not read-only"
+grep -q 'story-metrics.sh' "$T/po/.claude/settings.json" || fail "install --po: measures hook not registered"
+grep -qx 'metrics.csv merge=union' "$T/po/.gitattributes" 2>/dev/null || fail "install --po: metrics.csv union merge missing"
+for f in .claude/skills/neos-story/SKILL.md .claude/skills/neos-epic/SKILL.md .claude/skills/neos-story/story-template.md \
+         .claude/skills/neos-story/bug-template.md .claude/skills/neos-epic/epic-template.md .claude/agents/forge-analyst.md; do
+  grep -q 'Proposed directions (PO, non-binding — the developer decides)' "$f" || fail "$f: directions heading differs"; done
 [ -d "$T/po/source" ] || fail "install --po: source/ folder missing"
 grep -q '.claude/forge/ux-playbook.md' .claude/skills/forge/SKILL.md || fail "forge SKILL does not look for the --neos playbook path"
 awk '/^## 0\. Setup/{s=1} /^## 1\. Scout/{exit} s&&/Story input/{f=1} END{exit !f}' .claude/skills/forge/SKILL.md || fail "story input must be handled in Setup, before the scout"
@@ -82,17 +103,38 @@ awk '/^## 0\. Setup/{s=1} /^## 1\. Scout/{exit} s&&/Story input/{f=1} END{exit !
 [ -e "$T/plain/.claude/skills/neos-story" ] && fail "plain install must not add NEOS skills"
 chmod a-w "$T/home/.claude/skills"
 HOME="$T/home" ./install.sh --po >/dev/null || fail "read-only skills install failed"
+grep -q 'story-metrics.sh' "$T/home/.claude/settings.json" 2>/dev/null || fail "global --po: measures hook not registered"
 for c in neos-story neos-epic; do
   f="$T/home/.claude/commands/$c.md"; [ -e "$f" ] || { fail "fallback: $c command missing"; continue; }
-  grep -nE '`(references|examples)/|\.\./neos-story/|(^|[ (`])(story|analysis|epic|questions)-template\.md' "$f" | grep -v "$T" \
+  grep -nE '`(references|examples|scripts)/|\.\./neos-story/|(^|[ (`])(story|analysis|epic|questions|bug)-template\.md' "$f" | grep -v "$T" \
     && fail "fallback: $c keeps relative paths"
 done
 ok "installer: --po, --neos, plain, read-only fallback"
 
-# 9. Code map.
+# 9. Story measures: script on the examples, and the hook end to end.
+M="$T/measures"; mkdir -p "$M/stories/NEOSAM-1-ui" "$M/stories/ARIA-555-tech" "$M/.claude/skills"
+cp .claude/skills/neos-story/examples/ui-story-event-picker.md "$M/stories/NEOSAM-1-ui/story.md"
+cp .claude/skills/neos-story/examples/ui-story-event-picker-analysis.md "$M/stories/NEOSAM-1-ui/analysis.md"
+cp .claude/skills/neos-story/examples/technical-story-ARIA-555.md "$M/stories/ARIA-555-tech/story.md"
+SM=.claude/skills/neos-story/scripts/story_metrics.py
+for d in NEOSAM-1-ui ARIA-555-tech; do
+  out=$(python3 -I "$SM" "$M/stories/$d" --brief 2>&1) || fail "story_metrics.py crashed on example $d: $out"
+  [ -z "$out" ] || fail "example $d does not meet the kit's own measures: $out"
+done
+cp -R .claude/skills/neos-story "$M/.claude/skills/"
+printf '{"tool_name":"Write","tool_input":{"file_path":"%s"}}' "$M/stories/NEOSAM-1-ui/story.md" \
+  | CLAUDE_PROJECT_DIR="$M" bash .claude/hooks/story-metrics.sh >/dev/null || fail "story-metrics hook failed"
+grep -q '^NEOSAM-1,story' "$M/metrics.csv" 2>/dev/null || fail "story-metrics hook did not write metrics.csv"
+mkdir -p "$M/bugs/NEOSAM-9001-pass"; cp .claude/skills/neos-story/examples/bug-NEOSAM-9001.md "$M/bugs/NEOSAM-9001-pass/bug.md"
+out=$(python3 -I "$SM" "$M/bugs/NEOSAM-9001-pass" --brief 2>&1) || fail "story_metrics.py crashed on the example bug: $out"
+[ -z "$out" ] || fail "example bug does not meet the kit's own measures: $out"
+ok "story measures: examples clean (stories and bug), hook writes metrics.csv"
+
+# 10. Code map.
 if command -v node >/dev/null && [ -f /home/agent/.sbxw/codemap/check-codemap.mjs ]; then
-  node /home/agent/.sbxw/codemap/check-codemap.mjs >/tmp/forge-codemap.$$ 2>&1 || { tail -5 /tmp/forge-codemap.$$; fail "code map"; }
-  rm -f /tmp/forge-codemap.$$; ok "code map"
+  if node /home/agent/.sbxw/codemap/check-codemap.mjs >/tmp/forge-codemap.$$ 2>&1; then ok "code map"
+  else grep -A3 '^Errors' /tmp/forge-codemap.$$; fail "code map"; fi
+  rm -f /tmp/forge-codemap.$$
 else echo "skip  code map checker not available"; fi
 
 [ "$FAIL" = 0 ] && echo "ALL CHECKS PASSED" || { echo "CHECKS FAILED"; exit 1; }

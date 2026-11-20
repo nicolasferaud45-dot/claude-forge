@@ -10,7 +10,7 @@
 
 ## Expected outcome
 
-<One or two sentences, no solution. "NEOS runs in production on a supported Java 21.">
+<One or two sentences, an outcome not a solution. "NEOS runs in production on a supported Java 21.">
 
 ## Constraints
 
@@ -25,7 +25,11 @@
 - **AC-1** <observable outcome>
 - **AC-2** <…>
 
-<!-- One per impact family that applies. Never a solution. -->
+<!-- One per impact family that applies. Outcomes, never a prescribed solution. -->
+
+## Proposed directions (PO, non-binding — the developer decides)
+
+- <data-model / architecture level lead, what it solves, evidence — delete if none>
 
 ## Questions for the developer
 
