@@ -81,7 +81,8 @@ Their input is evidence: check it rather than conceding or insisting blindly.
 
 - **Challenge both ways.** When the PO contradicts an Impact map row, or you doubt a claim of theirs,
   re-check it (`neos-code-scout`, or a query below) and record the outcome with its evidence in
-  `notes.md` as `- Correction: <what> (PO right)` or `(Claude right)` — it feeds the measures.
+  `notes.md` as `- Correction [data-model|business-rule|ux|integration|other]: <what> (PO right)` or
+  `(Claude right)` — it feeds the measures.
 - **Hypotheses → queries.** You have no database access. When *you* need data to confirm a fact,
   write hypothesis `H-n` and a query for the PO to run, and record the pasted result as `[MEASURED]`
   in `analysis.md` → *Hypotheses*, with the query. For a figure that decides something, propose a second

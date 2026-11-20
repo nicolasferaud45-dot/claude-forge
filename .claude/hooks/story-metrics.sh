@@ -16,6 +16,7 @@ case "$file" in
 esac
 script=""
 for c in "$root/.claude/skills/neos-story/scripts/story_metrics.py" \
+         "$root/.claude/neos-story/scripts/story_metrics.py" \
          "$HOME/.claude/skills/neos-story/scripts/story_metrics.py" \
          "$HOME/.claude/neos-story/scripts/story_metrics.py"; do
   [ -f "$c" ] && { script="$c"; break; }

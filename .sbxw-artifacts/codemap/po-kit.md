@@ -10,7 +10,7 @@ The order is the PO's requirement: a reader who stops after part 1 must know wha
 
 ## Short story, separate analysis
 
-A story targets 90 lines with a hard limit of 120; investigation goes to an `analysis.md` beside it.
+A story targets about 90 lines, and past ~120 Claude suggests moving content to an `analysis.md` beside it, unless the PO wants it in the story.
 
 The PO found earlier stories too heavy: one ran to 700 lines mixing measurements, git archaeology and a migration plan with the requirement. The skill now moves evidence, inventories and long code blocks to the analysis file, keeps acceptance criteria to one line each (Given/When/Then only when the starting state matters), and opens the developer section with the main risk. Two stories at the target length sit in `.claude/skills/neos-story/examples/`.
 
@@ -70,7 +70,7 @@ The PO asked for this after seeing rules such as an automatic `LIMIT` on queries
 
 PO deliverables are measured on three levels — automatic, an independent judge, and real outcomes — and the measures inform without ever blocking.
 
-The PO asked how to measure the quality of a story or a query. [[.claude/skills/neos-story/scripts/story_metrics.py]] computes the deterministic measures (length, ACs, solution-shaped ACs, Impact map coverage, paths that exist at the `Code read at` commit, commits since, cross-checked hypotheses, corrections logged in `notes.md`, developer questions, ACs changed since the Ready snapshot) and upserts them into the project's `metrics.csv`. A PostToolUse hook, [[.claude/hooks/story-metrics.sh]], runs it whenever a story or analysis is saved and tells Claude only what needs attention, so the automatic layer costs no tokens. `/mesure-story` forks a separate Opus agent that never saw the writing conversation to score testability, comprehension, coverage, consistency and UX; `/fin-story` runs it at Ready and snapshots the ACs. `/resultat-story` records first-pass ACs, missed impacts and recette bugs from a missing AC, and `/bilan-mesures` checks monthly whether the judge's scores predict those outcomes. `scripts/check.sh` requires the kit's own examples to pass the measures and the hook to write the journal.
+The PO asked how to measure the quality of a story or a query. [[.claude/skills/neos-story/scripts/story_metrics.py]] computes the deterministic measures (length, ACs, solution-shaped ACs, Impact map coverage, paths that exist at the `Code read at` commit, commits since, cross-checked hypotheses, corrections logged in `notes.md`, developer questions, ACs changed since the Ready snapshot) and upserts them into the project's `metrics.csv`. A PostToolUse hook, [[.claude/hooks/story-metrics.sh]], runs it whenever a story or analysis is saved and tells Claude only what needs attention, so the automatic layer costs no tokens. `/mesure-story` forks a separate Opus agent that never saw the writing conversation to score testability, comprehension, coverage, consistency and UX; `/fin-story` runs it at Ready and snapshots the ACs. `/resultat-story` records first-pass ACs, missed impacts and recette bugs from a missing AC, and `/bilan-mesures` checks monthly whether the judge's scores predict those outcomes. `scripts/check.sh` requires the kit's own examples to pass the measures and the hook to write the journal. `metrics.csv` is committed with git's union merge driver, set in the project's `.gitattributes`, so two story branches never conflict on it; the script folds duplicate rows a union merge can leave.
 
 ## Bugs
 

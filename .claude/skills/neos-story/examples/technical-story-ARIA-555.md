@@ -50,7 +50,9 @@ than release R1 show an empty audio list. Revisions from R1 onward are correct.
 **⚠️ Measured constraint (AC-1, AC-3):** a child-side foreign key alone saves **zero** audit rows — Envers
 recreates a middle audit table (measured 42 vs 42 vs 24 audit rows — analysis §2.1).
 
-**Proposed direction (PO, non-binding — the developer decides):** the audio holds the foreign key to its
+### Proposed directions (PO, non-binding — the developer decides)
+
+The audio holds the foreign key to its
 technical base, with a bidirectional association so no middle audit table is generated (measured: 24 audit
 rows vs 42). Online migration in dual-write steps (rollout below).
 

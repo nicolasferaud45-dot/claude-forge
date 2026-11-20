@@ -5,9 +5,10 @@
 #             Without it, /forge still falls back to Opus automatically at runtime if Fable is unavailable.
 # --neos:     developers on NEOS: install the NEOS UX playbook for forge-ux (stories need no skill:
 #             /forge reads the attached story.md as is).
-# --po:       --neos + the product-owner kit: neos-story, neos-epic, neos-code-scout, /nouvelle-story, /reprendre, /fin-story, /revue-ux,
-#             /nouvel-epic, /question-dev;
-#             on a project install, also CLAUDE.md, CONTEXT.md, the stories/ and epics/ layout, and a
+# --po:       --neos + the product-owner kit: neos-story, neos-epic, neos-code-scout, story-metrics hook,
+#             /nouvelle-story /reprendre /fin-story /revue-ux /nouvel-epic /question-dev /nouveau-bug
+#             /mesure-story /resultat-story /bilan-mesures;
+#             on a project install, also CLAUDE.md, CONTEXT.md, the stories/ bugs/ epics/ layout, and a
 #             git-ignored source/ folder that Claude cannot edit (existing files are never overwritten).
 set -euo pipefail
 NO_FABLE=0; PO=0; NEOS=0; PROJECT=""
@@ -57,7 +58,7 @@ install_neos_skill() {
     cp -R "$SRC/skills/$name/." "$kit/"
     sed -E -e "s#\`(references|examples|scripts)/#\`$kit/\1/#g" \
            -e "s#\.\./neos-story/#$DEST/neos-story/#g" \
-           -e "s#(^|[^/A-Za-z-])((story|analysis|epic|questions)-template\.md)#\1$kit/\2#g" \
+           -e "s#(^|[^/A-Za-z-])((story|analysis|epic|questions|bug)-template\.md)#\1$kit/\2#g" \
       "$SRC/skills/$name/SKILL.md" > "$DEST/commands/$name.md"
     echo "neos: skills/ read-only -> $name installed as command: $DEST/commands/$name.md (files in $kit)"
   fi
@@ -83,7 +84,22 @@ if [ "$PO" = 1 ]; then
   cp "$SRC"/commands/nouvelle-story.md "$SRC"/commands/reprendre.md "$SRC"/commands/fin-story.md "$SRC"/commands/revue-ux.md "$SRC"/commands/nouvel-epic.md "$SRC"/commands/question-dev.md \
      "$SRC"/commands/mesure-story.md "$SRC"/commands/resultat-story.md "$SRC"/commands/bilan-mesures.md \
      "$SRC"/commands/nouveau-bug.md "$DEST/commands/"
-  [ -n "$PROJECT" ] || echo "po: global install — no project settings written; source/ read-only rules come with a project install (./install.sh --po <project>)"
+  if [ -z "$PROJECT" ]; then
+    echo "po: global install — source/ read-only rules come with a project install (./install.sh --po <project>)"
+    if command -v python3 >/dev/null; then
+      python3 - "$DEST/settings.json" <<'PY' && echo "po: story-metrics hook registered in $DEST/settings.json (acts only on stories/, bugs/, epics/ files)"
+import json, os, sys
+p = sys.argv[1]
+s = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+cmd = '"$HOME"/.claude/hooks/story-metrics.sh'
+post = s.setdefault("hooks", {}).setdefault("PostToolUse", [])
+if not any(h.get("command") == cmd for e in post for h in e.get("hooks", [])):
+    post.append({"matcher": "Edit|Write|MultiEdit", "hooks": [{"type": "command", "command": cmd}]})
+with open(p, "w", encoding="utf-8") as f:
+    json.dump(s, f, indent=2); f.write("\n")
+PY
+    fi
+  fi
   echo "po: /nouvelle-story /reprendre /fin-story /revue-ux /nouvel-epic /question-dev /mesure-story /resultat-story /bilan-mesures /nouveau-bug -> $DEST/commands/"
   if [ -n "$PROJECT" ]; then
     for f in CLAUDE.md CONTEXT.md; do
@@ -105,6 +121,8 @@ if [ "$PO" = 1 ]; then
     # Application code is cloned under source/ to be read, never committed here.
     touch "$PROJECT/.gitignore"
     grep -qxF 'source/' "$PROJECT/.gitignore" || { echo 'source/' >> "$PROJECT/.gitignore"; echo "po: source/ added to $PROJECT/.gitignore"; }
+    touch "$PROJECT/.gitattributes"
+    grep -qxF 'metrics.csv merge=union' "$PROJECT/.gitattributes" || { echo 'metrics.csv merge=union' >> "$PROJECT/.gitattributes"; echo "po: metrics.csv merges without conflicts (.gitattributes)"; }
     mkdir -p "$PROJECT/source"; echo "po: source/ ready — clone application repos there, read-only (see README)"
     [ -d "$PROJECT/.git" ] || echo "po: $PROJECT is not a git repository yet — run: git -C $PROJECT init && git -C $PROJECT add -A && git -C $PROJECT commit -m init (stories need git)"
   fi

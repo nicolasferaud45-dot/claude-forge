@@ -9,7 +9,7 @@ Usage:
       [--set col=value ...]                      set other columns (scores, outcomes); "+1" increments
   story_metrics.py <folder> --snapshot-ready     record the ACs at Ready (to count later changes)
 
-Measures inform; they never block. Thresholds come from the PO kit's measures catalogue.
+Measures inform; they never block. Thresholds are the PO kit's defaults (see the neos-story skill).
 """
 import argparse, csv, json, os, re, subprocess, sys
 from datetime import date
@@ -20,13 +20,13 @@ COLUMNS = [
     "lines", "part1_lines", "ac_count", "ac_gherkin", "ac_long", "open_questions", "meta_missing",
     "solution_shaped_acs", "impact_rows", "not_checked", "acs_without_row", "paths_unresolved",
     "stale_commits", "hypotheses", "hypotheses_crosschecked", "corrections_po_right",
-    "corrections_claude_right", "dev_questions", "ac_changed_after_ready",
+    "corrections_claude_right", "dev_questions", "ac_changed_after_ready", "bug_missing",
     # judge (1-5), written by /mesure-story
     "score_testability", "score_comprehension", "score_coverage", "score_consistency", "score_ux",
     # real outcomes, written by /resultat-story
     "ac_first_pass", "impacts_missed", "recette_bugs_missing_ac", "notes",
 ]
-AUTO = set(COLUMNS[4:23])
+AUTO = set(COLUMNS[4:24])
 AC_RE = re.compile(r"\*\*AC-(\d+)\b")
 SOLUTION_RE = re.compile(r"@[A-Z]\w+|\b[a-z]\w*\(\)|\b\w+\.(java|ts|js|py|sql|xml)\b|mappedBy|JoinColumn|\bclass\s+[A-Z]")
 
@@ -122,7 +122,8 @@ def measure(folder, root):
     covered = {int(x) for r in rows for x in re.findall(r"AC-(\d+)", r)}
     m["acs_without_row"] = ";".join(f"AC-{i}" for i in ac_ids if i not in covered) if analysis else ""
     m["paths_unresolved"], m["stale_commits"] = "", ""
-    cra = re.search(r"Code read at:\s*`([^@`\s]+)@([0-9a-f]{6,40})`", (story or epic or "") + analysis)
+    cra = re.search(r"Code read at:?\s*`?([\w.-]+)@([0-9a-f]{6,40})", (story or epic or "") + analysis) \
+        or re.search(r"([\w.-]+)@([0-9a-f]{6,40})", meta.get("code read at", ""))
     repo = os.path.join(root, "source", cra.group(1)) if cra else None
     if cra and os.path.isdir(os.path.join(repo or "", ".git")):
         sha, bad, paths = cra.group(2), [], []
@@ -151,10 +152,10 @@ def measure(folder, root):
 
     # challenge loop and developer questions
     notes = read(os.path.join(folder, "notes.md")) or ""
-    m["corrections_po_right"] = len(re.findall(r"Correction:.*\(PO right\)", notes))
-    m["corrections_claude_right"] = len(re.findall(r"Correction:.*\(Claude right\)", notes))
+    m["corrections_po_right"] = len(re.findall(r"Correction(?:\s*\[[^\]]*\])?:.*\(PO right\)", notes))
+    m["corrections_claude_right"] = len(re.findall(r"Correction(?:\s*\[[^\]]*\])?:.*\(Claude right\)", notes))
     q = read(os.path.join(folder, "questions.md")) or ""
-    m["dev_questions"] = len(re.findall(r"^## Q\d+", q, re.M))
+    m["dev_questions"] = len(re.findall(r"^## Q\d+(?![^\n]*<)", q, re.M))
 
     # ACs changed since Ready
     snap = read(os.path.join(folder, ".ready-acs.txt"))
@@ -233,6 +234,17 @@ def upsert(csv_path, m, sets):
     if os.path.exists(csv_path):
         with open(csv_path, newline="", encoding="utf-8") as f:
             rows = list(csv.DictReader(f))
+    # metrics.csv is merged with git's union driver: the same key may appear twice after a merge.
+    merged = {}
+    for r_ in rows:
+        k = r_.get("key")
+        if k in merged:
+            merged[k] = {c: (r_.get(c) or merged[k].get(c, "")) for c in COLUMNS} \
+                if (r_.get("updated") or "") >= (merged[k].get("updated") or "") else \
+                {c: (merged[k].get(c) or r_.get(c, "")) for c in COLUMNS}
+        else:
+            merged[k] = r_
+    rows = list(merged.values())
     row = next((r for r in rows if r.get("key") == m["key"]), None)
     if row is None:
         row = {c: "" for c in COLUMNS}

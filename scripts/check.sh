@@ -88,6 +88,10 @@ for f in CLAUDE.md CONTEXT.md .gitignore .claude/settings.json .claude/agents/ne
 python3 -m json.tool "$T/po/.claude/settings.json" >/dev/null 2>&1 || fail "install --po: settings.json is not valid JSON"
 grep -q 'Edit(./source/\*\*)' "$T/po/.claude/settings.json" || fail "install --po: source/ not read-only"
 grep -q 'story-metrics.sh' "$T/po/.claude/settings.json" || fail "install --po: measures hook not registered"
+grep -qx 'metrics.csv merge=union' "$T/po/.gitattributes" 2>/dev/null || fail "install --po: metrics.csv union merge missing"
+for f in .claude/skills/neos-story/SKILL.md .claude/skills/neos-epic/SKILL.md .claude/skills/neos-story/story-template.md \
+         .claude/skills/neos-story/bug-template.md .claude/skills/neos-epic/epic-template.md .claude/agents/forge-analyst.md; do
+  grep -q 'Proposed directions (PO, non-binding — the developer decides)' "$f" || fail "$f: directions heading differs"; done
 [ -d "$T/po/source" ] || fail "install --po: source/ folder missing"
 grep -q '.claude/forge/ux-playbook.md' .claude/skills/forge/SKILL.md || fail "forge SKILL does not look for the --neos playbook path"
 awk '/^## 0\. Setup/{s=1} /^## 1\. Scout/{exit} s&&/Story input/{f=1} END{exit !f}' .claude/skills/forge/SKILL.md || fail "story input must be handled in Setup, before the scout"
@@ -99,9 +103,10 @@ awk '/^## 0\. Setup/{s=1} /^## 1\. Scout/{exit} s&&/Story input/{f=1} END{exit !
 [ -e "$T/plain/.claude/skills/neos-story" ] && fail "plain install must not add NEOS skills"
 chmod a-w "$T/home/.claude/skills"
 HOME="$T/home" ./install.sh --po >/dev/null || fail "read-only skills install failed"
+grep -q 'story-metrics.sh' "$T/home/.claude/settings.json" 2>/dev/null || fail "global --po: measures hook not registered"
 for c in neos-story neos-epic; do
   f="$T/home/.claude/commands/$c.md"; [ -e "$f" ] || { fail "fallback: $c command missing"; continue; }
-  grep -nE '`(references|examples)/|\.\./neos-story/|(^|[ (`])(story|analysis|epic|questions)-template\.md' "$f" | grep -v "$T" \
+  grep -nE '`(references|examples|scripts)/|\.\./neos-story/|(^|[ (`])(story|analysis|epic|questions|bug)-template\.md' "$f" | grep -v "$T" \
     && fail "fallback: $c keeps relative paths"
 done
 ok "installer: --po, --neos, plain, read-only fallback"

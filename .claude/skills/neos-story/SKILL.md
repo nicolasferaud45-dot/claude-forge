@@ -84,7 +84,8 @@ Their input is evidence: check it rather than conceding or insisting blindly.
 
 - **Challenge both ways.** When the PO contradicts an Impact map row, or you doubt a claim of theirs,
   re-check it (`neos-code-scout`, or a query below) and record the outcome with its evidence in
-  `notes.md` as `- Correction: <what> (PO right)` or `(Claude right)` — it feeds the measures.
+  `notes.md` as `- Correction [data-model|business-rule|ux|integration|other]: <what> (PO right)` or
+  `(Claude right)` — it feeds the measures.
 - **Hypotheses → queries.** You have no database access. When *you* need data to confirm a fact,
   write hypothesis `H-n` and a query for the PO to run, and record the pasted result as `[MEASURED]`
   in `analysis.md` → *Hypotheses*, with the query. For a figure that decides something, propose a second
@@ -129,8 +130,9 @@ either has none.
 ## Acceptance criteria
 
 - One observable behaviour per AC, one line. "and also" → split, or drop the lesser one.
-- Describe what a user or tester sees, not the implementation — except for technical stories,
-  where the AC is the technical contract (e.g. "uses `mappedBy`; a unidirectional join column fails").
+- Describe what a user or tester sees, not the implementation. For a technical story, state the
+  observable or measurable result (e.g. "no membership audit table remains"); a way to get there goes
+  in *Proposed directions (PO, non-binding — the developer decides)*.
 - Add **Given / When / Then** only when the starting state changes the outcome.
 - Run the AC checklist (story-and-mockup playbook §5) and keep the ACs that matter: nominal ·
   disabled · replaces vs combines · empty · clear/restore · multi-tab · auto-refresh ·

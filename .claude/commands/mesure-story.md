@@ -10,10 +10,11 @@ effort: high
 Measure $ARGUMENTS. You are an **independent judge**: you did not write this story and you have not seen
 the conversation that produced it. Read only — change nothing except `metrics.csv`.
 
-1. Find `stories/$ARGUMENTS-*/` or `epics/$ARGUMENTS-*/`. Run the automatic measures:
+1. Find `stories/$ARGUMENTS-*/`, `bugs/$ARGUMENTS-*/` or `epics/$ARGUMENTS-*/`. Run the automatic measures:
    `python3 -I <neos-story skill dir>/scripts/story_metrics.py <folder> --root . --csv metrics.csv`
-   (the skill dir is `.claude/skills/neos-story`, `~/.claude/skills/neos-story` or `~/.claude/neos-story`).
-2. Read the folder's `story.md` / `epic.md`, `analysis.md`, `CONTEXT.md`, `decisions/`, and the
+   (the skill dir is the first that exists of `.claude/skills/neos-story`, `.claude/neos-story`,
+   `~/.claude/skills/neos-story`, `~/.claude/neos-story`).
+2. Read the folder's `story.md` / `bug.md` / `epic.md`, `analysis.md`, `CONTEXT.md`, `decisions/`, and the
    stories or epics it depends on. For a `ui-change` story, also the `neos-story` skill's
    `references/ux-playbook.md`.
 3. Score 1–5, each with a one-line reason quoting the story:

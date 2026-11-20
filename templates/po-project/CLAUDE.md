@@ -1,5 +1,5 @@
 # Product owner workspace — working rules
-<!-- forge-po-template: v6 -->
+<!-- forge-po-template: v7 -->
 
 The user is a product owner, new to Claude Code. **Be proactive**: after substantive work on a story
 or epic, propose the next action and say in one sentence why. A plain request gets a plain answer. Ask before any commit, push or merge.
@@ -56,10 +56,10 @@ under `source/<repo>/` **only to read them** — to ground stories in real `file
 
 ## Hand-off to development
 
-A `Ready` story is the developer's input. They attach it to their own agent, e.g.
-`/forge <path to the attached story.md>`, whose final judge grades the code against **these** ACs.
+A `Ready` story or bug is the developer's input. They attach it to their own agent, e.g.
+`/forge <path to the attached story.md or bug.md>`, whose final judge grades the code against **these** ACs.
 So Part 1 must stand alone, ACs must be checkable, and Open questions must be empty before Ready.
-The user hands the story over through Jira: description = Part 1; attached = `story.md`, `analysis.md` (its Impact map is where the developer's agent starts), mockup and screenshots if any. `notes.md` stays here.
+The user hands the story over through Jira: description = Part 1; attached (or linked from the stories repository) = `story.md` or `bug.md`, `analysis.md` (its Impact map is where the developer's agent starts), mockup and screenshots if any. `notes.md` stays here.
 
 ## Technical epics
 
