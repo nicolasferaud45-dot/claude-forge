@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "1eb8768c-c7f0-4cfc-9a82-28e0a3747649",
+  "receiptId": "83963968-e324-4c51-9365-d08a3f3370cc",
   "status": "current",
   "command": "deliver",
   "type": "architecture",
-  "input": "/tmp/sbxw-chat/chat-49fee2/claude-forge/.sbxw-artifacts/codemap/diagram/architecture.json",
-  "output": "/tmp/sbxw-chat/chat-49fee2/claude-forge/.sbxw-artifacts/codemap/diagram/architecture.html",
+  "input": "/private/tmp/tool-forge/claude-forge/.sbxw-artifacts/codemap/diagram/architecture.json",
+  "output": "/private/tmp/tool-forge/claude-forge/.sbxw-artifacts/codemap/diagram/architecture.html",
   "specification": {
-    "sha256": "038015a85a3b2d05f7e7244a18c27ddc09ab92c43ec89063d0332e38b7358e73",
-    "bytes": 4644
+    "sha256": "d1b74071259dc1c96faceb7650e2074281388e1d37ab83f49a4406b4ced3a477",
+    "bytes": 6743
   },
   "artifact": {
-    "sha256": "b7c3cc3b9910b4e40354a03120e8622ad996ba7a3c5c640fd39d6c20e168b272",
-    "bytes": 764111
+    "sha256": "9e762051f3b1190e39ad54401e27b4e7bd89293cef0f6c8f2bfa7d0b9e9cbf0b",
+    "bytes": 775402
   }
 }
