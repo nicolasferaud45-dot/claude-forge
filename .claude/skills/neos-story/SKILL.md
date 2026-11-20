@@ -53,7 +53,7 @@ stories/<KEY>-<short-slug>/
 
 ## Story structure
 
-**Part 1 — Essentials, ≤ 45 lines**, in this order:
+**Part 1 — Essentials, about 45 lines**, in this order:
 1. One-line metadata table (status, journey, labels, depends on, links).
 2. **Context** — today → problem → what changes. 3–5 lines.
 3. **User story** — As a <persona from the UX playbook> / I want to / So that.
@@ -83,10 +83,12 @@ The product owner may know parts of the system (e.g. the data model) better than
 Their input is evidence: check it rather than conceding or insisting blindly.
 
 - **Challenge both ways.** When the PO contradicts an Impact map row, or you doubt a claim of theirs,
-  re-check it (`neos-code-scout`, or a query below) and record the outcome with its evidence.
+  re-check it (`neos-code-scout`, or a query below) and record the outcome with its evidence in
+  `notes.md` as `- Correction: <what> (PO right)` or `(Claude right)` — it feeds the measures.
 - **Hypotheses → queries.** You have no database access. When *you* need data to confirm a fact,
   write hypothesis `H-n` and a query for the PO to run, and record the pasted result as `[MEASURED]`
-  in `analysis.md` → *Hypotheses*, with the query. When the **user asks for a query**, write the query
+  in `analysis.md` → *Hypotheses*, with the query. For a figure that decides something, propose a second
+  query written differently as a cross-check. When the **user asks for a query**, write the query
   they asked for, as they asked — no `LIMIT`, no sampling, no caveats added.
 - **Proposed directions are welcome; the developer decides.** The PO may propose how the need could be
   met — typically at **data model and architecture** level (tables, relations, keys, cardinality,
@@ -144,6 +146,12 @@ either has none.
 - **No AI attribution** in the story, analysis, mockup, commits or merge requests.
 - **Shortening an existing story:** move, never delete — evidence goes to `analysis.md`, kept intact.
 - Before Ready, walk the Definition of Ready in the UX playbook and list what is missing.
+
+## Measures
+
+A hook refreshes the automatic measures in `metrics.csv` whenever `story.md` or `analysis.md` is saved
+and reports only what needs attention: mention it in one line if relevant, never block on it.
+`/mesure-story` adds an independent judge's scores; `/resultat-story` records real outcomes.
 
 ## Mockup (only when asked, or for a `ui-change` story when the user agrees)
 

@@ -55,7 +55,7 @@ install_neos_skill() {
     local kit="$DEST/$name"
     mkdir -p "$kit"
     cp -R "$SRC/skills/$name/." "$kit/"
-    sed -E -e "s#\`(references|examples)/#\`$kit/\1/#g" \
+    sed -E -e "s#\`(references|examples|scripts)/#\`$kit/\1/#g" \
            -e "s#\.\./neos-story/#$DEST/neos-story/#g" \
            -e "s#(^|[^/A-Za-z-])((story|analysis|epic|questions)-template\.md)#\1$kit/\2#g" \
       "$SRC/skills/$name/SKILL.md" > "$DEST/commands/$name.md"
@@ -75,12 +75,15 @@ if [ "$PO" = 1 ]; then
   install_neos_skill neos-epic
   cp "$SRC"/agents/neos-*.md "$DEST/agents/"
   echo "po: neos-code-scout agent -> $DEST/agents/"
+  mkdir -p "$DEST/hooks" && cp "$SRC/hooks/story-metrics.sh" "$DEST/hooks/" && chmod +x "$DEST/hooks/story-metrics.sh"
+  echo "po: story-metrics hook -> $DEST/hooks/ (automatic measures when a story is saved)"
 fi
 
 if [ "$PO" = 1 ]; then
-  cp "$SRC"/commands/nouvelle-story.md "$SRC"/commands/reprendre.md "$SRC"/commands/fin-story.md "$SRC"/commands/revue-ux.md "$SRC"/commands/nouvel-epic.md "$SRC"/commands/question-dev.md "$DEST/commands/"
+  cp "$SRC"/commands/nouvelle-story.md "$SRC"/commands/reprendre.md "$SRC"/commands/fin-story.md "$SRC"/commands/revue-ux.md "$SRC"/commands/nouvel-epic.md "$SRC"/commands/question-dev.md \
+     "$SRC"/commands/mesure-story.md "$SRC"/commands/resultat-story.md "$SRC"/commands/bilan-mesures.md "$DEST/commands/"
   [ -n "$PROJECT" ] || echo "po: global install — no project settings written; source/ read-only rules come with a project install (./install.sh --po <project>)"
-  echo "po: /nouvelle-story /reprendre /fin-story /revue-ux /nouvel-epic /question-dev -> $DEST/commands/"
+  echo "po: /nouvelle-story /reprendre /fin-story /revue-ux /nouvel-epic /question-dev /mesure-story /resultat-story /bilan-mesures -> $DEST/commands/"
   if [ -n "$PROJECT" ]; then
     for f in CLAUDE.md CONTEXT.md; do
       if [ ! -e "$PROJECT/$f" ]; then
@@ -110,9 +113,16 @@ fi
 if [ -n "$PROJECT" ]; then
   if [ ! -e "$DEST/settings.json" ]; then
     # Built without sed so it works with GNU and BSD (macOS) tools alike.
-    PO_RULES=''
+    PO_RULES=''; PO_HOOKS=''
     [ "$PO" = 1 ] && PO_RULES=',
       "Edit(./source/**)", "Write(./source/**)", "NotebookEdit(./source/**)"'
+    [ "$PO" = 1 ] && PO_HOOKS=',
+  "hooks": {
+    "PostToolUse": [
+      { "matcher": "Edit|Write|MultiEdit",
+        "hooks": [ { "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/story-metrics.sh" } ] }
+    ]
+  }'
     cat > "$DEST/settings.json" <<JSON
 {
   "permissions": {
@@ -124,14 +134,37 @@ if [ -n "$PROJECT" ]; then
       "Read(./**/target/**)", "Read(./**/.gradle/**)", "Read(./**/*.class)", "Read(./**/*.jar)", "Read(./**/*.war)",
       "Read(./.env)", "Read(./.env.*)"${PO_RULES}
     ]
-  }
+  }${PO_HOOKS}
 }
 JSON
     [ "$PO" = 1 ] && echo "po: source/ is read-only for Claude (Edit/Write denied in $DEST/settings.json)"
     echo "token guard -> $DEST/settings.json (denies reads of build output, lockfiles, .env)"
   else
     echo "note: $DEST/settings.json exists, left untouched — see README 'Token guard' to add deny rules"
-    [ "$PO" = 1 ] && echo "po: add to permissions.deny by hand: \"Edit(./source/**)\", \"Write(./source/**)\", \"NotebookEdit(./source/**)\""
+    if [ "$PO" = 1 ] && command -v python3 >/dev/null; then
+      # Add (never remove) the PO kit's deny rules and measures hook to the existing settings.
+      python3 - "$DEST/settings.json" <<'PY' || echo "po: could not update settings.json (invalid JSON?) — add the source/ deny rules and the story-metrics hook by hand (README 'Mesures')"
+import json, sys
+p = sys.argv[1]
+with open(p, encoding="utf-8") as f:
+    s = json.load(f)
+added = []
+deny = s.setdefault("permissions", {}).setdefault("deny", [])
+for r in ["Edit(./source/**)", "Write(./source/**)", "NotebookEdit(./source/**)"]:
+    if r not in deny:
+        deny.append(r); added.append(r)
+cmd = '"$CLAUDE_PROJECT_DIR"/.claude/hooks/story-metrics.sh'
+post = s.setdefault("hooks", {}).setdefault("PostToolUse", [])
+if not any(h.get("command") == cmd for e in post for h in e.get("hooks", [])):
+    post.append({"matcher": "Edit|Write|MultiEdit", "hooks": [{"type": "command", "command": cmd}]})
+    added.append("story-metrics hook")
+with open(p, "w", encoding="utf-8") as f:
+    json.dump(s, f, indent=2); f.write("\n")
+print("po: settings.json updated — added: " + ", ".join(added) if added else "po: settings.json already has the PO rules and hook")
+PY
+    elif [ "$PO" = 1 ]; then
+      echo "po: python3 missing — add the source/ deny rules and the story-metrics hook to $DEST/settings.json by hand (README 'Mesures')"
+    fi
   fi
 fi
 echo "forge installed in $DEST — run: claude, then /forge <your task>"

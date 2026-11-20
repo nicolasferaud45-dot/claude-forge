@@ -11,4 +11,5 @@ A developer asks, about $ARGUMENTS
 3. Classify it (PO decision / fact / developer decision), read what the answer needs (epic, analysis,
    decisions, read-only code), and draft the answer.
 4. Show me the draft and wait. After my approval: mark it `answered`, update the epic or story if the
-   answer changes it, and give me the reply text ready to paste into Jira.
+   answer changes it, and give me the reply text ready to paste into Jira. Refresh the folder's
+   measures (`story_metrics.py <folder> --csv metrics.csv`): `dev_questions` counts `questions.md` entries.

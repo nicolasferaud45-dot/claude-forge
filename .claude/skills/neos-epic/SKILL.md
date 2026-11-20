@@ -80,10 +80,12 @@ The product owner may know parts of the system (e.g. the data model) better than
 Their input is evidence: check it rather than conceding or insisting blindly.
 
 - **Challenge both ways.** When the PO contradicts an Impact map row, or you doubt a claim of theirs,
-  re-check it (`neos-code-scout`, or a query below) and record the outcome with its evidence.
+  re-check it (`neos-code-scout`, or a query below) and record the outcome with its evidence in
+  `notes.md` as `- Correction: <what> (PO right)` or `(Claude right)` — it feeds the measures.
 - **Hypotheses → queries.** You have no database access. When *you* need data to confirm a fact,
   write hypothesis `H-n` and a query for the PO to run, and record the pasted result as `[MEASURED]`
-  in `analysis.md` → *Hypotheses*, with the query. When the **user asks for a query**, write the query
+  in `analysis.md` → *Hypotheses*, with the query. For a figure that decides something, propose a second
+  query written differently as a cross-check. When the **user asks for a query**, write the query
   they asked for, as they asked — no `LIMIT`, no sampling, no caveats added.
 - **Proposed directions are welcome; the developer decides.** The PO may propose how the need could be
   met — typically at **data model and architecture** level (tables, relations, keys, cardinality,

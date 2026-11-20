@@ -16,7 +16,7 @@ Paths relative to the repository root. (Example: the `create-edit-transmission` 
 | `src/app/pages/create-edit-transmission/create-edit-transmission.component.ts:2516-2517` | Search query to reuse: `getFilteredNonParentEvents(query, 20)` | AC-2 | verified |
 | `src/app/pages/create-edit-resource/create-edit-resource.component.ts:1238-1241` | Pattern for read-only on live `parent` value | AC-5 | verified |
 | `src/app/pages/create-edit-resource/create-edit-resource.component.ts:756`, `:875`, `:361-367` | Permission gate: drop `!this.resource?.event`; add tooltip | AC-4, AC-6 | verified |
-| `src/app/pages/create-edit-resource/create-edit-resource.component.ts:1933-1996`, `:97`; `src/app/pages/create-edit-resource/dialogs/change-event-dialog/` | Delete dialog, `_changeEvent`, `_openChangeEventDialog`, import | AC-8 | verified |
+| `src/app/pages/create-edit-resource/create-edit-resource.component.ts:1933-1996`, `:97`; `src/app/pages/create-edit-resource/dialogs/change-event-dialog/` | Delete dialog, `_changeEvent`, `_openChangeEventDialog`, import — the event then travels in the normal Save payload | AC-3, AC-8 | verified |
 | `src/app/pages/create-edit-resource/create-edit-resource.component.ts:1998-2010` | Keep `_openEvent()` body for the `open_in_new` shortcut | AC-2 | verified |
 | `src/app/pages/create-edit-resource/create-edit-resource.component.spec.ts:920`, `:943` | Rewrite the two spec cases calling the removed methods | AC-8 | verified |
 | Outside `create-edit-resource/` | Other references to `autorenew`, `stadium`, `_changeEvent`, `_openEvent` | AC-1, AC-8 | NOT checked |

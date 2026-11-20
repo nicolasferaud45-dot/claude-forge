@@ -33,6 +33,16 @@ Règles d'or : **les fichiers sont la mémoire, pas la conversation** · une ses
 
 Playbooks : `.claude/skills/neos-story/references/` (version agent) et `docs/playbooks/neos-product-ux-playbook.html` (version complète, à ouvrir dans un navigateur).
 
+## Mesures (kit PO)
+
+Les mesures **informent, elles ne bloquent jamais**.
+- **Automatiques** (longueur, AC, Impact map, chemins valides au commit lu, fraîcheur, hypothèses contre-vérifiées, corrections, questions du dev) : recalculées par un hook à chaque sauvegarde de `story.md` ou `analysis.md`, dans `metrics.csv`. Claude ne signale que ce qui dérape.
+- **Juge indépendant** (`/mesure-story`, lancé aussi à Ready par `/fin-story`) : testabilité, compréhension, couverture, cohérence, UX, notées de 1 à 5 par un agent qui n'a pas vu la conversation.
+- **Résultats réels** (`/resultat-story`) : AC validés du premier coup par forge, impacts manqués, bugs de recette dus à un AC manquant.
+- **Bilan mensuel** (`/bilan-mesures`) : les notes prédisent-elles les résultats ? Où Claude se trompe-t-il ?
+
+Script : `.claude/skills/neos-story/scripts/story_metrics.py <dossier> [--csv metrics.csv]`. `install.sh --po` ajoute le hook et les règles `source/` à un `settings.json` existant sans rien retirer.
+
 ## Agents et modèles
 | Agent | Rôle | Modèle | Pourquoi |
 |---|---|---|---|

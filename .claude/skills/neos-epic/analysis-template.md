@@ -20,9 +20,9 @@ live in `epic.md` (non-binding), choices in its *Questions for the developer*.
 
 ## Hypotheses
 
-| # | Hypothesis | Query (read-only, run by the PO) | Result | Verdict |
-|---|------------|----------------------------------|--------|---------|
-| H-1 | | `SELECT …` | | |
+| # | Hypothesis | Query (run by the PO) | Result | Verdict | Cross-checked |
+|---|------------|-----------------------|--------|---------|---------------|
+| H-1 | | `SELECT …` | | | yes — <second query> / no |
 
 ## External facts
 

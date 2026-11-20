@@ -26,9 +26,9 @@ how they were obtained. Tag claims `[SOURCE] file:line`, `[MEASURED]`, `[INFERRE
 
 ## Hypotheses
 
-| # | Hypothesis | Query (read-only, run by the PO) | Result | Verdict |
-|---|------------|----------------------------------|--------|---------|
-| H-1 | <what we believe> | `SELECT …` | <pasted result, date, env> | confirmed / refuted |
+| # | Hypothesis | Query (run by the PO) | Result | Verdict | Cross-checked |
+|---|------------|-----------------------|--------|---------|---------------|
+| H-1 | <what we believe> | `SELECT …` | <pasted result, date, env> | confirmed / refuted | yes — <second query written differently, same figure> / no |
 
 ## Directions considered (PO, non-binding — the developer decides)
 

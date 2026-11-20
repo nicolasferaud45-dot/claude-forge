@@ -1,5 +1,5 @@
 # Product owner workspace — working rules
-<!-- forge-po-template: v4 -->
+<!-- forge-po-template: v5 -->
 
 The user is a product owner, new to Claude Code. **Be proactive**: after substantive work on a story
 or epic, propose the next action and say in one sentence why. A plain request gets a plain answer. Ask before any commit, push or merge.
@@ -36,6 +36,7 @@ stories/<KEY>-<slug>/mockup.html + screenshots/   optional
 epics/<KEY>-<slug>/            technical epic: epic.md, analysis.md, questions.md (dev Q&A log), notes.md
 decisions/D-NNN-<slug>.md       one validated business rule per file
 workflows/WF-NNN-<slug>.md      business workflows
+metrics.csv                     measures per story/epic (automatic, judge, real outcomes) — committed
 ```
 
 ## Source code is read-only (the user's choice)
@@ -106,11 +107,13 @@ interrupts what they asked for.
 | A draft presents a tool, library, design or migration path as decided | Label it a PO direction (non-binding) or make it a question for the developer |
 | The user contradicts an Impact map row or states a data-model fact | Re-check it, then record the outcome with evidence (row corrected or kept) |
 | A claim needs data to be confirmed | Write hypothesis `H-n` and a read-only SQL query for the user to run; record the result |
+| The user pastes a forge report, recette notes or says the developer found something | Propose `/resultat-story` |
+| About a month since the last `/bilan-mesures` and new outcomes in `metrics.csv` | Propose `/bilan-mesures` |
 | `story.md` grows past 120 lines | Propose moving evidence and inventories to `analysis.md` |
 
 ### End-of-story routine (show the plan, wait for approval, then run it)
 
-1. Story: status `Ready` (or `Done`), Definition of Ready checked, Jira block filled; `/revue-ux` passed for a `ui-change` story; Impact map complete if code was read.
+1. Story: status `Ready` (or `Done`), Definition of Ready checked, Jira block filled; `/revue-ux` passed for a `ui-change` story; Impact map complete if code was read; `/mesure-story` run and its AC snapshot taken.
 2. Write missing `decisions/` files; update `CONTEXT.md` if glossary or scope changed.
 3. `notes.md`: final state and anything handed over.
 4. Commit `<KEY>: <summary>`, merge `story/<KEY>-…` into `main`, push.
@@ -130,6 +133,9 @@ interrupts what they asked for.
 - `/fin-story` — end-of-story routine.
 - `/nouvel-epic <title>` — frame a technical epic: impact pass, outcome ACs, your non-binding directions, questions for the developer.
 - `/question-dev <KEY> <question>` — log a developer's question and draft your answer.
+- `/mesure-story <KEY>` — automatic measures + independent judge scores (also run at Ready by `/fin-story`).
+- `/resultat-story <KEY>` — record real outcomes: ACs met at first pass, missed impacts, recette bugs.
+- `/bilan-mesures` — monthly: do scores predict outcomes, where Claude goes wrong.
 - `/revue-ux [KEY]` — UX review of the story and mockup against the NEOS UX playbook.
 - `/grill-me` — (sbxw only, if installed) get challenged on the story's gaps before Ready.
 - `/forge` is the developer's tool; by default it is not run here, and never on `source/`.
