@@ -10,7 +10,7 @@
     {
       "id": "user",
       "type": "external",
-      "label": "User",
+      "label": "Story input",
       "sublabel": "/forge <task>",
       "pos": [
         40,
@@ -150,7 +150,7 @@
     {
       "id": "po",
       "type": "external",
-      "label": "Product owner",
+      "label": "PO kit",
       "sublabel": "writes stories",
       "pos": [
         40,
@@ -164,7 +164,7 @@
     {
       "id": "skills",
       "type": "backend",
-      "label": "NEOS skills",
+      "label": "Story skill",
       "sublabel": "neos-story, neos-epic",
       "pos": [
         290,
@@ -178,7 +178,7 @@
     {
       "id": "scout",
       "type": "backend",
-      "label": "neos-code-scout",
+      "label": "Impact map",
       "sublabel": "read-only search",
       "pos": [
         540,
@@ -192,14 +192,14 @@
     {
       "id": "source",
       "type": "database",
-      "label": "source/",
+      "label": "Read-only code and hand-off",
       "sublabel": "application code",
       "pos": [
         800,
         20
       ],
       "size": [
-        140,
+        220,
         60
       ],
       "tag": "read-only"
@@ -207,7 +207,7 @@
     {
       "id": "stories",
       "type": "database",
-      "label": "Stories",
+      "label": "Memory in files",
       "sublabel": "story, analysis, notes",
       "pos": [
         290,
