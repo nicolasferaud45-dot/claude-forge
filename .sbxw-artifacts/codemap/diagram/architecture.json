@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "architecture",
   "meta": {
-    "title": "claude-forge pipeline",
+    "title": "claude-forge: pipeline and PO kit",
     "output": ".sbxw-artifacts/codemap/diagram/architecture.html",
     "quality_profile": "showcase"
   },
@@ -81,10 +81,10 @@
       "id": "rundir",
       "type": "database",
       "label": "Run directory",
-      "sublabel": ".forge/runs/<id>/",
+      "sublabel": "scout.md, plan, verdict",
       "pos": [
         290,
-        140
+        460
       ],
       "size": [
         140,
@@ -99,20 +99,6 @@
       "pos": [
         1060,
         140
-      ],
-      "size": [
-        140,
-        60
-      ]
-    },
-    {
-      "id": "pack",
-      "type": "database",
-      "label": "Context pack",
-      "sublabel": "scout.md",
-      "pos": [
-        290,
-        460
       ],
       "size": [
         140,
@@ -160,6 +146,91 @@
         140,
         60
       ]
+    },
+    {
+      "id": "po",
+      "type": "external",
+      "label": "Product owner",
+      "sublabel": "writes stories",
+      "pos": [
+        40,
+        20
+      ],
+      "size": [
+        140,
+        60
+      ]
+    },
+    {
+      "id": "skills",
+      "type": "backend",
+      "label": "NEOS skills",
+      "sublabel": "neos-story, neos-epic",
+      "pos": [
+        290,
+        20
+      ],
+      "size": [
+        140,
+        60
+      ]
+    },
+    {
+      "id": "scout",
+      "type": "backend",
+      "label": "neos-code-scout",
+      "sublabel": "read-only search",
+      "pos": [
+        540,
+        20
+      ],
+      "size": [
+        150,
+        60
+      ]
+    },
+    {
+      "id": "source",
+      "type": "database",
+      "label": "source/",
+      "sublabel": "application code",
+      "pos": [
+        800,
+        20
+      ],
+      "size": [
+        140,
+        60
+      ],
+      "tag": "read-only"
+    },
+    {
+      "id": "stories",
+      "type": "database",
+      "label": "Stories",
+      "sublabel": "story, analysis, notes",
+      "pos": [
+        290,
+        140
+      ],
+      "size": [
+        140,
+        60
+      ]
+    },
+    {
+      "id": "measures",
+      "type": "database",
+      "label": "Measures",
+      "sublabel": "metrics.csv",
+      "pos": [
+        540,
+        140
+      ],
+      "size": [
+        140,
+        60
+      ]
     }
   ],
   "connections": [
@@ -192,13 +263,7 @@
       "id": "pipeline-state",
       "from": "pipeline",
       "to": "rundir",
-      "label": "state files"
-    },
-    {
-      "id": "pipeline-pack",
-      "from": "pipeline",
-      "to": "pack",
-      "label": "scout writes"
+      "label": "state + scout.md"
     },
     {
       "id": "fable-judge",
@@ -225,6 +290,44 @@
       "to": "build",
       "label": "blocks noise",
       "variant": "security"
+    },
+    {
+      "id": "po-skills",
+      "from": "po",
+      "to": "skills",
+      "label": "commands"
+    },
+    {
+      "id": "skills-scout",
+      "from": "skills",
+      "to": "scout",
+      "label": "impact rows"
+    },
+    {
+      "id": "scout-source",
+      "from": "scout",
+      "to": "source",
+      "label": "reads",
+      "variant": "security"
+    },
+    {
+      "id": "skills-stories",
+      "from": "skills",
+      "to": "stories",
+      "label": "writes"
+    },
+    {
+      "id": "stories-pipeline",
+      "from": "stories",
+      "to": "pipeline",
+      "label": "/forge story.md",
+      "variant": "emphasis"
+    },
+    {
+      "id": "stories-measures",
+      "from": "stories",
+      "to": "measures",
+      "label": "hook on save"
     }
   ],
   "cards": [
@@ -251,6 +354,16 @@
       "items": [
         "Fable only for architect and judge",
         "fallback decided once per run and reported"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "PO kit",
+      "items": [
+        "defaults, not a cage: an explicit request wins",
+        "source/ read-only; the developer decides how",
+        "story ACs become the judge's contract",
+        "measures inform, never block"
       ]
     }
   ]

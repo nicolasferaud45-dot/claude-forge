@@ -6,11 +6,11 @@
   "status": "skipped",
   "visualReview": "not-requested",
   "provenance": "current",
-  "deliveryReceiptId": "1eb8768c-c7f0-4cfc-9a82-28e0a3747649",
+  "deliveryReceiptId": "83963968-e324-4c51-9365-d08a3f3370cc",
   "artifact": {
-    "path": "/tmp/sbxw-chat/chat-49fee2/claude-forge/.sbxw-artifacts/codemap/diagram/architecture.html",
-    "sha256": "b7c3cc3b9910b4e40354a03120e8622ad996ba7a3c5c640fd39d6c20e168b272",
-    "bytes": 764111
+    "path": "/private/tmp/tool-forge/claude-forge/.sbxw-artifacts/codemap/diagram/architecture.html",
+    "sha256": "9e762051f3b1190e39ad54401e27b4e7bd89293cef0f6c8f2bfa7d0b9e9cbf0b",
+    "bytes": 775402
   },
   "state": {
     "detail": "read",
@@ -26,7 +26,7 @@
       "severity": "warning",
       "message": "Chrome or Chromium is unavailable. Set ARCHIFY_CHROME to its executable path.",
       "subject": {
-        "artifact": "/tmp/sbxw-chat/chat-49fee2/claude-forge/.sbxw-artifacts/codemap/diagram/architecture.html"
+        "artifact": "/private/tmp/tool-forge/claude-forge/.sbxw-artifacts/codemap/diagram/architecture.html"
       },
       "evidence": {
         "executable": null
