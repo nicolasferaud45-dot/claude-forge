@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "83963968-e324-4c51-9365-d08a3f3370cc",
+  "receiptId": "9e2f47c3-a5cb-4105-82e8-23e78c9b828a",
   "status": "current",
   "command": "deliver",
   "type": "architecture",
   "input": "/private/tmp/tool-forge/claude-forge/.sbxw-artifacts/codemap/diagram/architecture.json",
   "output": "/private/tmp/tool-forge/claude-forge/.sbxw-artifacts/codemap/diagram/architecture.html",
   "specification": {
-    "sha256": "d1b74071259dc1c96faceb7650e2074281388e1d37ab83f49a4406b4ced3a477",
-    "bytes": 6743
+    "sha256": "08f4cf7aea7fd598b4a7fb9843b07b7a381d78fbeaf4dc3f570488f3919716cc",
+    "bytes": 6766
   },
   "artifact": {
-    "sha256": "9e762051f3b1190e39ad54401e27b4e7bd89293cef0f6c8f2bfa7d0b9e9cbf0b",
-    "bytes": 775402
+    "sha256": "2b163d040d6f86d11ca7ef5fbe18cb706adbfc2d67a06d7a60ab02e8e584bc35",
+    "bytes": 775494
   }
 }

@@ -1,46 +1,30 @@
 {
   "schemaVersion": 1,
-  "ok": false,
+  "ok": true,
   "command": "finalize",
-  "status": "skipped",
+  "status": "pass",
   "type": "architecture",
   "quality": "showcase",
   "specification": {
     "path": "/private/tmp/tool-forge/claude-forge/.sbxw-artifacts/codemap/diagram/architecture.json",
-    "sha256": "d1b74071259dc1c96faceb7650e2074281388e1d37ab83f49a4406b4ced3a477",
-    "bytes": 6743
+    "sha256": "08f4cf7aea7fd598b4a7fb9843b07b7a381d78fbeaf4dc3f570488f3919716cc",
+    "bytes": 6766
   },
   "artifact": {
     "path": "/private/tmp/tool-forge/claude-forge/.sbxw-artifacts/codemap/diagram/architecture.html",
-    "sha256": "9e762051f3b1190e39ad54401e27b4e7bd89293cef0f6c8f2bfa7d0b9e9cbf0b",
-    "bytes": 775402
+    "sha256": "2b163d040d6f86d11ca7ef5fbe18cb706adbfc2d67a06d7a60ab02e8e584bc35",
+    "bytes": 775494
   },
   "gates": {
     "validate": "pass",
     "deliver": "pass",
     "check": "pass",
-    "browser-check": "skipped"
+    "browser-check": "pass"
   },
-  "failedStage": "browser-check",
-  "diagnostics": [
-    {
-      "code": "viewer/chrome-unavailable",
-      "severity": "warning",
-      "message": "Chrome or Chromium is unavailable. Set ARCHIFY_CHROME to its executable path.",
-      "subject": {
-        "artifact": "/private/tmp/tool-forge/claude-forge/.sbxw-artifacts/codemap/diagram/architecture.html"
-      },
-      "evidence": {
-        "executable": null
-      },
-      "supportedFixes": [
-        "set ARCHIFY_CHROME to a Chrome or Chromium executable and rerun browser-check"
-      ]
-    }
-  ],
+  "diagnostics": [],
   "diagnosticSummary": {
-    "total": 1,
-    "shown": 1,
+    "total": 0,
+    "shown": 0,
     "truncated": false
   },
   "evidence": {
@@ -60,5 +44,5 @@
     "reason": "cache-valid"
   },
   "visualReview": "not-requested",
-  "durationMs": 334
+  "durationMs": 1277
 }
