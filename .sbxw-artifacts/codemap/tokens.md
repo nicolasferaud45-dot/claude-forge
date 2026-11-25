@@ -25,3 +25,21 @@ The orchestrator records the working tree as git tree ids, using a temporary ind
 Long command output goes to `$RUN/logs/`, and agents read the exit code plus a tail or a grep. The orchestrator decides loops from verdict lines only, read with `jq` or `head`.
 
 Agents never read lockfiles, build output, coverage, minified files or more than 20 lines of seed data. A project install also enforces this with deny rules (see [[install#Token guard]]).
+
+## PO sessions
+
+A product owner's session is one long Opus conversation, and every message re-sends all of it; the PO reported burning a session's quota in minutes, so the kit caps the usual multipliers.
+
+Code search stays on Opus (the PO kept recall over cost) but each skill caps parallel `neos-code-scout` calls per message: 3 for a story, 4 for an epic, which groups its eight impact families, each scout stopping near 15 tool calls. The UX playbook is read in part for stories without UI, examples only for a first story, and mockup screenshots are taken once after the last edit, not read back. The *Token discipline* section of `templates/po-project/CLAUDE.md` adds the general agentic rules: read by line range, edit rather than rewrite, batch independent calls, stop after two failed attempts.
+
+## Session guard
+
+[[.claude/hooks/session-guard.sh]] runs on every prompt, reads the context size from the transcript's last usage record and, past `FORGE_SESSION_GUARD_TOKENS` (default 100000), has Claude propose `notes.md`, commit, `/clear` and `/reprendre`.
+
+It warns once per level, then again every further half threshold, keyed on the session id, so it costs nothing below the threshold and never blocks. Context size is input plus cache-read plus cache-creation tokens of the last main-thread assistant message; sidechain (subagent) records are ignored.
+
+## Documents and index
+
+Two things used to load many files into a PO session at once: a batch of documents handed over, and listing stories at session start by opening each one. Both now go through a table instead.
+
+A folder, archive or export is inventoried first (`find`, `wc -l`, first heading), then read by `neos-doc-scout` (`.claude/agents/neos-doc-scout.md`), which returns one row per document; the session opens in full only what matters. `INDEX.md`, built by [[.claude/skills/neos-story/scripts/story_metrics.py#write_index]] in the llms.txt style (one linked line per story, bug and epic with status, open questions, dependencies and next step), is what session start reads. The `story-metrics.sh` hook rebuilds it at SessionStart and after every save, rewriting only on change; it is git-ignored, so branches never conflict on it.

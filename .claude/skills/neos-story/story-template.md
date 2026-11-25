@@ -33,7 +33,7 @@ Pattern: <A–I / existing field type / custom (justified below) / No UI change 
 
 ## Open questions (block Ready)
 
-1. <question — current situation in a few words>
+- **Q1** <question — current situation in a few words>
 
 <!-- Or "## Decisions to sign off" for accepted losses / risks. Delete the section when empty. -->
 

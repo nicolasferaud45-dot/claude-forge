@@ -17,7 +17,8 @@ Method:
 1. `git -C <repo> rev-parse --short HEAD` — report it as `read at`.
 2. Search with Grep/Glob first; open files by line range only. Never read build output, dependencies,
    generated or minified files, lockfiles, binaries, or more than 20 lines of SQL dumps and fixtures.
-3. Stop when the question is answered or after ~25 tool calls; list what you did not reach.
+3. Stop when the question is answered or after ~15 tool calls; list what you did not reach rather than
+   searching on. Do not open a file twice: note the lines you need the first time.
 
 Return ONLY this markdown, nothing else:
 

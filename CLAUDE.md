@@ -10,7 +10,8 @@ here is applied by `install.sh` to real projects, so it is held to these rules *
      mechanical work on haiku/sonnet, judgment on opus, Fable only where depth pays (M/L design, final gate).
      Never trade recall for cost where a miss is expensive (impact analysis, security, final gate).
    - Code exploration never happens in a main session: it goes to a read-only agent
-     (`forge-scout` in the pipeline, `neos-code-scout` for the PO) that returns rows, not files.
+     (`forge-scout` in the pipeline, `neos-code-scout` for the PO) that returns rows, not files; a batch of
+     documents goes to `neos-doc-scout` the same way.
    - Agents get **paths, not contents**; outputs are verdicts or rows, not reports; long command
      output goes to files.
    - New files read on every use (skills, templates, CLAUDE.md) stay within the size budgets in

@@ -44,9 +44,9 @@ Pattern: existing form field (autocomplete), identical to the transmission's *Ev
 
 ## Open questions (block Ready)
 
-1. Is `RESOURCE_ADMIN` allowed to change the event? Today only `ADMINISTRATORS` and `RESOURCE_MANAGER`.
-2. Where does the field sit: next to `Parent`, or in the subheader like on a transmission?
-3. Network resources only (the backend scope)? Buttons are removed from both variants either way.
+- **Q1** Is `RESOURCE_ADMIN` allowed to change the event? Today only `ADMINISTRATORS` and `RESOURCE_MANAGER`.
+- **Q2** Where does the field sit: next to `Parent`, or in the subheader like on a transmission?
+- **Q3** Network resources only (the backend scope)? Buttons are removed from both variants either way.
 
 ---
 

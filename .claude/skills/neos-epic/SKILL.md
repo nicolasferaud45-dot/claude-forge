@@ -50,8 +50,10 @@ Goal: the developer must not miss an impact. Not: decide anything.
    - **Tests & tooling** — what the existing suites cover (Playwright, Bruno, unit), and the gaps.
    - **Operations** — environments (TEST → QUAL → PROD), monitoring, runbooks, rollback.
    For other technical epics, derive the families from the change in the same spirit.
-   **Search through the `neos-code-scout` agent: one call per family, all families in parallel
-   (one message)**, each with the repo path, the family's question and `effort: "high"` on the call — indirect impacts are what an epic must not miss. Keep the rows it returns;
+   **Search through the `neos-code-scout` agent: at most 4 calls in parallel (one message)**, grouping
+   related families (e.g. exchange formats + dates; connections + runtime; dependencies + tests; performance +
+   operations), each with the repo path, its families' questions and `effort: "high"` on the call — indirect
+   impacts are what an epic must not miss. Say in one line what you launch; more calls when the user asks. Keep the rows it returns;
    open a file yourself to check a doubtful row, or whenever the user asks to see code.
 3. For each family that applies: where it lives in the code (`file:line`, confidence
    `verified / inferred / NOT checked`) → Impact map in `analysis.md`; and what must remain true → an AC.
@@ -111,3 +113,5 @@ Their input is evidence: check it rather than conceding or insisting blindly.
 
 After work on the epic itself (not after a plain request or a story question), end with: the epic status, the impact families covered vs `NOT checked`, open questions on
 both sides, and one next action.
+Questions to the user are `**Q1**`, `**Q2**`… in one block, never inside a numbered list, and keep their number
+for the whole epic; options are A, B, C, steps 1, 2, 3, everything else bullets.
