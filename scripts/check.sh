@@ -74,6 +74,11 @@ for f in .claude/skills/neos-story/analysis-template.md .claude/skills/neos-epic
   grep -q '^## Hypotheses' "$f" || fail "$f: Hypotheses section (PO-run read-only queries) missing"; done
 grep -q 'PO directions (non-binding)' .claude/agents/forge-analyst.md && grep -q 'PO directions (non-binding)' .claude/agents/forge-architect.md \
   || fail "forge analyst/architect must carry PO directions to the decision"
+grep -q 'at most 3 per message' .claude/skills/neos-story/SKILL.md && grep -q 'at most 4 calls in parallel' .claude/skills/neos-epic/SKILL.md \
+  || fail "PO skills lost the per-message cap on neos-code-scout calls (token discipline)"
+for f in .claude/skills/neos-story/SKILL.md .claude/skills/neos-epic/SKILL.md templates/po-project/CLAUDE.md; do
+  grep -q 'never inside a numbered list' "$f" || fail "$f: question numbering rule (Q1, Q2… never in a numbered list) missing"; done
+grep -q '^## Token discipline' templates/po-project/CLAUDE.md || fail "PO CLAUDE.md lost its Token discipline section"
 ok "invariants"
 
 # 8. Installer: syntax + the four modes in throwaway dirs.
@@ -83,11 +88,12 @@ mkdir -p "$T/po" "$T/neos" "$T/plain" "$T/home/.claude/skills"
 ./install.sh --po "$T/po" >/dev/null || fail "install --po failed"
 for f in CLAUDE.md CONTEXT.md .gitignore .claude/settings.json .claude/agents/neos-code-scout.md \
          .claude/skills/neos-story/SKILL.md .claude/skills/neos-epic/SKILL.md .claude/commands/nouvel-epic.md \
-         .claude/hooks/story-metrics.sh .claude/commands/mesure-story.md; do
+         .claude/hooks/story-metrics.sh .claude/hooks/session-guard.sh .claude/commands/mesure-story.md; do
   [ -e "$T/po/$f" ] || fail "install --po: missing $f"; done
 python3 -m json.tool "$T/po/.claude/settings.json" >/dev/null 2>&1 || fail "install --po: settings.json is not valid JSON"
 grep -q 'Edit(./source/\*\*)' "$T/po/.claude/settings.json" || fail "install --po: source/ not read-only"
 grep -q 'story-metrics.sh' "$T/po/.claude/settings.json" || fail "install --po: measures hook not registered"
+grep -q 'session-guard.sh' "$T/po/.claude/settings.json" || fail "install --po: session-guard hook not registered"
 grep -qx 'metrics.csv merge=union' "$T/po/.gitattributes" 2>/dev/null || fail "install --po: metrics.csv union merge missing"
 for f in .claude/skills/neos-story/SKILL.md .claude/skills/neos-epic/SKILL.md .claude/skills/neos-story/story-template.md \
          .claude/skills/neos-story/bug-template.md .claude/skills/neos-epic/epic-template.md .claude/agents/forge-analyst.md; do
@@ -128,7 +134,13 @@ grep -q '^NEOSAM-1,story' "$M/metrics.csv" 2>/dev/null || fail "story-metrics ho
 mkdir -p "$M/bugs/NEOSAM-9001-pass"; cp .claude/skills/neos-story/examples/bug-NEOSAM-9001.md "$M/bugs/NEOSAM-9001-pass/bug.md"
 out=$(python3 -I "$SM" "$M/bugs/NEOSAM-9001-pass" --brief 2>&1) || fail "story_metrics.py crashed on the example bug: $out"
 [ -z "$out" ] || fail "example bug does not meet the kit's own measures: $out"
-ok "story measures: examples clean (stories and bug), hook writes metrics.csv"
+G="$T/guard"; mkdir -p "$G"
+printf '%s\n' '{"type":"assistant","message":{"usage":{"input_tokens":5,"cache_read_input_tokens":150000}}}' > "$G/t.jsonl"
+out=$(printf '{"session_id":"chk%s","transcript_path":"%s"}' "$$" "$G/t.jsonl" | TMPDIR="$G" bash .claude/hooks/session-guard.sh)
+printf '%s' "$out" | grep -q 'Session guard' || fail "session-guard hook did not warn past the threshold"
+out=$(printf '{"session_id":"chk%s","transcript_path":"%s"}' "$$" "$G/t.jsonl" | TMPDIR="$G" bash .claude/hooks/session-guard.sh)
+[ -z "$out" ] || fail "session-guard hook warned twice for the same level"
+ok "story measures: examples clean (stories and bug), hook writes metrics.csv; session-guard warns once"
 
 # 10. Code map.
 if command -v node >/dev/null && [ -f /home/agent/.sbxw/codemap/check-codemap.mjs ]; then

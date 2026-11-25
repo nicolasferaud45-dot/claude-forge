@@ -32,6 +32,10 @@ Ton expertise compte : Claude vérifie quand tu le contredis, te propose des **r
 
 Règles d'or : **les fichiers sont la mémoire, pas la conversation** · une session = une story · `main` = référentiel validé, une branche par story, fusionnée à la fin.
 
+**Économie de tokens** (chaque message renvoie toute la conversation) : au plus 3 recherches `neos-code-scout` par message (4 pour un epic), annoncées ; lecture par plages de lignes, modifications ciblées plutôt que réécriture ; captures de maquette une seule fois, à la fin. Un hook (`session-guard.sh`) prévient quand la conversation dépasse ~100k tokens : Claude propose alors `notes.md` + commit + `/clear` + `/reprendre <KEY>`. Seuil réglable avec `FORGE_SESSION_GUARD_TOKENS` (`0` = désactivé).
+
+**Questions numérotées sans ambiguïté** : les questions qui t'attendent sont **Q1**, **Q2**… en fin de message, et gardent leur numéro pendant toute la story (chat, `story.md`, `notes.md`). Les options à choisir sont A, B, C ; les étapes 1, 2, 3 ; le reste en puces. Réponds `Q2 : …`.
+
 Playbooks : `.claude/skills/neos-story/references/` (version agent) et `docs/playbooks/neos-product-ux-playbook.html` (version complète, à ouvrir dans un navigateur).
 
 ## Mesures (kit PO)
@@ -42,7 +46,7 @@ Les mesures **informent, elles ne bloquent jamais**.
 - **Résultats réels** (`/resultat-story`) : AC validés du premier coup par forge, impacts manqués, bugs de recette dus à un AC manquant.
 - **Bilan mensuel** (`/bilan-mesures`) : les notes prédisent-elles les résultats ? Où Claude se trompe-t-il ?
 
-Script : `.claude/skills/neos-story/scripts/story_metrics.py <dossier> [--csv metrics.csv]`. `install.sh --po` ajoute le hook et les règles `source/` à un `settings.json` existant sans rien retirer.
+Script : `.claude/skills/neos-story/scripts/story_metrics.py <dossier> [--csv metrics.csv]`. `install.sh --po` ajoute les hooks (mesures, session-guard) et les règles `source/` à un `settings.json` existant sans rien retirer.
 
 ## Agents et modèles
 | Agent | Rôle | Modèle | Pourquoi |

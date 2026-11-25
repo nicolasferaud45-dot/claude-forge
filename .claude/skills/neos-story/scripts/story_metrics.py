@@ -31,6 +31,14 @@ AC_RE = re.compile(r"\*\*AC-(\d+)\b")
 SOLUTION_RE = re.compile(r"@[A-Z]\w+|\b[a-z]\w*\(\)|\b\w+\.(java|ts|js|py|sql|xml)\b|mappedBy|JoinColumn|\bclass\s+[A-Z]")
 
 
+def is_question(line):
+    """A filled open question: `1. text`, `- text`, or `**Q1** text` (optionally bulleted); placeholders `<…>` excluded."""
+    q = re.match(r"^\s*(?:-\s+)?\*\*Q\d+\*\*\s*(.*)$", line)
+    if q:
+        return bool(q.group(1).strip()) and not q.group(1).lstrip().startswith("<")
+    return bool(re.match(r"^\s*(\d+\.|-)\s+[^<\s]", line))
+
+
 def read(p):
     try:
         with open(p, encoding="utf-8") as f:
@@ -112,7 +120,7 @@ def measure(folder, root):
     m["ac_long"] = ";".join(f"AC-{AC_RE.search(t).group(1)}" for t in texts if len(re.sub(r"[*`>]", "", t)) > 240)
     m["solution_shaped_acs"] = ";".join(f"AC-{AC_RE.search(l).group(1)}" for l in ac_lines if SOLUTION_RE.search(l))
     oq = section(doc, "Open questions") or section(doc, "Questions for the developer" if m["kind"] == "epic" else "\0")
-    m["open_questions"] = sum(1 for l in oq if re.match(r"^\s*(\d+\.|-)\s+[^<\s]", l))
+    m["open_questions"] = sum(1 for l in oq if is_question(l))
 
     # analysis: impact map, freshness, hypotheses
     analysis = read(os.path.join(folder, "analysis.md")) or ""

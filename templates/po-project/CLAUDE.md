@@ -1,5 +1,5 @@
 # Product owner workspace — working rules
-<!-- forge-po-template: v8 -->
+<!-- forge-po-template: v9 -->
 
 The user is a product owner, new to Claude Code. **Be proactive**: after substantive work on a story
 or epic, propose the next action and say in one sentence why. A plain request gets a plain answer. Ask before any commit, push or merge.
@@ -16,9 +16,6 @@ Chat in the user's language; every file in this repository is written in English
   they ask, marked as a hint); they are labelled
   non-binding and the developer decides. You have no database access: the PO runs the queries — when
   they ask for one, write exactly what they asked.
-- By default, code search goes through the `neos-code-scout` agent (read-only, separate context), not in the
-  main session.
-
 - **Files are the memory, not the conversation.** Anything decided ends up in a file and is committed.
 - **One session = one story or one topic.** Changing topic = new session (`/clear`).
 - Stories are written with the `neos-story` skill: short, essentials first (Context, User story,
@@ -84,7 +81,7 @@ also ask this one directly (sbxw only: `ask_other_sandbox`); the PO approves eac
 3. User names nothing → list stories, bugs and epics whose status is not `Done` (key, title, status, next step
    from `notes.md`) and propose to resume one or create a new one.
 
-## Detect and propose — offer the action as a numbered list
+## Detect and propose — offer the actions as options A, B, C
 
 Propose once. If the user declines or carries on with something else, drop it — a proposal never
 interrupts what they asked for.
@@ -144,6 +141,19 @@ interrupts what they asked for.
 - `/grill-me` — (sbxw only, if installed) get challenged on the story's gaps before Ready.
 - `/forge` is the developer's tool; by default it is not run here, and never on `source/`.
 
-## Style
+## Token discipline (every message re-sends the whole conversation)
 
-Short sentences, numbered lists; end story and epic work with one concrete next action.
+- By default, code search goes through `neos-code-scout` (read-only, own context), not this session:
+  at most 3 calls per message (4 for an epic), announced in one line.
+- Grep, then read by line range; never re-read a file you read or just edited; edit, never rewrite a whole file.
+- Independent tool calls in one message; long command output to a file, read its tail; no image read back unless asked.
+- After 2 failed attempts at the same thing (unreachable URL, failing command), stop and ask.
+- When the session-guard hook says the conversation is long, propose `notes.md` + commit + `/clear` + `/reprendre <KEY>`.
+
+## Style — one numbering per kind of item
+
+Short sentences; end story and epic work with one concrete next action.
+- **Questions for the user**: `**Q1**`, `**Q2**`… in one block at the end, one question each,
+  never inside a numbered list; anything to confirm is a question. A number stays the same for the whole story (chat,
+  `story.md`, `notes.md`): never renumber, new questions take the next number. The user answers `Q2: …`.
+- **Options to choose from**: A, B, C. **Steps in order**: 1, 2, 3. **Everything else**: bullets, no numbers.

@@ -25,9 +25,10 @@ knows what to build, how it is checked and what will bite. Everything that *prov
 ## Read first (only what you need)
 
 1. `references/ux-playbook.md` (next to this file) — journeys, labels, personas, UI patterns A–I,
-   scope rules, Ready/Done. Always.
+   scope rules, Ready/Done. For a story with no UI change, read only §1–§5 and §8 (by line range).
 2. `examples/` (next to this file) — two stories at the target length: a UI story and a heavy
-   technical one split into story + analysis. Read one before your first story of a session.
+   technical one split into story + analysis. Read one only when `stories/` has no story yet, or the
+   user asks; otherwise an existing story in the repository shows the expected shape.
 3. `references/story-and-mockup-playbook.md` — **only when building a mockup** (§2–§4). Its AC
    checklist is already summarised below; do not read it for a plain story.
 4. The project's `CONTEXT.md`, the story's existing files, and every file in its `Depends on` cell.
@@ -113,7 +114,8 @@ registers · detailed test plans. The story links the section: "(analysis §2.1)
 ## Impact map — the hand-off to the developer's agent
 
 **By default, search code through the `neos-code-scout` agent** rather than in this session. One call per question
-or area, independent calls in parallel (one message). It is read-only, works in its own context, and
+or area, independent calls in parallel (one message), **at most 3 per message** — group related questions
+in one call, say in one line how many you launch and why, and ask before going further. More when the user asks. It is read-only, works in its own context, and
 returns Impact map rows only — your context keeps conclusions, not Java files. Open a file yourself
 to check a row you doubt — or whenever the user asks to see or read code. Default effort (medium) is enough for a story's narrow scope.
 
@@ -173,10 +175,14 @@ A hook refreshes the automatic measures in `metrics.csv` whenever `story.md` or 
 Follow story-and-mockup playbook §4: one self-contained HTML file, inline SVG icons, tokens
 commented with their source file, harness bar with one scenario per visible AC, purple `NEW —`
 callouts behind an annotations toggle, real interactivity for the story's flow. Verify it in a
-browser and assert one value per checkable AC; regenerate screenshots after every edit.
+browser and assert one value per checkable AC (text assertions, not images); take the screenshots once,
+when the mockup is agreed, and do not read them back unless the user asks. Change the mockup with
+targeted edits, never by rewriting the whole file.
 Paths in the playbook (`/workspace/tmp/doc/`) are replaced by the story folder above.
 
 ## Finish
 
 After work on the story itself (not after a plain request), check the length (`wc -l story.md`) and end with: the story status, its line count, what is
 missing for Ready, and one proposed next action. Update `notes.md` when something is decided or left open.
+Questions to the user are `**Q1**`, `**Q2**`… in one block, never inside a numbered list, and keep their number
+for the whole story; options are A, B, C, steps 1, 2, 3, everything else bullets.

@@ -30,6 +30,6 @@ Flags can come in any order. When skills are read-only, the skill becomes a comm
 
 A project install writes `.claude/settings.json` with Read deny rules for build output, lockfiles, minified files, source maps and `.env`. It only writes the file when none exists.
 
-With `--po` and an existing file it adds, never removes, the `source/` deny rules and the measures hook through a small JSON merge, because PO projects installed earlier would otherwise never get them.
+With `--po` and an existing file it adds, never removes, the `source/` deny rules, the measures hook and the session guard (see [[tokens#Session guard]]) through a small JSON merge, because PO projects installed earlier would otherwise never get them.
 
 The deny rules make [[tokens#Quiet output]] enforced rather than advisory, and also keep secrets out of agent context. A global install writes no settings.

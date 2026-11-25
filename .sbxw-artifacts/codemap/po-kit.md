@@ -77,3 +77,9 @@ The PO asked how to measure the quality of a story or a query. [[.claude/skills/
 A bug ticket follows the PO's own five sections plus three the playbook requires before development: environment and test data, impact, and since when.
 
 `/nouveau-bug` writes `bugs/<KEY>-<slug>/bug.md` from the neos-story bug template; the version range in *Since when* lets the code scout list the commits between a good and a bad release. The same measures script handles bugs, and on the developer side forge treats a bug file as a story input: the expected result and test cases become the ACs, and the probable-causes table seeds the scout like an Impact map.
+
+## Question numbering
+
+Questions waiting for the PO are always `**Q1**`, `**Q2**`, never items of a numbered list, and keep their number for the whole story in chat, `story.md` and `notes.md`.
+
+The PO found replies mixing a numbered list with Q-labels inside it, then answered "4." and "Q2" in the same message. One scheme per kind of item fixes it: Q-numbers for questions, A, B, C for options, 1, 2, 3 for steps, bullets for everything else. The story template's Open questions use the same labels, and [[.claude/skills/neos-story/scripts/story_metrics.py#is_question]] counts them while ignoring placeholders. `scripts/check.sh` fails if the rule leaves either skill or the project `CLAUDE.md`.

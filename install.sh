@@ -76,8 +76,10 @@ if [ "$PO" = 1 ]; then
   install_neos_skill neos-epic
   cp "$SRC"/agents/neos-*.md "$DEST/agents/"
   echo "po: neos-code-scout agent -> $DEST/agents/"
-  mkdir -p "$DEST/hooks" && cp "$SRC/hooks/story-metrics.sh" "$DEST/hooks/" && chmod +x "$DEST/hooks/story-metrics.sh"
+  mkdir -p "$DEST/hooks" && cp "$SRC/hooks/story-metrics.sh" "$SRC/hooks/session-guard.sh" "$DEST/hooks/" \
+    && chmod +x "$DEST/hooks/story-metrics.sh" "$DEST/hooks/session-guard.sh"
   echo "po: story-metrics hook -> $DEST/hooks/ (automatic measures when a story is saved)"
+  echo "po: session-guard hook -> $DEST/hooks/ (proposes a fresh session past ~100k tokens of context)"
 fi
 
 if [ "$PO" = 1 ]; then
@@ -87,14 +89,17 @@ if [ "$PO" = 1 ]; then
   if [ -z "$PROJECT" ]; then
     echo "po: global install — source/ read-only rules come with a project install (./install.sh --po <project>)"
     if command -v python3 >/dev/null; then
-      python3 - "$DEST/settings.json" <<'PY' && echo "po: story-metrics hook registered in $DEST/settings.json (acts only on stories/, bugs/, epics/ files)"
+      python3 - "$DEST/settings.json" <<'PY' && echo "po: story-metrics and session-guard hooks registered in $DEST/settings.json"
 import json, os, sys
 p = sys.argv[1]
 s = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
-cmd = '"$HOME"/.claude/hooks/story-metrics.sh'
-post = s.setdefault("hooks", {}).setdefault("PostToolUse", [])
-if not any(h.get("command") == cmd for e in post for h in e.get("hooks", [])):
-    post.append({"matcher": "Edit|Write|MultiEdit", "hooks": [{"type": "command", "command": cmd}]})
+for event, matcher, name in [("PostToolUse", "Edit|Write|MultiEdit", "story-metrics"), ("UserPromptSubmit", None, "session-guard")]:
+    cmd = '"$HOME"/.claude/hooks/' + name + '.sh'
+    hooks = s.setdefault("hooks", {}).setdefault(event, [])
+    if not any(h.get("command") == cmd for e in hooks for h in e.get("hooks", [])):
+        entry = {"hooks": [{"type": "command", "command": cmd}]}
+        if matcher: entry = {"matcher": matcher, **entry}
+        hooks.append(entry)
 with open(p, "w", encoding="utf-8") as f:
     json.dump(s, f, indent=2); f.write("\n")
 PY
@@ -140,6 +145,9 @@ if [ -n "$PROJECT" ]; then
     "PostToolUse": [
       { "matcher": "Edit|Write|MultiEdit",
         "hooks": [ { "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/story-metrics.sh" } ] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/session-guard.sh" } ] }
     ]
   }'
     cat > "$DEST/settings.json" <<JSON
@@ -172,11 +180,13 @@ deny = s.setdefault("permissions", {}).setdefault("deny", [])
 for r in ["Edit(./source/**)", "Write(./source/**)", "NotebookEdit(./source/**)"]:
     if r not in deny:
         deny.append(r); added.append(r)
-cmd = '"$CLAUDE_PROJECT_DIR"/.claude/hooks/story-metrics.sh'
-post = s.setdefault("hooks", {}).setdefault("PostToolUse", [])
-if not any(h.get("command") == cmd for e in post for h in e.get("hooks", [])):
-    post.append({"matcher": "Edit|Write|MultiEdit", "hooks": [{"type": "command", "command": cmd}]})
-    added.append("story-metrics hook")
+for event, matcher, name in [("PostToolUse", "Edit|Write|MultiEdit", "story-metrics"), ("UserPromptSubmit", None, "session-guard")]:
+    cmd = '"$CLAUDE_PROJECT_DIR"/.claude/hooks/' + name + '.sh'
+    hooks = s.setdefault("hooks", {}).setdefault(event, [])
+    if not any(h.get("command") == cmd for e in hooks for h in e.get("hooks", [])):
+        entry = {"hooks": [{"type": "command", "command": cmd}]}
+        if matcher: entry = {"matcher": matcher, **entry}
+        hooks.append(entry); added.append(name + " hook")
 with open(p, "w", encoding="utf-8") as f:
     json.dump(s, f, indent=2); f.write("\n")
 print("po: settings.json updated — added: " + ", ".join(added) if added else "po: settings.json already has the PO rules and hook")

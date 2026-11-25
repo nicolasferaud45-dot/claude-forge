@@ -6,7 +6,7 @@ Map of claude-forge, two Claude Code kits: a multi-agent delivery pipeline (one 
 - [[pipeline]] — the orchestrator: phases, feedback loops, caps and escalation
 - [[agents]] — the ten forge agents, their roles and output contracts (`neos-code-scout` is in [[models]] and [[po-kit]])
 - [[models]] — which model runs each role, including the PO's code scout, and the Fable to Opus fallback
-- [[tokens]] — token and prompt-cache discipline: context pack, snapshots, quiet logs
+- [[tokens]] — token and prompt-cache discipline: context pack, snapshots, quiet logs, PO session guard
 - [[install]] — how the installer places agents, skills, PO kit and the token guard
 - [[maintenance]] — how changes to forge are reviewed and checked automatically
 - [[po-kit]] — the product-owner kit: stories, bugs, epics, impact map, measures, read-only code, defaults not a cage

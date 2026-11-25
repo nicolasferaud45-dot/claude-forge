@@ -208,8 +208,9 @@ async (page) => {
 ```
 
 Screenshots go to `/workspace/tmp/screenshots/mockup-NN-<state>.png`, numbered in reading order, and
-are listed in the story as a table. Regenerate them after **every** edit — a stale screenshot showing
-a bug you already fixed destroys the reviewer's trust.
+are listed in the story as a table. While iterating, check with text assertions; regenerate all screenshots
+once after the **last** edit, before handing over — a stale screenshot showing a bug you already fixed
+destroys the reviewer's trust. Do not read the images back unless the user asks.
 
 ---
 
