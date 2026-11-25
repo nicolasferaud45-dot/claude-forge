@@ -78,8 +78,8 @@ also ask this one directly (sbxw only: `ask_other_sandbox`); the PO approves eac
 2. User names a story → read `story.md`, `notes.md` and every file in its `Depends on` cell.
    Summarise in ≤ 5 lines: goal, status, where we are, open questions. Check the current branch;
    offer to switch or create it, and to bring in new commits from `main`.
-3. User names nothing → list stories, bugs and epics whose status is not `Done` (key, title, status, next step
-   from `notes.md`) and propose to resume one or create a new one.
+3. User names nothing → read `INDEX.md` (rebuilt by a hook at session start; do not open each story) and
+   propose to resume a story, bug or epic that is not `Done`, or to create a new one.
 
 ## Detect and propose — offer the actions as options A, B, C
 
@@ -143,17 +143,18 @@ interrupts what they asked for.
 
 ## Token discipline (every message re-sends the whole conversation)
 
-- By default, code search goes through `neos-code-scout` (read-only, own context), not this session:
-  at most 3 calls per message (4 for an epic), announced in one line.
+- By default, code search goes to `neos-code-scout` (own context): at most 3 calls per message (4 for an epic), announced.
 - Grep, then read by line range; never re-read a file you read or just edited; edit, never rewrite a whole file.
-- Independent tool calls in one message; long command output to a file, read its tail; no image read back unless asked.
-- After 2 failed attempts at the same thing (unreachable URL, failing command), stop and ask.
+- Independent calls in one message; long output to a file, read its tail; no image read back unless asked;
+  after 2 failed attempts at the same thing (unreachable URL, failing command), stop and ask.
+- Many documents at once (folder, archive, export): inventory first (`find`, `wc -l`, first heading), then hand
+  the reading to `neos-doc-scout`, which returns one row per document; open in full only what matters.
 - When the session-guard hook says the conversation is long, propose `notes.md` + commit + `/clear` + `/reprendre <KEY>`.
 
 ## Style — one numbering per kind of item
 
-Short sentences; end story and epic work with one concrete next action.
 - **Questions for the user**: `**Q1**`, `**Q2**`… in one block at the end, one question each,
   never inside a numbered list; anything to confirm is a question. A number stays the same for the whole story (chat,
   `story.md`, `notes.md`): never renumber, new questions take the next number. The user answers `Q2: …`.
 - **Options to choose from**: A, B, C. **Steps in order**: 1, 2, 3. **Everything else**: bullets, no numbers.
+- Short sentences; end story and epic work with one concrete next action.

@@ -20,7 +20,7 @@ done
 ok "agents: model, effort, tools, context budget"
 
 # 2. Read-only agents cannot write.
-for a in forge-scout forge-reviewer forge-security forge-ux neos-code-scout; do
+for a in forge-scout forge-reviewer forge-security forge-ux neos-code-scout neos-doc-scout; do
   key ".claude/agents/$a.md" tools | grep -qE '\b(Edit|Write)\b' && fail "$a: read-only agent has Edit/Write"
 done
 ok "read-only agents have no Edit/Write"
@@ -79,6 +79,9 @@ grep -q 'at most 3 per message' .claude/skills/neos-story/SKILL.md && grep -q 'a
 for f in .claude/skills/neos-story/SKILL.md .claude/skills/neos-epic/SKILL.md templates/po-project/CLAUDE.md; do
   grep -q 'never inside a numbered list' "$f" || fail "$f: question numbering rule (Q1, Q2… never in a numbered list) missing"; done
 grep -q '^## Token discipline' templates/po-project/CLAUDE.md || fail "PO CLAUDE.md lost its Token discipline section"
+grep -q 'neos-doc-scout' templates/po-project/CLAUDE.md && grep -q 'neos-doc-scout' .claude/skills/neos-story/SKILL.md \
+  || fail "PO kit must hand batches of documents to neos-doc-scout"
+grep -q 'INDEX.md' templates/po-project/CLAUDE.md || fail "session start must read INDEX.md, not every story"
 ok "invariants"
 
 # 8. Installer: syntax + the four modes in throwaway dirs.
@@ -86,7 +89,7 @@ bash -n install.sh || fail "install.sh syntax"
 T=$(mktemp -d); trap 'chmod -R u+w "$T" 2>/dev/null; rm -rf "$T"' EXIT
 mkdir -p "$T/po" "$T/neos" "$T/plain" "$T/home/.claude/skills"
 ./install.sh --po "$T/po" >/dev/null || fail "install --po failed"
-for f in CLAUDE.md CONTEXT.md .gitignore .claude/settings.json .claude/agents/neos-code-scout.md \
+for f in CLAUDE.md CONTEXT.md .gitignore .claude/settings.json .claude/agents/neos-code-scout.md .claude/agents/neos-doc-scout.md \
          .claude/skills/neos-story/SKILL.md .claude/skills/neos-epic/SKILL.md .claude/commands/nouvel-epic.md \
          .claude/hooks/story-metrics.sh .claude/hooks/session-guard.sh .claude/commands/mesure-story.md; do
   [ -e "$T/po/$f" ] || fail "install --po: missing $f"; done
@@ -94,6 +97,9 @@ python3 -m json.tool "$T/po/.claude/settings.json" >/dev/null 2>&1 || fail "inst
 grep -q 'Edit(./source/\*\*)' "$T/po/.claude/settings.json" || fail "install --po: source/ not read-only"
 grep -q 'story-metrics.sh' "$T/po/.claude/settings.json" || fail "install --po: measures hook not registered"
 grep -q 'session-guard.sh' "$T/po/.claude/settings.json" || fail "install --po: session-guard hook not registered"
+python3 -c 'import json,sys; h=json.load(open(sys.argv[1]))["hooks"]; sys.exit(not any("story-metrics" in x["command"] for e in h.get("SessionStart",[]) for x in e["hooks"]))' \
+  "$T/po/.claude/settings.json" || fail "install --po: INDEX.md is not rebuilt at SessionStart"
+grep -qx 'INDEX.md' "$T/po/.gitignore" || fail "install --po: generated INDEX.md must be git-ignored"
 grep -qx 'metrics.csv merge=union' "$T/po/.gitattributes" 2>/dev/null || fail "install --po: metrics.csv union merge missing"
 for f in .claude/skills/neos-story/SKILL.md .claude/skills/neos-epic/SKILL.md .claude/skills/neos-story/story-template.md \
          .claude/skills/neos-story/bug-template.md .claude/skills/neos-epic/epic-template.md .claude/agents/forge-analyst.md; do
@@ -131,6 +137,9 @@ cp -R .claude/skills/neos-story "$M/.claude/skills/"
 printf '{"tool_name":"Write","tool_input":{"file_path":"%s"}}' "$M/stories/NEOSAM-1-ui/story.md" \
   | CLAUDE_PROJECT_DIR="$M" bash .claude/hooks/story-metrics.sh >/dev/null || fail "story-metrics hook failed"
 grep -q '^NEOSAM-1,story' "$M/metrics.csv" 2>/dev/null || fail "story-metrics hook did not write metrics.csv"
+grep -q '^- \[.*(stories/NEOSAM-1-ui/story.md)' "$M/INDEX.md" 2>/dev/null || fail "story-metrics hook did not write INDEX.md"
+rm -f "$M/INDEX.md"; echo '{"hook_event_name":"SessionStart"}' | CLAUDE_PROJECT_DIR="$M" bash .claude/hooks/story-metrics.sh
+[ -s "$M/INDEX.md" ] || fail "story-metrics hook did not rebuild INDEX.md at SessionStart"
 mkdir -p "$M/bugs/NEOSAM-9001-pass"; cp .claude/skills/neos-story/examples/bug-NEOSAM-9001.md "$M/bugs/NEOSAM-9001-pass/bug.md"
 out=$(python3 -I "$SM" "$M/bugs/NEOSAM-9001-pass" --brief 2>&1) || fail "story_metrics.py crashed on the example bug: $out"
 [ -z "$out" ] || fail "example bug does not meet the kit's own measures: $out"

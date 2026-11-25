@@ -32,7 +32,7 @@ Ton expertise compte : Claude vérifie quand tu le contredis, te propose des **r
 
 Règles d'or : **les fichiers sont la mémoire, pas la conversation** · une session = une story · `main` = référentiel validé, une branche par story, fusionnée à la fin.
 
-**Économie de tokens** (chaque message renvoie toute la conversation) : au plus 3 recherches `neos-code-scout` par message (4 pour un epic), annoncées ; lecture par plages de lignes, modifications ciblées plutôt que réécriture ; captures de maquette une seule fois, à la fin. Un hook (`session-guard.sh`) prévient quand la conversation dépasse ~100k tokens : Claude propose alors `notes.md` + commit + `/clear` + `/reprendre <KEY>`. Seuil réglable avec `FORGE_SESSION_GUARD_TOKENS` (`0` = désactivé).
+**Économie de tokens** (chaque message renvoie toute la conversation) : au plus 3 recherches `neos-code-scout` par message (4 pour un epic), annoncées ; lecture par plages de lignes, modifications ciblées plutôt que réécriture ; captures de maquette une seule fois, à la fin. Un hook (`session-guard.sh`) prévient quand la conversation dépasse ~100k tokens : Claude propose alors `notes.md` + commit + `/clear` + `/reprendre <KEY>`. Seuil réglable avec `FORGE_SESSION_GUARD_TOKENS` (`0` = désactivé). Un gros lot de documents (dossier, archive) est d'abord inventorié, puis trié par l'agent `neos-doc-scout`, qui renvoie une ligne par document. `INDEX.md`, régénéré par un hook à chaque début de session et à chaque sauvegarde (non versionné), liste stories, bugs et epics avec statut et prochaine étape : Claude le lit au lieu d'ouvrir chaque story.
 
 **Questions numérotées sans ambiguïté** : les questions qui t'attendent sont **Q1**, **Q2**… en fin de message, et gardent leur numéro pendant toute la story (chat, `story.md`, `notes.md`). Les options à choisir sont A, B, C ; les étapes 1, 2, 3 ; le reste en puces. Réponds `Q2 : …`.
 
@@ -60,6 +60,7 @@ Script : `.claude/skills/neos-story/scripts/story_metrics.py <dossier> [--csv me
 | forge-reviewer | correction, design, perf | Opus 5.5 | |
 | forge-security | OWASP/CWE, secrets, deps | Opus 5.5 | |
 | forge-ux | UX, a11y WCAG, DX CLI/API — applique le playbook UX du projet (NEOS) en priorité, sinon frontend-design | Sonnet 5.5 | |
+| neos-doc-scout | tri en lecture seule d'un lot de documents (dossier, archive, export de fichiers `.md`) : une ligne par document (titre, résumé, pertinence) | Sonnet 5.5 (medium) | contexte séparé : un gros dossier ne remplit plus la session du PO ; trier n'exige pas Opus |
 | neos-code-scout | recherche de code en lecture seule pour l'analyse d'impact du PO (renvoie des lignes d'Impact map) | Opus 5.5 (medium story, high epic) | contexte séparé : la session du PO garde les conclusions, pas les fichiers ; Opus pour ne rater aucun impact indirect |
 | forge-judge | vérifie chaque AC, note, ship/rework, écrit les leçons | Fable 5.2 | dernier verrou, appelé 1-2 fois |
 

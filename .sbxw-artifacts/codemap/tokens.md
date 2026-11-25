@@ -37,3 +37,9 @@ Code search stays on Opus (the PO kept recall over cost) but each skill caps par
 [[.claude/hooks/session-guard.sh]] runs on every prompt, reads the context size from the transcript's last usage record and, past `FORGE_SESSION_GUARD_TOKENS` (default 100000), has Claude propose `notes.md`, commit, `/clear` and `/reprendre`.
 
 It warns once per level, then again every further half threshold, keyed on the session id, so it costs nothing below the threshold and never blocks. Context size is input plus cache-read plus cache-creation tokens of the last main-thread assistant message; sidechain (subagent) records are ignored.
+
+## Documents and index
+
+Two things used to load many files into a PO session at once: a batch of documents handed over, and listing stories at session start by opening each one. Both now go through a table instead.
+
+A folder, archive or export is inventoried first (`find`, `wc -l`, first heading), then read by `neos-doc-scout` (`.claude/agents/neos-doc-scout.md`), which returns one row per document; the session opens in full only what matters. `INDEX.md`, built by [[.claude/skills/neos-story/scripts/story_metrics.py#write_index]] in the llms.txt style (one linked line per story, bug and epic with status, open questions, dependencies and next step), is what session start reads. The `story-metrics.sh` hook rebuilds it at SessionStart and after every save, rewriting only on change; it is git-ignored, so branches never conflict on it.

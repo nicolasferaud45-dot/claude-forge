@@ -32,7 +32,8 @@ knows what to build, how it is checked and what will bite. Everything that *prov
 3. `references/story-and-mockup-playbook.md` — **only when building a mockup** (§2–§4). Its AC
    checklist is already summarised below; do not read it for a plain story.
 4. The project's `CONTEXT.md`, the story's existing files, and every file in its `Depends on` cell.
-5. Any ticket export, screenshots or comments the user gives you.
+5. Any ticket export, screenshots or comments the user gives you. Many documents at once (a folder, an
+   archive): list them first, then hand the reading to the `neos-doc-scout` agent and open only what matters.
 
 When sources differ: this skill wins on **story structure, length and file locations**; the UX
 playbook on **UI patterns for new components**; the story-and-mockup playbook on **reproducing
