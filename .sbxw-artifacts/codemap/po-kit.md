@@ -89,3 +89,9 @@ The PO found replies mixing a numbered list with Q-labels inside it, then answer
 `/technical-story` is the fast path for technical work the PO hands over whole: need, requirements and outcome ACs in about 40 lines; the developer owns the analysis, design and code.
 
 The PO asked for it because the full story and the epic both make the PO do a first impact pass. Here the template has no Impact map, no `analysis.md` and no PO directions, and the command does no code search unless asked. Industry practice for technical and enabler stories says the same: state the need with its value, write ACs as pass/fail outcomes, never as a solution, and when no AC can be pass/fail, make it a timeboxed spike. It lives in `stories/` and uses the story kind, so measures, `INDEX.md` and `/forge <story.md>` work unchanged; `scripts/check.sh` caps the template at 45 lines.
+
+## Delivery check
+
+`/verifier-livraison` checks a delivered branch against the story's ACs and plans the recette by risk, so the PO spends test time where the change is risky, whether or not the developer used `/forge`.
+
+Risk is computed, not judged: [[.claude/skills/forge/change_risk.py#assess]] scores each changed file from git and the code (size, fan-in, past fixes, churn, migration, security, interface, config, tests touched, and changed-line coverage when a JaCoCo report already exists; it never builds) into low, medium or high with the reasons. The thresholds are defaults to calibrate: `/resultat-story` notes the risk level of the area each recette bug came from. `neos-delivery-check`, an Opus agent that saw no development, maps each AC to the code and a proving test and writes `verification.md`: confidence, per-AC recette (must test or spot check, never skip) and regression by journey with a depth. It reuses the forge judge's *Recette plan* when the developer attaches `verdict.md`; `scripts/check.sh` keeps both formats identical.

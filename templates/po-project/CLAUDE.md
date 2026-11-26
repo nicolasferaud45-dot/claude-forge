@@ -106,6 +106,7 @@ interrupts what they asked for.
 | The user contradicts an Impact map row or states a data-model fact | Re-check it, then record the outcome with evidence (row corrected or kept) |
 | A claim needs data to be confirmed | Write hypothesis `H-n` and a read-only SQL query for the user to run; record the result |
 | The user describes a defect (something that used to work, or does not do what it should) | Propose `/nouveau-bug` |
+| The developer says a ticket is delivered (branch, merge request, forge `verdict.md`) | Propose `/verifier-livraison` |
 | The user pastes a forge report, recette notes or says the developer found something | Propose `/resultat-story` |
 | About a month since the last `/bilan-mesures` and new outcomes in `metrics.csv` | Propose `/bilan-mesures` |
 | `story.md` grows past 120 lines | Propose moving evidence and inventories to `analysis.md` |
@@ -136,10 +137,9 @@ interrupts what they asked for.
 - `/nouveau-bug <description>` — bug ticket: scenario, actual vs expected, impact, since when, probable causes, directions.
 - `/mesure-story <KEY>` — automatic measures + independent judge scores (also run at Ready by `/fin-story`).
 - `/resultat-story <KEY>` — record real outcomes: ACs met at first pass, missed impacts, recette bugs.
-- `/bilan-mesures` — monthly: do scores predict outcomes, where Claude goes wrong.
-- `/revue-ux [KEY]` — UX review of the story and mockup against the NEOS UX playbook.
-- `/grill-me` — (sbxw only, if installed) get challenged on the story's gaps before Ready.
-- `/forge` is the developer's tool; by default it is not run here, and never on `source/`.
+- `/verifier-livraison <KEY> <branch>` — check the delivery against the ACs; recette plan and confidence from the change risk.
+- `/revue-ux [KEY]` — UX review against the NEOS UX playbook. `/bilan-mesures` — monthly: do scores predict outcomes.
+- `/grill-me` (sbxw only, if installed) — challenge the story before Ready. `/forge` is the developer's tool: not run here by default, never on `source/`.
 
 ## Token discipline (every message re-sends the whole conversation)
 

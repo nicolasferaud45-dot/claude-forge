@@ -14,6 +14,8 @@ Record the real outcomes of $ARGUMENTS — the measures that say whether the sto
 2. Save: `python3 -I <neos-story skill dir>/scripts/story_metrics.py <folder> --root . --csv metrics.csv
    --set ac_first_pass=<x/y> --set impacts_missed=<n> --set recette_bugs_missing_ac=<n> --set notes="<kinds and short summary>"`.
 3. If the work is delivered, offer to set the status to `Done` (then commit).
-4. Each missed impact or missing AC is a lesson: propose one line for the story's `notes.md` and, if it
+4. If `verification.md` exists, note in `notes.md` the risk level of the area each recette bug came from:
+   bugs in areas rated low mean the change-risk thresholds need adjusting (`/bilan-mesures` reads it).
+5. Each missed impact or missing AC is a lesson: propose one line for the story's `notes.md` and, if it
    is a pattern (the same kind of impact missed twice), one line for `CONTEXT.md` so the next stories
    look for it.
