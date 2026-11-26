@@ -7,21 +7,28 @@
 #             /forge reads the attached story.md as is).
 # --po:       --neos + the product-owner kit: neos-story, neos-epic, neos-code-scout, neos-doc-scout,
 #             story-metrics hook (measures + INDEX.md), session-guard hook,
-#             /nouvelle-story /technical-story /reprendre /fin-story /revue-ux /nouvel-epic /question-dev /nouveau-bug
-#             /mesure-story /resultat-story /bilan-mesures /verifier-livraison, neos-delivery-check;
+#             PO commands (new story, resume, end, tech story, bug, epic, UX review, measures, delivery check,
+#             guide) in ONE language, neos-delivery-check, a session-start guide;
 #             on a project install, also CLAUDE.md, CONTEXT.md, the stories/ bugs/ epics/ layout, and a
 #             git-ignored source/ folder that Claude cannot edit (existing files are never overwritten).
+# --lang fr|en|es: language of the PO commands (/nouvelle-story, /new-story, /nueva-historia…). Only that
+#             language is installed, and every command mention in the kit is rewritten to it. Default: the
+#             language of the previous install, else asked when run in a terminal, else fr.
 set -euo pipefail
-NO_FABLE=0; PO=0; NEOS=0; PROJECT=""
-for arg in "$@"; do
-  case "$arg" in
+NO_FABLE=0; PO=0; NEOS=0; PROJECT=""; LANG_PO=""
+while [ $# -gt 0 ]; do
+  case "$1" in
     --no-fable) NO_FABLE=1 ;;
     --po) PO=1; NEOS=1 ;;
     --neos) NEOS=1 ;;
-    -*) echo "unknown option: $arg" >&2; exit 2 ;;
-    *) PROJECT="$arg" ;;
+    --lang=*) LANG_PO="${1#--lang=}" ;;
+    --lang) [ $# -ge 2 ] || { echo "--lang needs fr, en or es" >&2; exit 2; }; LANG_PO="$2"; shift ;;
+    -*) echo "unknown option: $1" >&2; exit 2 ;;
+    *) PROJECT="$1" ;;
   esac
+  shift
 done
+case "$LANG_PO" in ""|fr|en|es) ;; *) echo "--lang must be fr, en or es" >&2; exit 2 ;; esac
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 SRC="$ROOT/.claude"
 DEST="${PROJECT:+$PROJECT/.claude}"; DEST="${DEST:-$HOME/.claude}"
@@ -37,7 +44,7 @@ fi
 # Skills: as a skill if skills/ is writable, else as a slash command (same /<name> usage).
 skills_writable() { mkdir -p "$DEST/skills/$1" 2>/dev/null && [ -w "$DEST/skills/$1" ]; }
 
-# Change risk script: run by the orchestrator before the judge, and by the PO's /verifier-livraison.
+# Change risk script: run by the orchestrator before the judge, and by the PO's /check-delivery.
 mkdir -p "$DEST/forge" && cp "$SRC/skills/forge/change_risk.py" "$DEST/forge/change_risk.py"
 echo "change risk script -> $DEST/forge/change_risk.py (recette plan sized by risk)"
 
@@ -81,16 +88,58 @@ if [ "$PO" = 1 ]; then
   install_neos_skill neos-epic
   cp "$SRC"/agents/neos-*.md "$DEST/agents/"
   echo "po: neos-code-scout and neos-doc-scout agents -> $DEST/agents/"
-  mkdir -p "$DEST/hooks" && cp "$SRC/hooks/story-metrics.sh" "$SRC/hooks/session-guard.sh" "$DEST/hooks/" \
+  mkdir -p "$DEST/hooks" && cp "$SRC/hooks/story-metrics.sh" "$SRC/hooks/session-guard.sh" "$SRC/hooks/po-guide.py" "$DEST/hooks/" \
     && chmod +x "$DEST/hooks/story-metrics.sh" "$DEST/hooks/session-guard.sh"
   echo "po: story-metrics hook -> $DEST/hooks/ (automatic measures when a story is saved)"
+  echo "po: guide -> $DEST/hooks/po-guide.py (shown at startup, after /clear and on resume)"
   echo "po: session-guard hook -> $DEST/hooks/ (proposes a fresh session past ~100k tokens of context)"
 fi
 
 if [ "$PO" = 1 ]; then
-  cp "$SRC"/commands/nouvelle-story.md "$SRC"/commands/reprendre.md "$SRC"/commands/fin-story.md "$SRC"/commands/revue-ux.md "$SRC"/commands/nouvel-epic.md "$SRC"/commands/question-dev.md \
-     "$SRC"/commands/mesure-story.md "$SRC"/commands/resultat-story.md "$SRC"/commands/bilan-mesures.md \
-     "$SRC"/commands/nouveau-bug.md "$SRC"/commands/technical-story.md "$SRC"/commands/verifier-livraison.md "$DEST/commands/"
+  # Language: --lang, else the previous install's, else ask in a terminal, else fr.
+  [ -n "$LANG_PO" ] || LANG_PO="$(cat "$DEST/forge/lang" 2>/dev/null || true)"
+  if [ -z "$LANG_PO" ] && [ -t 0 ]; then
+    read -r -p "PO commands language / langue des commandes / idioma de los comandos [fr/en/es] (fr): " LANG_PO || true
+  fi
+  case "$LANG_PO" in fr|en|es) ;; *) LANG_PO=fr ;; esac
+  mkdir -p "$DEST/forge" && printf '%s\n' "$LANG_PO" > "$DEST/forge/lang"
+  I18N="$SRC/i18n/commands.tsv"; NAMES="$(mktemp)"; : > "$DEST/forge/commands.tsv"
+  # One sed rule per command: /<id> -> /<localized name>, never inside a longer name.
+  [ "$LANG_PO" = en ] || awk -F'\t' -v l="$LANG_PO" '$1==l {print "s#/" $2 "([^A-Za-z0-9_-]|$)#/" $3 "\\1#g"}' "$I18N" > "$NAMES"
+  localize() { sed -E -f "$NAMES" "$1" > "$1.tmp" && cat "$1.tmp" > "$1" && rm -f "$1.tmp"; }
+  for c in "$SRC"/commands/*.md; do
+    id="$(basename "$c" .md)"; name="$id"
+    desc="$(sed -n 's/^description: //p' "$c" | head -1)"; hint="$(sed -n 's/^argument-hint: //p' "$c" | head -1)"
+    if [ "$LANG_PO" != en ]; then
+      row="$(awk -F'\t' -v l="$LANG_PO" -v i="$id" '$1==l && $2==i' "$I18N")"
+      [ -n "$row" ] || { echo "po: no $LANG_PO name for /$id in $I18N" >&2; exit 1; }
+      name="$(printf '%s' "$row" | cut -f3)"; hint="$(printf '%s' "$row" | cut -f4)"; desc="$(printf '%s' "$row" | cut -f5)"
+      [ "$hint" != - ] || hint=""
+    fi
+    printf '%s\t%s\t%s\t%s\n' "$id" "$name" "${hint:--}" "$desc" >> "$DEST/forge/commands.tsv"
+    awk -v d="$desc" -v h="$hint" -v id="$id" '
+      NR==1 && /^---$/ {fm=1; print; next}
+      fm && /^description: / {print "description: " d; next}
+      fm && /^argument-hint: / {if (h != "") print "argument-hint: " h; next}
+      fm && /^---$/ {fm=0; print; print "<!-- forge-po-command: " id " -->"; next}
+      {print}' "$c" > "$DEST/commands/$name.md"
+    localize "$DEST/commands/$name.md"
+  done
+  # Only one language in the / menu: remove this kit's commands in the other languages (and v9's
+  # /technical-story). A file is removed only if the kit wrote it: marker, or a v9 command's content.
+  keep=" $(cut -f2 "$DEST/forge/commands.tsv" | tr '\n' ' ') "
+  for n in $(ls "$SRC"/commands/ | sed 's/\.md$//') $(grep -v '^#' "$I18N" | cut -f3) technical-story; do
+    f="$DEST/commands/$n.md"
+    case "$keep" in *" $n "*) continue ;; esac
+    [ -f "$f" ] && { grep -q 'forge-po-command:' "$f" || grep -qE 'neos-|story_metrics|stories/' "$f"; } && rm -f "$f" \
+      && echo "po: removed /$n (other language)"
+  done
+  # Every mention of a command in the installed kit uses the same language.
+  for f in "$DEST/skills/neos-story/SKILL.md" "$DEST/skills/neos-epic/SKILL.md" "$DEST/commands/neos-story.md" \
+           "$DEST/commands/neos-epic.md" "$DEST/skills/forge/SKILL.md" "$DEST/commands/forge.md" \
+           "$DEST/agents/neos-delivery-check.md" "$DEST/hooks/session-guard.sh"; do
+    [ -f "$f" ] && localize "$f"
+  done
   if [ -z "$PROJECT" ]; then
     echo "po: global install — source/ read-only rules come with a project install (./install.sh --po <project>)"
     if command -v python3 >/dev/null; then
@@ -110,11 +159,11 @@ with open(p, "w", encoding="utf-8") as f:
 PY
     fi
   fi
-  echo "po: /nouvelle-story /reprendre /fin-story /revue-ux /nouvel-epic /question-dev /mesure-story /resultat-story /bilan-mesures /nouveau-bug /technical-story /verifier-livraison -> $DEST/commands/"
+  echo "po: commands in '$LANG_PO' -> $DEST/commands/: $(cut -f2 "$DEST/forge/commands.tsv" | sed 's#^#/#' | tr '\n' ' ')"
   if [ -n "$PROJECT" ]; then
     for f in CLAUDE.md CONTEXT.md; do
       if [ ! -e "$PROJECT/$f" ]; then
-        cp "$ROOT/templates/po-project/$f" "$PROJECT/$f"; echo "po: $f -> $PROJECT/$f"
+        cp "$ROOT/templates/po-project/$f" "$PROJECT/$f"; [ "$f" != CLAUDE.md ] || localize "$PROJECT/$f"; echo "po: $f -> $PROJECT/$f"
       else
         if [ "$f" = CLAUDE.md ] && ! grep -qF "$(sed -n 2p "$ROOT/templates/po-project/CLAUDE.md")" "$PROJECT/$f"; then
           echo "po: ⚠ $PROJECT/CLAUDE.md is from an older kit version and now contradicts the skills."
@@ -207,5 +256,8 @@ PY
   fi
 fi
 echo "forge installed in $DEST — run: claude, then /forge <your task>"
-[ "$PO" = 1 ] && echo "po kit ready — run: claude, then /nouvelle-story <title> or /reprendre <KEY>"
+if [ "$PO" = 1 ]; then
+  rm -f "$NAMES"
+  echo "po kit ready ($LANG_PO) — run: claude, then /$(awk -F'\t' '$1=="guide"{print $2}' "$DEST/forge/commands.tsv") for the guide"
+fi
 exit 0

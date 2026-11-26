@@ -5,7 +5,8 @@
 ## Install
     ./install.sh            # global (~/.claude)
     ./install.sh ~/monprojet  # un seul projet
-    ./install.sh --po ~/neos-srt-connect   # + kit product owner (stories NEOS)
+    ./install.sh --po ~/neos-srt-connect   # + kit product owner (stories NEOS), commandes en français
+    ./install.sh --po --lang en ~/projet   # commandes en anglais (--lang es : en espagnol)
     ./install.sh --neos ~/neos-server      # dev NEOS : /forge lit les stories et applique le playbook UX
 
 ## Kit product owner (`--po`)
@@ -15,16 +16,31 @@ Pour écrire des stories NEOS avec Claude, en gardant un historique repris d'une
 | Élément | Rôle |
 |---|---|
 | skill `neos-story` | Story **courte** en anglais (≤ 120 lignes) : essentiels d'abord (Context, User story, UI details, AC sur une ligne, Open questions), puis section dev qui commence par le risque principal. L'investigation va dans `analysis.md`. Claude te prévient quand une story est à splitter (trop longue, 10 AC ou plus, AC livrables séparément, plusieurs écrans). Exemples dans `examples/`. |
-| `/nouvelle-story <titre ou clé Jira>` | Crée `stories/<KEY>-<slug>/story.md` + `notes.md` et propose la branche `story/<KEY>-…` |
-| `/reprendre <KEY>` | Recharge la story, ses notes et ses dépendances (`Depends on`) |
-| `/fin-story` | Clôture : Definition of Ready, décisions, commit, fusion dans `main` |
-| `/nouvel-epic <titre>` | Epic technique : première passe d'impact sur le code, AC de résultat, tes **pistes non contraignantes** (niveau data model / architecture), questions pour le dev. Le dev tranche et fait son découpage en stories. |
-| `/question-dev <KEY> <question>` | Consigne une question du dev dans `questions.md` et prépare ta réponse (à valider) |
-| `/technical-story <titre ou clé>` | Story technique **légère**, écrite vite (≈ 40 lignes) : besoin chiffré, exigences testables, AC de résultat, hors périmètre. Pas de recherche de code ni d'analyse : le développeur fait l'analyse, la conception et le code (par exemple avec `/forge`). |
-| `/verifier-livraison <KEY> <branche>` | Après le développement : vérifie le code livré contre chaque AC (code + test qui le prouve), et produit un **plan de recette proportionné au risque** dans `verification.md` : AC à tester, non-régression par parcours, ce qu'on peut sauter, avec un **indice de confiance** (élevé / moyen / faible) et ses raisons. Le risque vient d'un script déterministe (`change_risk.py`, gratuit en tokens) : taille du changement, nombre d'appelants, corrections passées, migrations, sécurité, interfaces, tests ajoutés, couverture JaCoCo des lignes modifiées si un rapport existe déjà. Réutilise le `verdict.md` de `/forge` quand le dev le joint. |
-| `/nouveau-bug <description>` | Ticket de bug : scénario (avec environnement et données de test), résultat actuel / attendu, impact, depuis quand, causes probables avec preuve et confiance, pistes non contraignantes, test cases |
-| `/revue-ux [KEY]` | Revue UX de la story et de la maquette contre le playbook NEOS, avant Ready |
 | `CLAUDE.md` (projet) | Règles de travail : Claude détecte une fin de story ou un changement de sujet et **propose** l'action (jamais de commit/push sans accord) |
+
+### Commandes, en une seule langue
+
+`--lang fr|en|es` choisit la langue des commandes (défaut : celle de l'installation précédente, sinon demandée dans un terminal, sinon `fr`). **Seule cette langue est installée** : le menu `/` reste court, et chaque mention d'une commande dans le kit (CLAUDE.md, skills, hooks) est réécrite dans cette langue. Réinstaller avec une autre langue retire les commandes de l'ancienne. Les noms sont dans `.claude/i18n/commands.tsv` ; les instructions pour Claude restent en anglais, et Claude te répond dans ta langue.
+
+| Étape | fr | en | es | Rôle |
+|---|---|---|---|---|
+| Commencer | `/nouvelle-story` | `/new-story` | `/nueva-historia` | Crée `stories/<KEY>-<slug>/story.md` + `notes.md` et propose la branche `story/<KEY>-…` |
+| | `/story-technique` | `/tech-story` | `/historia-tecnica` | Story technique **légère** (≈ 40 lignes) pour **un petit changement** : besoin chiffré, exigences testables, AC de résultat. Pas de recherche de code : le dev fait l'analyse et la solution |
+| | `/nouveau-bug` | `/new-bug` | `/nuevo-bug` | Ticket de bug : scénario, actuel / attendu, impact, depuis quand, causes probables avec preuve et confiance, pistes non contraignantes |
+| | `/nouvel-epic` | `/new-epic` | `/nueva-epica` | Epic technique pour **un projet complet** (plusieurs livraisons, zones ou dépôts, migration) : première passe d'impact sur le code, AC de résultat, tes **pistes non contraignantes**, questions pour le dev |
+| Reprendre | `/reprendre` | `/resume-story` | `/retomar` | Recharge la story, ses notes et ses dépendances (`Depends on`) |
+| | `/aide` | `/guide` | `/ayuda` | Tes stories en cours (avec la commande exacte pour reprendre chacune) et toutes les commandes par étape |
+| Pendant l'écriture | `/revue-ux` | `/ux-review` | `/revision-ux` | Revue UX de la story et de la maquette contre le playbook NEOS, avant Ready |
+| | `/question-dev` | `/dev-question` | `/pregunta-dev` | Consigne une question du dev dans `questions.md` et prépare ta réponse (à valider) |
+| | `/mesure-story` | `/measure-story` | `/medir-historia` | Mesures automatiques + notes d'un juge indépendant |
+| | `/fin-story` | `/end-story` | `/cerrar-historia` | Clôture : Definition of Ready, décisions, commit, fusion dans `main` |
+| Après livraison | `/verifier-livraison` | `/check-delivery` | `/verificar-entrega` | Vérifie le code livré contre chaque AC et produit un **plan de recette proportionné au risque** dans `verification.md`, avec un **indice de confiance**. Le risque vient d'un script déterministe (`change_risk.py`, gratuit en tokens). Réutilise le `verdict.md` de `/forge` quand le dev le joint |
+| | `/resultat-story` | `/story-outcome` | `/resultado-historia` | Résultats réels : AC validés du premier coup, impacts manqués, bugs de recette |
+| Chaque mois | `/bilan-mesures` | `/metrics-review` | `/balance-metricas` | Les notes du juge prédisent-elles les résultats ? |
+
+**Story technique ou epic ?** Règle identique dans les deux skills : un livrable dans une seule zone, ≤ ~8 AC → story technique ; plusieurs livraisons, zones ou dépôts, ou une migration → epic. Claude propose une fois de basculer si le sujet grossit (ou si l'epic ne touche qu'une zone) ; tu décides.
+
+**Guide automatique** : au démarrage, après `/clear` et à la reprise d'une session, un hook affiche tes stories, bugs et epics en cours avec la commande exacte pour reprendre chacun, et les commandes pour commencer. Rien après une compaction. Claude reçoit en même temps la liste des commandes installées : quand il propose une action, il donne la commande exacte à taper, arguments remplis (`/reprendre NEOSAM-5301`).
 
 Passage au dev : le dev reçoit dans Jira la partie 1 de la story, `story.md` et `analysis.md`. L'**Impact map** en tête d'`analysis.md` (fichier:lignes, changement, AC, confiance) est le point de départ de son agent : `/forge story.md` vérifie ce qui a bougé depuis `Code read at` et n'explore que les trous. Le juge note le code contre les AC du PO. Le code applicatif est en **lecture seule** côté PO (`source/`).
 

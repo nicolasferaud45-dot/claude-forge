@@ -43,7 +43,7 @@ if level <= seen:
 open(state, "w").write(str(level))
 msg = (f"Session guard: the conversation is about {used // 1000}k tokens and every message re-sends all of it. "
        "Answer the user first, then propose once, in one line: update notes.md (done, next step, open questions), "
-       "commit, then /clear and /reprendre <KEY> to continue in a fresh session. Never block the user.")
+       "commit, then /clear and /resume-story <KEY> to continue in a fresh session. Never block the user.")
 print(json.dumps({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": msg}}))
 '
 exit 0

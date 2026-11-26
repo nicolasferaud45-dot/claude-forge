@@ -1,0 +1,30 @@
+# PO kit command names per language. English is the source: .claude/commands/<id>.md (name = id).
+# install.sh --lang fr|es installs each command as /<name> with this hint and description, and rewrites
+# every /<id> mention in the installed kit. Columns, tab-separated: lang id name argument-hint description
+# ("-" = no argument hint). Names must not clash with Claude Code built-ins (/resume, /review, /help…).
+fr	new-story	nouvelle-story	<titre ou clé Jira>	Créer une story NEOS : dossier, story.md depuis le modèle, branche
+fr	resume-story	reprendre	<KEY>	Reprendre une story, un bug ou un epic : le recharger avec ses notes et ses dépendances
+fr	end-story	fin-story	-	Clôturer la story en cours : revue finale, décisions, commit, fusion dans main
+fr	tech-story	story-technique	<titre ou clé Jira>	Story technique légère, écrite vite : besoin, exigences, AC ; le développeur fait l'analyse et la solution
+fr	new-bug	nouveau-bug	<description courte ou clé Jira>	Ticket de bug NEOS : scénario, actuel vs attendu, impact, depuis quand, causes probables, pistes non contraignantes
+fr	new-epic	nouvel-epic	<titre, ex. "Migrer NEOS de Java 8 à 21"> [clé Jira]	Lancer un epic technique : première passe d'impact sur le code, AC de résultat, questions pour le développeur
+fr	dev-question	question-dev	<KEY> <la question du développeur, collée>	Consigner la question d'un développeur sur un epic ou une story et préparer ta réponse
+fr	ux-review	revue-ux	[KEY] (par défaut : la story de la branche courante)	Revue UX d'une story (et de sa maquette) contre le playbook UX NEOS, avant Ready
+fr	measure-story	mesure-story	<KEY>	Mesurer une story ou un epic : mesures automatiques + notes d'un juge indépendant, dans metrics.csv
+fr	check-delivery	verifier-livraison	<KEY> <branche, commit ou merge request>	Vérifier une livraison contre ses AC et obtenir un plan de recette proportionné au risque, avec un indice de confiance
+fr	story-outcome	resultat-story	<KEY> [colle le rapport forge ou tes notes de recette]	Enregistrer les résultats réels d'une story (rapport forge, recette, impacts trouvés par le dev) dans metrics.csv
+fr	metrics-review	bilan-mesures	-	Bilan mensuel de metrics.csv : les notes du juge prédisent-elles les résultats ? Où Claude se trompe-t-il ?
+fr	guide	aide	-	Guide du kit PO : tes stories en cours et les commandes à taper, par étape
+es	new-story	nueva-historia	<título o clave Jira>	Crear una historia NEOS: carpeta, story.md desde la plantilla, rama
+es	resume-story	retomar	<KEY>	Retomar una historia, un bug o una épica: recargarla con sus notas y sus dependencias
+es	end-story	cerrar-historia	-	Cerrar la historia en curso: revisión final, decisiones, commit, fusión en main
+es	tech-story	historia-tecnica	<título o clave Jira>	Historia técnica ligera, escrita rápido: necesidad, requisitos, AC; el desarrollador hace el análisis y la solución
+es	new-bug	nuevo-bug	<descripción corta o clave Jira>	Ticket de bug NEOS: escenario, actual vs esperado, impacto, desde cuándo, causas probables, pistas no vinculantes
+es	new-epic	nueva-epica	<título, p. ej. "Migrar NEOS de Java 8 a 21"> [clave Jira]	Iniciar una épica técnica: primer análisis de impacto en el código, AC de resultado, preguntas para el desarrollador
+es	dev-question	pregunta-dev	<KEY> <la pregunta del desarrollador, pegada>	Registrar la pregunta de un desarrollador sobre una épica o historia y preparar tu respuesta
+es	ux-review	revision-ux	[KEY] (por defecto: la historia de la rama actual)	Revisión UX de una historia (y su maqueta) contra el playbook UX de NEOS, antes de Ready
+es	measure-story	medir-historia	<KEY>	Medir una historia o épica: medidas automáticas + notas de un juez independiente, en metrics.csv
+es	check-delivery	verificar-entrega	<KEY> <rama, commit o merge request>	Verificar una entrega contra sus AC y obtener un plan de pruebas de aceptación según el riesgo, con un nivel de confianza
+es	story-outcome	resultado-historia	<KEY> [pega el informe de forge o tus notas de pruebas]	Registrar los resultados reales de una historia (informe forge, pruebas, impactos que encontró el desarrollador) en metrics.csv
+es	metrics-review	balance-metricas	-	Balance mensual de metrics.csv: ¿las notas del juez predicen los resultados? ¿Dónde se equivoca Claude?
+es	guide	ayuda	-	Guía del kit PO: tus historias en curso y los comandos que escribir, por etapa

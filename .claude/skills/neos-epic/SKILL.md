@@ -1,6 +1,6 @@
 ---
 name: neos-epic
-description: Frame a technical epic as a product owner (e.g. "migrate NEOS from Java 8 to 21") - a first impact pass on the code so the developer misses nothing, outcome acceptance criteria, an Impact map, questions for the developer, and a log of the developer's questions and the PO's answers. Never decides a technical solution: the PO may propose non-binding directions, the developer decides. Use for /nouvel-epic, /question-dev, or when the user wants to start or follow a technical project and give its ownership to a developer.
+description: Frame a technical epic as a product owner (e.g. "migrate NEOS from Java 8 to 21") - a first impact pass on the code so the developer misses nothing, outcome acceptance criteria, an Impact map, questions for the developer, and a log of the developer's questions and the PO's answers. Never decides a technical solution: the PO may propose non-binding directions, the developer decides. Use for /new-epic, /dev-question, or when the user wants to start or follow a technical project and give its ownership to a developer.
 effort: high
 ---
 
@@ -18,6 +18,10 @@ user leaves it to you. An explicit request from the user always wins: do exactly
 query, a script, a long story, code to look at, a format of their own — without adding restrictions
 they did not ask for and without lecturing. Mention a default at most once, in one line, only when it
 really matters, and never block on it.
+
+**Technical work, by size:** one deliverable in one area, ≤ ~8 ACs → light technical story (`/tech-story`,
+neos-story skill); several deliveries, areas or repos, or a migration or upgrade → epic (this skill). If the
+impact pass finds a single area and family, propose the light technical story once; the PO decides.
 
 
 ## Output layout
@@ -98,7 +102,7 @@ Their input is evidence: check it rather than conceding or insisting blindly.
   evidence or known trade-offs. ACs stay outcomes, so whichever direction the developer picks can
   satisfy them.
 
-## 3. Answer the developer (`/question-dev`)
+## 3. Answer the developer (`/dev-question`)
 
 1. Record the question verbatim in `questions.md` (who, date, status `open`).
 2. Classify it: **PO decision** (scope, priority, date, business rule, acceptable risk) ·

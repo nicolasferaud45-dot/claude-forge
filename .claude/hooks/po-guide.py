@@ -1,0 +1,146 @@
+"""PO kit guide: the user's work in progress and the commands to type, in the installed language.
+
+  po-guide.py           full guide (printed by the /guide command)
+  po-guide.py --hook    SessionStart hook (via story-metrics.sh): on startup, /clear and resume, show a short
+                        guide to the user (systemMessage) and tell Claude which command names to use.
+Reads <root>/INDEX.md and the forge dir's lang + commands.tsv written by install.sh. Never fails loudly.
+"""
+import json, os, re, sys
+
+STAGES = [("start", ["new-story", "tech-story", "new-bug", "new-epic"]),
+          ("resume", ["resume-story", "guide"]),
+          ("write", ["ux-review", "dev-question", "measure-story", "end-story"]),
+          ("delivered", ["check-delivery", "story-outcome"]),
+          ("monthly", ["metrics-review"])]
+
+TEXT = {
+    "en": {"title": "PO kit — where to pick up", "progress": "In progress:", "none": "Nothing in progress.",
+           "more": "{n} more: {cmd}", "all": "All commands: {cmd}", "start": "Start something new", "sep": ": ",
+           "resume": "Pick up and find your way", "write": "While writing", "delivered": "After the developer delivers",
+           "monthly": "Once a month", "tip": "Tip: one session per story — /clear, then the resume command above."},
+    "fr": {"title": "Kit PO — par où reprendre", "progress": "En cours :", "none": "Rien en cours.",
+           "more": "{n} de plus : {cmd}", "all": "Toutes les commandes : {cmd}", "start": "Commencer quelque chose", "sep": " : ",
+           "resume": "Reprendre et s'y retrouver", "write": "Pendant l'écriture", "delivered": "Après la livraison du développeur",
+           "monthly": "Une fois par mois", "tip": "Astuce : une session par story — /clear, puis la commande de reprise ci-dessus."},
+    "es": {"title": "Kit PO — por dónde retomar", "progress": "En curso:", "none": "Nada en curso.",
+           "more": "{n} más: {cmd}", "all": "Todos los comandos: {cmd}", "start": "Empezar algo nuevo", "sep": ": ",
+           "resume": "Retomar y orientarse", "write": "Mientras escribes", "delivered": "Después de la entrega del desarrollador",
+           "monthly": "Una vez al mes", "tip": "Consejo: una sesión por historia — /clear y luego el comando para retomar."},
+}
+
+
+def read(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return f.read()
+    except OSError:
+        return None
+
+
+def forge_dir(root):
+    for d in (os.path.join(root, ".claude", "forge"), os.path.expanduser("~/.claude/forge")):
+        if os.path.isfile(os.path.join(d, "commands.tsv")):
+            return d
+    return None
+
+
+def load(root):
+    d = forge_dir(root)
+    if not d:
+        return None, {}
+    lang = (read(os.path.join(d, "lang")) or "en").strip()
+    cmds = {}
+    for line in (read(os.path.join(d, "commands.tsv")) or "").splitlines():
+        cols = line.split("\t")
+        if len(cols) == 4 and not line.startswith("#"):
+            cmds[cols[0]] = {"name": cols[1], "hint": "" if cols[2] == "-" else cols[2], "desc": cols[3]}
+    return (lang if lang in TEXT else "en"), cmds
+
+
+def in_progress(root):
+    """(key, title, status, next) for every story, bug and epic in INDEX.md that is not Done; Ready last."""
+    items = []
+    for line in (read(os.path.join(root, "INDEX.md")) or "").splitlines():
+        m = re.match(r"^- \[(.*)\]\((?:stories|bugs|epics)/([^/]+)/[a-z]+\.md\): (.*)$", line)
+        if not m:
+            continue
+        title, folder, rest = m.groups()
+        parts = rest.split(" · ")
+        status = parts[0].strip()
+        if status.lower().startswith("done"):
+            continue
+        key = (re.match(r"^([A-Za-z][A-Za-z0-9]*-\d+)", folder) or re.match(r"(.*)", folder)).group(1)
+        nxt = next((p[6:] for p in parts if p.startswith("next: ")), "")
+        items.append((key, title, status, nxt))
+    return sorted(items, key=lambda i: i[2].lower().startswith("ready"))
+
+
+def cmd(cmds, cid, arg=None):
+    """/name, then arg if given, else the argument hint; arg="" means the bare name."""
+    c = cmds.get(cid, {"name": cid, "hint": ""})
+    tail = arg if arg is not None else c["hint"]
+    return "/" + c["name"] + (" " + tail if tail else "")
+
+
+def clip(text, n):
+    return text if len(text) <= n else text[:n - 1].rsplit(" ", 1)[0] + "…"
+
+
+def progress_lines(items, cmds, limit, t):
+    if not items:
+        return [t["none"]]
+    out = [t["progress"]]
+    for key, title, status, nxt in items[:limit]:
+        title = re.sub(r"^[A-Za-z][A-Za-z0-9]*-[\dX]+\s*[—:-]\s*", "", title)   # the key is already shown
+        extra = status + (" · " + clip(nxt, 60) if nxt else "")
+        out.append(f"  {cmd(cmds, 'resume-story', key)} — {clip(title, 50)} ({extra})")
+    if len(items) > limit:
+        out.append("  " + t["more"].format(n=len(items) - limit, cmd=cmd(cmds, "guide", "")))
+    return out
+
+
+def short_guide(root, lang, cmds):
+    t = TEXT[lang]
+    starts = " · ".join(cmd(cmds, c, "") for c in STAGES[0][1])
+    return "\n".join([t["title"], *progress_lines(in_progress(root), cmds, 3, t),
+                      t["start"] + t["sep"] + starts,
+                      t["all"].format(cmd=cmd(cmds, "guide", ""))])
+
+
+def full_guide(root, lang, cmds):
+    t = TEXT[lang]
+    out = [t["title"], "", *progress_lines(in_progress(root), cmds, 10, t)]
+    for stage, ids in STAGES:
+        out += ["", t[stage]]
+        out += [f"  {cmd(cmds, c)} — {cmds[c]['desc']}" for c in ids if c in cmds]
+    return "\n".join(out + ["", t["tip"]])
+
+
+def main():
+    root = os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
+    lang, cmds = load(root)
+    if "--hook" not in sys.argv:
+        print(full_guide(root, lang or "en", cmds) if cmds else "PO kit not installed here (./install.sh --po).")
+        return
+    try:
+        source = json.load(sys.stdin).get("source", "")
+    except Exception:
+        source = ""
+    if not cmds or source not in ("startup", "clear", "resume"):
+        return
+    if not any(os.path.isdir(os.path.join(root, d)) for d in ("stories", "bugs", "epics")):
+        return
+    names = ", ".join("/" + cmds[c]["name"] for _, ids in STAGES for c in ids if c in cmds)
+    context = (f"The user was just shown the PO kit guide (session {source}); do not repeat it unless asked. "
+               f"The kit's commands are installed in '{lang}' and only these exist: {names}. Whenever you propose "
+               "an action one of them covers, give the exact command to type with its arguments filled in.")
+    print(json.dumps({"systemMessage": short_guide(root, lang, cmds),
+                      "hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": context}},
+                     ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception:
+        pass
