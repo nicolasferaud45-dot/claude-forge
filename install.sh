@@ -137,7 +137,7 @@ if [ "$PO" = 1 ]; then
   # Every mention of a command in the installed kit uses the same language.
   for f in "$DEST/skills/neos-story/SKILL.md" "$DEST/skills/neos-epic/SKILL.md" "$DEST/commands/neos-story.md" \
            "$DEST/commands/neos-epic.md" "$DEST/skills/forge/SKILL.md" "$DEST/commands/forge.md" \
-           "$DEST/agents/neos-delivery-check.md" "$DEST/hooks/session-guard.sh"; do
+           "$DEST"/agents/neos-*.md "$DEST/hooks/session-guard.sh"; do
     [ -f "$f" ] && localize "$f"
   done
   if [ -z "$PROJECT" ]; then

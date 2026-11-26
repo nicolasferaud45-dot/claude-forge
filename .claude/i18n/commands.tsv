@@ -9,7 +9,7 @@ fr	tech-story	story-technique	<titre ou clé Jira>	Story technique légère, éc
 fr	new-bug	nouveau-bug	<description courte ou clé Jira>	Ticket de bug NEOS : scénario, actuel vs attendu, impact, depuis quand, causes probables, pistes non contraignantes
 fr	new-epic	nouvel-epic	<titre, ex. "Migrer NEOS de Java 8 à 21"> [clé Jira]	Lancer un epic technique : première passe d'impact sur le code, AC de résultat, questions pour le développeur
 fr	dev-question	question-dev	<KEY> <la question du développeur, collée>	Consigner la question d'un développeur sur un epic ou une story et préparer ta réponse
-fr	ux-review	revue-ux	[KEY] (par défaut : la story de la branche courante)	Revue UX d'une story (et de sa maquette) contre le playbook UX NEOS, avant Ready
+fr	story-review	revue-story	[KEY] (par défaut : la story de la branche courante)	Avocat du diable avant Ready : scope NEOS, cohérence avec les décisions et les autres stories, contradictions, ergonomie (playbook UX), par un agent indépendant
 fr	measure-story	mesure-story	<KEY>	Mesurer une story ou un epic : mesures automatiques + notes d'un juge indépendant, dans metrics.csv
 fr	check-delivery	verifier-livraison	<KEY> <branche, commit ou merge request>	Vérifier une livraison contre ses AC et obtenir un plan de recette proportionné au risque, avec un indice de confiance
 fr	story-outcome	resultat-story	<KEY> [colle le rapport forge ou tes notes de recette]	Enregistrer les résultats réels d'une story (rapport forge, recette, impacts trouvés par le dev) dans metrics.csv
@@ -22,7 +22,7 @@ es	tech-story	historia-tecnica	<título o clave Jira>	Historia técnica ligera, 
 es	new-bug	nuevo-bug	<descripción corta o clave Jira>	Ticket de bug NEOS: escenario, actual vs esperado, impacto, desde cuándo, causas probables, pistas no vinculantes
 es	new-epic	nueva-epica	<título, p. ej. "Migrar NEOS de Java 8 a 21"> [clave Jira]	Iniciar una épica técnica: primer análisis de impacto en el código, AC de resultado, preguntas para el desarrollador
 es	dev-question	pregunta-dev	<KEY> <la pregunta del desarrollador, pegada>	Registrar la pregunta de un desarrollador sobre una épica o historia y preparar tu respuesta
-es	ux-review	revision-ux	[KEY] (por defecto: la historia de la rama actual)	Revisión UX de una historia (y su maqueta) contra el playbook UX de NEOS, antes de Ready
+es	story-review	revision-historia	[KEY] (por defecto: la historia de la rama actual)	Abogado del diablo antes de Ready: alcance de NEOS, coherencia con decisiones y otras historias, contradicciones, ergonomía (playbook UX), por un agente independiente
 es	measure-story	medir-historia	<KEY>	Medir una historia o épica: medidas automáticas + notas de un juez independiente, en metrics.csv
 es	check-delivery	verificar-entrega	<KEY> <rama, commit o merge request>	Verificar una entrega contra sus AC y obtener un plan de pruebas de aceptación según el riesgo, con un nivel de confianza
 es	story-outcome	resultado-historia	<KEY> [pega el informe de forge o tus notas de pruebas]	Registrar los resultados reales de una historia (informe forge, pruebas, impactos que encontró el desarrollador) en metrics.csv

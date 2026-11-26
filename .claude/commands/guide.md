@@ -1,6 +1,5 @@
 ---
 description: PO kit guide - your stories in progress and the commands to type, by step
-model: sonnet
 allowed-tools: Bash(python3 -I:*)
 ---
 
