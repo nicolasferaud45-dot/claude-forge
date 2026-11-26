@@ -3,7 +3,8 @@ description: Devil's advocate review of a story, bug or epic before Ready - NEOS
 argument-hint: [KEY] (default: the story on the current branch)
 ---
 
-Review $ARGUMENTS as a devil's advocate would, before Ready. Change nothing until I approve.
+Review $ARGUMENTS as a devil's advocate would, before Ready. Before my approval, write only two things: the
+new **Qn** under Open questions and the review line in `notes.md`. Every fix to the content waits for my answer.
 
 1. Find the ticket folder (`stories/`, `bugs/` or `epics/`; default: the story of the current branch).
    Do not read the story, the playbook or the other tickets yourself: the agent does, in its own context.
