@@ -34,7 +34,7 @@ Code search stays on Opus (the PO kept recall over cost) but each skill caps par
 
 ## Session guard
 
-[[.claude/hooks/session-guard.sh]] runs on every prompt, reads the context size from the transcript's last usage record and, past `FORGE_SESSION_GUARD_TOKENS` (default 100000), has Claude propose `notes.md`, commit, `/clear` and `/reprendre`.
+[[.claude/hooks/session-guard.sh]] runs on every prompt, reads the context size from the transcript's last usage record and, past `FORGE_SESSION_GUARD_TOKENS` (default 100000), has Claude propose `notes.md`, commit, `/clear` and `/resume-story`.
 
 It warns once per level, then again every further half threshold, keyed on the session id, so it costs nothing below the threshold and never blocks. Context size is input plus cache-read plus cache-creation tokens of the last main-thread assistant message; sidechain (subagent) records are ignored.
 

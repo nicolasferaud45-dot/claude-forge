@@ -17,4 +17,4 @@ Check the delivery of $ARGUMENTS against its acceptance criteria and plan the re
    path and the verdict path if any. Save its answer as the folder's `verification.md`.
 6. Tell me in ≤ 8 lines: the confidence and why, ACs not met or untested (as **Q1**, **Q2**… when I must
    decide), the must-test list, the regression areas by depth. Propose to record outcomes after recette
-   with `/resultat-story`.
+   with `/story-outcome`.

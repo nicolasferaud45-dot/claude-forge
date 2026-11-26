@@ -33,3 +33,9 @@ A project install writes `.claude/settings.json` with Read deny rules for build 
 With `--po` and an existing file it adds, never removes, the `source/` deny rules, the measures hook (on save and at SessionStart, for `INDEX.md`) and the session guard (see [[tokens#Session guard]]) through a small JSON merge, because PO projects installed earlier would otherwise never get them.
 
 The deny rules make [[tokens#Quiet output]] enforced rather than advisory, and also keep secrets out of agent context. A global install writes no settings.
+
+## Command language
+
+`--lang fr|en|es` picks the language of the PO commands. Without it the installer reuses `.claude/forge/lang` from the previous install, asks when run in a terminal, and defaults to French.
+
+The installer also writes `.claude/forge/commands.tsv`, the installed names that the guide (see [[po-kit#Languages and guide]]) reads. When the language changes, it removes the other languages' commands, but only files the kit wrote: those with a `forge-po-command` marker, or version 9 commands recognised by their content. A user's own command with the same name is left alone.

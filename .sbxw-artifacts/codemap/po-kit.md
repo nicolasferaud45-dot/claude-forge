@@ -44,7 +44,7 @@ It exists so the developer's agent does not redo the product owner's exploration
 
 ## UX review
 
-`/revue-ux` reviews a story and its mockup against the NEOS UX playbook before Ready, because the PO usually has no UX designer.
+`/ux-review` reviews a story and its mockup against the NEOS UX playbook before Ready, because the PO usually has no UX designer.
 
 The same playbook reaches the developer side: `install.sh --neos` installs only the playbook (not the PO skills, whose descriptions would load into every developer session), the orchestrator copies it into the run, and `forge-ux` applies it ahead of generic design guidance, so the code is reviewed against the rules the story was written with.
 
@@ -52,7 +52,7 @@ The same playbook reaches the developer side: `install.sh --neos` installs only 
 
 For a technical project the PO frames and the developer decides: `neos-epic` writes an epic with outcome acceptance criteria, the PO's non-binding directions and questions.
 
-The PO wanted to initiate projects such as a Java 8 to 21 migration without challenging technical choices. The session's value is a first impact pass on the read-only code, family by family (exchange formats, dates and locales, connections, performance, runtime, dependencies, tests, operations), so the developer misses nothing; each family that applies becomes an Impact map row and an outcome AC. A no-decision rule makes any way of doing it either a labelled PO direction or a question for the developer. The epic folder then serves as the PO's point of answer: `/question-dev` logs each developer question in `questions.md`, classifies it as PO decision, fact or developer decision, and drafts an answer the PO approves.
+The PO wanted to initiate projects such as a Java 8 to 21 migration without challenging technical choices. The session's value is a first impact pass on the read-only code, family by family (exchange formats, dates and locales, connections, performance, runtime, dependencies, tests, operations), so the developer misses nothing; each family that applies becomes an Impact map row and an outcome AC. A no-decision rule makes any way of doing it either a labelled PO direction or a question for the developer. The epic folder then serves as the PO's point of answer: `/dev-question` logs each developer question in `questions.md`, classifies it as PO decision, fact or developer decision, and drafts an answer the PO approves.
 
 ## PO expertise and directions
 
@@ -70,13 +70,13 @@ The PO asked for this after seeing rules such as an automatic `LIMIT` on queries
 
 PO deliverables are measured on three levels — automatic, an independent judge, and real outcomes — and the measures inform without ever blocking.
 
-The PO asked how to measure the quality of a story or a query. [[.claude/skills/neos-story/scripts/story_metrics.py]] computes the deterministic measures (length, ACs, solution-shaped ACs, Impact map coverage, paths that exist at the `Code read at` commit, commits since, cross-checked hypotheses, corrections logged in `notes.md`, developer questions, ACs changed since the Ready snapshot) and upserts them into the project's `metrics.csv`. A PostToolUse hook, [[.claude/hooks/story-metrics.sh]], runs it whenever a story or analysis is saved and tells Claude only what needs attention, so the automatic layer costs no tokens. `/mesure-story` forks a separate Opus agent that never saw the writing conversation to score testability, comprehension, coverage, consistency and UX; `/fin-story` runs it at Ready and snapshots the ACs. `/resultat-story` records first-pass ACs, missed impacts and recette bugs from a missing AC, and `/bilan-mesures` checks monthly whether the judge's scores predict those outcomes. `scripts/check.sh` requires the kit's own examples to pass the measures and the hook to write the journal. `metrics.csv` is committed with git's union merge driver, set in the project's `.gitattributes`, so two story branches never conflict on it; the script folds duplicate rows a union merge can leave.
+The PO asked how to measure the quality of a story or a query. [[.claude/skills/neos-story/scripts/story_metrics.py]] computes the deterministic measures (length, ACs, solution-shaped ACs, Impact map coverage, paths that exist at the `Code read at` commit, commits since, cross-checked hypotheses, corrections logged in `notes.md`, developer questions, ACs changed since the Ready snapshot) and upserts them into the project's `metrics.csv`. A PostToolUse hook, [[.claude/hooks/story-metrics.sh]], runs it whenever a story or analysis is saved and tells Claude only what needs attention, so the automatic layer costs no tokens. `/measure-story` forks a separate Opus agent that never saw the writing conversation to score testability, comprehension, coverage, consistency and UX; `/end-story` runs it at Ready and snapshots the ACs. `/story-outcome` records first-pass ACs, missed impacts and recette bugs from a missing AC, and `/metrics-review` checks monthly whether the judge's scores predict those outcomes. `scripts/check.sh` requires the kit's own examples to pass the measures and the hook to write the journal. `metrics.csv` is committed with git's union merge driver, set in the project's `.gitattributes`, so two story branches never conflict on it; the script folds duplicate rows a union merge can leave.
 
 ## Bugs
 
 A bug ticket follows the PO's own five sections plus three the playbook requires before development: environment and test data, impact, and since when.
 
-`/nouveau-bug` writes `bugs/<KEY>-<slug>/bug.md` from the neos-story bug template; the version range in *Since when* lets the code scout list the commits between a good and a bad release. The same measures script handles bugs, and on the developer side forge treats a bug file as a story input: the expected result and test cases become the ACs, and the probable-causes table seeds the scout like an Impact map.
+`/new-bug` writes `bugs/<KEY>-<slug>/bug.md` from the neos-story bug template; the version range in *Since when* lets the code scout list the commits between a good and a bad release. The same measures script handles bugs, and on the developer side forge treats a bug file as a story input: the expected result and test cases become the ACs, and the probable-causes table seeds the scout like an Impact map.
 
 ## Question numbering
 
@@ -86,12 +86,28 @@ The PO found replies mixing a numbered list with Q-labels inside it, then answer
 
 ## Light technical story
 
-`/technical-story` is the fast path for technical work the PO hands over whole: need, requirements and outcome ACs in about 40 lines; the developer owns the analysis, design and code.
+`/tech-story` is the fast path for technical work the PO hands over whole: need, requirements and outcome ACs in about 40 lines; the developer owns the analysis, design and code.
 
 The PO asked for it because the full story and the epic both make the PO do a first impact pass. Here the template has no Impact map, no `analysis.md` and no PO directions, and the command does no code search unless asked. Industry practice for technical and enabler stories says the same: state the need with its value, write ACs as pass/fail outcomes, never as a solution, and when no AC can be pass/fail, make it a timeboxed spike. It lives in `stories/` and uses the story kind, so measures, `INDEX.md` and `/forge <story.md>` work unchanged; `scripts/check.sh` caps the template at 45 lines.
 
 ## Delivery check
 
-`/verifier-livraison` checks a delivered branch against the story's ACs and plans the recette by risk, so the PO spends test time where the change is risky, whether or not the developer used `/forge`.
+`/check-delivery` checks a delivered branch against the story's ACs and plans the recette by risk, so the PO spends test time where the change is risky, whether or not the developer used `/forge`.
 
-Risk is computed, not judged: [[.claude/skills/forge/change_risk.py#assess]] scores each changed file from git and the code (size, fan-in, past fixes, churn, migration, security, interface, config, tests touched, and changed-line coverage when a JaCoCo report already exists; it never builds) into low, medium or high with the reasons. The thresholds are defaults to calibrate: `/resultat-story` notes the risk level of the area each recette bug came from. `neos-delivery-check`, an Opus agent that saw no development, maps each AC to the code and a proving test and writes `verification.md`: confidence, per-AC recette (must test or spot check, never skip) and regression by journey with a depth. It reuses the forge judge's *Recette plan* when the developer attaches `verdict.md`; `scripts/check.sh` keeps both formats identical.
+Risk is computed, not judged: [[.claude/skills/forge/change_risk.py#assess]] scores each changed file from git and the code (size, fan-in, past fixes, churn, migration, security, interface, config, tests touched, and changed-line coverage when a JaCoCo report already exists; it never builds) into low, medium or high with the reasons. The thresholds are defaults to calibrate: `/story-outcome` notes the risk level of the area each recette bug came from. `neos-delivery-check`, an Opus agent that saw no development, maps each AC to the code and a proving test and writes `verification.md`: confidence, per-AC recette (must test or spot check, never skip) and regression by journey with a depth. It reuses the forge judge's *Recette plan* when the developer attaches `verdict.md`; `scripts/check.sh` keeps both formats identical.
+
+## Languages and guide
+
+The PO commands exist in French, English and Spanish, but a workspace installs one language only, so the `/` menu stays short and every proposal names a command that exists.
+
+The English command files in `.claude/commands/` are the source; `.claude/i18n/commands.tsv` gives each one a French and a Spanish name, hint and description. `install.sh --lang` (see [[install#Command language]]) writes the localized files and rewrites every `/<id>` mention in the installed kit. Command bodies stay English: they are instructions for Claude, who chats in the user's language. Names avoid Claude Code built-ins, which is why English has `/resume-story`, not `/resume`. Version 9 mixed both languages (`/technical-story` among French names); it is now `/story-technique` in French.
+
+The PO is new to Claude Code and got lost after `/clear`. `.claude/hooks/po-guide.py`, run by the story-metrics SessionStart hook after `INDEX.md` is rebuilt, shows the user (as a `systemMessage`) the stories, bugs and epics not `Done` with the exact resume command for each, and the start commands. It runs on startup, `/clear` and resume, never on compaction. It also tells Claude which command names exist. `/guide` prints the full guide by step. The project `CLAUDE.md` must name, for each command, the signal on which Claude proposes it, with its arguments filled in. `scripts/check.sh` fails if one is missing, if a language has no name for a command, or if a French install leaks an English name.
+
+## Technical story or epic
+
+Size separates them: one deliverable in one area, about eight ACs or fewer, is a light technical story; several deliveries, areas or repositories, or a migration, is an epic with the PO's impact pass.
+
+Both leave the solution to the developer.
+
+The PO noticed that the two were told apart only by whether the PO reads the code, so a whole project could end up as a 40-line story. Both skills and the project `CLAUDE.md` now carry the same size rule, and Claude proposes the switch once in either direction.

@@ -1,6 +1,6 @@
 ---
 name: neos-delivery-check
-description: Independent read-only check of a delivered ticket for the product owner - verifies each acceptance criterion against the delivered code and its tests, and turns the change risk report into a recette plan sized by risk (what to test, what regression to run, what can be skipped) with a confidence level. Use from /verifier-livraison; never edits, builds or runs the application.
+description: Independent read-only check of a delivered ticket for the product owner - verifies each acceptance criterion against the delivered code and its tests, and turns the change risk report into a recette plan sized by risk (what to test, what regression to run, what can be skipped) with a confidence level. Use from /check-delivery; never edits, builds or runs the application.
 tools: Read, Grep, Glob, Bash
 disallowedTools: Edit, Write, NotebookEdit
 model: opus

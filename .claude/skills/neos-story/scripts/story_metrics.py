@@ -22,9 +22,9 @@ COLUMNS = [
     "solution_shaped_acs", "impact_rows", "not_checked", "acs_without_row", "paths_unresolved",
     "stale_commits", "hypotheses", "hypotheses_crosschecked", "corrections_po_right",
     "corrections_claude_right", "dev_questions", "ac_changed_after_ready", "bug_missing",
-    # judge (1-5), written by /mesure-story
+    # judge (1-5), written by /measure-story
     "score_testability", "score_comprehension", "score_coverage", "score_consistency", "score_ux",
-    # real outcomes, written by /resultat-story
+    # real outcomes, written by /story-outcome
     "ac_first_pass", "impacts_missed", "recette_bugs_missing_ac", "notes",
 ]
 AUTO = set(COLUMNS[4:24])

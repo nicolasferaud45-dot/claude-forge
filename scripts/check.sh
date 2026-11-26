@@ -41,9 +41,26 @@ for s in .claude/skills/*/SKILL.md; do
 done | tee /tmp/forge-check-links.$$ ; [ -s /tmp/forge-check-links.$$ ] && FAIL=1; rm -f /tmp/forge-check-links.$$
 ok "skill references resolve"
 
-# 5. Commands named in docs exist, and every command is documented in the README.
-for c in .claude/commands/*.md; do n=$(basename "$c" .md); grep -q "/$n" README.md || fail "README does not mention /$n"; done
-ok "commands documented"
+# 5. Commands: a French and a Spanish name each, no clash, documented in all three languages, and proposed
+#    by the PO CLAUDE.md (the user gets the command to type when the action fits), and grouped in the guide.
+I18N=.claude/i18n/commands.tsv; ids=$(ls .claude/commands/ | sed 's/\.md$//')
+BUILTIN=" help clear resume review init config model compact cost memory status agents bug doctor login logout permissions hooks mcp plugin context export exit "
+for n in $ids; do
+  grep -q "/$n" README.md || fail "README does not mention /$n"
+  grep -q "/$n" templates/po-project/CLAUDE.md || fail "PO CLAUDE.md never proposes /$n"
+  grep -q "\"$n\"" .claude/hooks/po-guide.py || fail "po-guide.py: /$n in no guide stage"
+  for l in fr es; do
+    name=$(awk -F'\t' -v l=$l -v i="$n" '$1==l && $2==i {print $3}' "$I18N")
+    [ -n "$name" ] || { fail "$I18N: no $l name for /$n"; continue; }
+    grep -q "/$name" README.md || fail "README does not mention /$name ($l for /$n)"
+  done
+done
+grep -v '^#' "$I18N" | awk -F'\t' 'NF!=5 {print "FAIL  " FILENAME ": not 5 tab-separated columns: " $0}' FILENAME="$I18N" | grep . && FAIL=1
+for n in $(grep -v '^#' "$I18N" | cut -f2 | sort -u); do echo " $ids " | tr '\n' ' ' | grep -q " $n " || fail "$I18N: /$n has no command file"; done
+for l in fr es; do [ -z "$(grep "^$l	" "$I18N" | cut -f3 | sort | uniq -d)" ] || fail "$I18N: duplicate $l name"; done
+for n in $ids $(grep -v '^#' "$I18N" | cut -f3); do case "$BUILTIN" in *" $n "*) fail "/$n clashes with a Claude Code built-in";; esac; done
+for n in $(grep -v '^#' "$I18N" | awk -F'\t' '$2!=$3 {print $3}'); do echo " $ids " | tr '\n' ' ' | grep -q " $n " && fail "/$n is both a localized name and another command's id (rename chain)"; done
+ok "commands: fr/es names, no clash, documented, proposed by CLAUDE.md, in the guide"
 
 # 6. Size budgets (every line here is paid on each use).
 lines() { wc -l < "$1" | tr -d ' '; }
@@ -96,7 +113,7 @@ mkdir -p "$T/po" "$T/neos" "$T/plain" "$T/home/.claude/skills"
 for f in CLAUDE.md CONTEXT.md .gitignore .claude/settings.json .claude/agents/neos-code-scout.md .claude/agents/neos-doc-scout.md \
          .claude/skills/neos-story/SKILL.md .claude/skills/neos-epic/SKILL.md .claude/commands/nouvel-epic.md \
          .claude/hooks/story-metrics.sh .claude/hooks/session-guard.sh .claude/commands/mesure-story.md \
-         .claude/commands/technical-story.md .claude/skills/neos-story/technical-story-template.md \
+         .claude/commands/story-technique.md .claude/commands/aide.md .claude/hooks/po-guide.py .claude/skills/neos-story/technical-story-template.md \
          .claude/commands/verifier-livraison.md .claude/agents/neos-delivery-check.md .claude/forge/change_risk.py; do
   [ -e "$T/po/$f" ] || fail "install --po: missing $f"; done
 python3 -m json.tool "$T/po/.claude/settings.json" >/dev/null 2>&1 || fail "install --po: settings.json is not valid JSON"
@@ -129,6 +146,26 @@ for c in neos-story neos-epic; do
     && fail "fallback: $c keeps relative paths"
 done
 ok "installer: --po, --neos, plain, read-only fallback"
+
+# 8b. One language per install: fr by default, nothing left in English, a switch removes the old language,
+#     the choice is kept on re-install, and the guide shows on startup / clear / resume, not on compact.
+[ "$(cat "$T/po/.claude/forge/lang" 2>/dev/null)" = fr ] || fail "install --po: default language is not fr"
+leak_re="/($(echo $ids | tr ' ' '|'))([^A-Za-z0-9_-]|\$)"
+grep -rnE --include="*.md" --include="*.sh" "$leak_re" "$T/po/CLAUDE.md" "$T/po/.claude/commands" "$T/po/.claude/skills" "$T/po/.claude/agents" "$T/po/.claude/hooks" \
+  | head -5 | grep . && fail "install --po (fr): English command names left (lines above)"
+for n in $ids; do [ -e "$T/po/.claude/commands/$n.md" ] && [ "$n" != "$(awk -F'\t' -v i="$n" '$1=="fr" && $2==i {print $3}' "$I18N")" ] \
+  && fail "install --po (fr): English /$n installed"; done
+mkdir -p "$T/lang"; ./install.sh --po --lang es "$T/lang" >/dev/null && ./install.sh --po --lang en "$T/lang" >/dev/null || fail "install --lang failed"
+[ -e "$T/lang/.claude/commands/retomar.md" ] && fail "--lang en after es: Spanish commands left in the / menu"
+[ -e "$T/lang/.claude/commands/resume-story.md" ] || fail "--lang en: /resume-story missing"
+./install.sh --po "$T/lang" </dev/null >/dev/null; [ "$(cat "$T/lang/.claude/forge/lang")" = en ] || fail "re-install without --lang lost the chosen language"
+mkdir -p "$T/lang/stories"
+for src in startup clear resume; do
+  printf '{"hook_event_name":"SessionStart","source":"%s"}' "$src" | CLAUDE_PROJECT_DIR="$T/lang" bash "$T/lang/.claude/hooks/story-metrics.sh" \
+    | grep -q '"systemMessage".*/new-story' || fail "guide not shown on $src"; done
+[ -z "$(printf '{"hook_event_name":"SessionStart","source":"compact"}' | CLAUDE_PROJECT_DIR="$T/lang" bash "$T/lang/.claude/hooks/story-metrics.sh")" ] \
+  || fail "guide shown on compact (it must not interrupt)"
+ok "languages: fr default, no English leak, switch cleans up, choice kept, guide on startup/clear/resume only"
 
 # 9. Story measures: script on the examples, and the hook end to end.
 M="$T/measures"; mkdir -p "$M/stories/NEOSAM-1-ui" "$M/stories/ARIA-555-tech" "$M/.claude/skills"

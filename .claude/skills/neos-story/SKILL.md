@@ -48,7 +48,7 @@ stories/<KEY>-<short-slug>/
   mockup.html       optional, self-contained (playbook §4)
   screenshots/      mockup-NN-<state>.png
   notes.md          working notes: progress, open questions, next step (never pasted to Jira)
-  questions.md      optional: developer questions and answers (/question-dev), template in neos-epic
+  questions.md      optional: developer questions and answers (/dev-question), template in neos-epic
 ```
 
 `<KEY>` is the Jira key (`NEOSAM-5216`). Without one, use the next free `US-NNN`.
@@ -158,11 +158,13 @@ either has none.
 
 ## Light technical story
 
-`/technical-story` writes a technical story fast from `technical-story-template.md`: need (quantified, with a
+`/tech-story` writes a technical story fast from `technical-story-template.md`: need (quantified, with a
 "so that"), requirements as testable constraints, outcome ACs, out of scope, open questions — about 40
 lines. The developer owns the analysis, design and code, so by default no code search, no Impact map, no
 `analysis.md` and no Proposed directions. An AC must be pass/fail and never name a tool, library or design;
-if no AC can be, propose a timeboxed spike. Use the full story above when the PO wants to frame impacts.
+if no AC can be, propose a timeboxed spike. **Technical work, by size:** one deliverable in one area, ≤ ~8 ACs →
+light technical story; several deliveries, areas or repos, or a migration or upgrade → epic (`/new-epic`), where the
+PO makes a first impact pass. A technical story that outgrows that → propose the epic once; the PO decides.
 
 ## Bugs
 
@@ -177,7 +179,7 @@ are the developer's contract.
 
 A hook refreshes the automatic measures in `metrics.csv` whenever `story.md` or `analysis.md` is saved
 (or `bug.md`) and reports only what needs attention: mention it in one line if relevant, never block on it.
-`/mesure-story` adds an independent judge's scores; `/resultat-story` records real outcomes.
+`/measure-story` adds an independent judge's scores; `/story-outcome` records real outcomes.
 
 ## Mockup (only when asked, or for a `ui-change` story when the user agrees)
 

@@ -24,6 +24,9 @@ EOF
 if [ "$event" = SessionStart ]; then
   [ -d "$root/stories" ] || [ -d "$root/bugs" ] || [ -d "$root/epics" ] || exit 0
   python3 -I "$script" --index --root "$root" >/dev/null 2>&1
+  # Then, on startup, /clear and resume, show the user a short guide in the installed language (po-guide.py).
+  guide="$(dirname "$0")/po-guide.py"
+  [ -f "$guide" ] && printf '%s' "$input" | CLAUDE_PROJECT_DIR="$root" python3 -I "$guide" --hook 2>/dev/null
   exit 0
 fi
 case "$file" in
