@@ -48,6 +48,7 @@ ok "commands documented"
 # 6. Size budgets (every line here is paid on each use).
 lines() { wc -l < "$1" | tr -d ' '; }
 [ "$(lines .claude/skills/neos-story/story-template.md)" -le 70 ] || fail "story template > 70 lines"
+[ "$(lines .claude/skills/neos-story/technical-story-template.md)" -le 45 ] || fail "technical story template > 45 lines (it must stay light)"
 for e in .claude/skills/neos-story/examples/*story*.md; do case "$e" in *analysis*) continue;; esac
   [ "$(lines "$e")" -le 120 ] || fail "$e > 120 lines (story hard limit)"; done
 [ "$(lines templates/po-project/CLAUDE.md)" -le 160 ] || fail "PO CLAUDE.md > 160 lines (loaded every session)"
@@ -91,7 +92,8 @@ mkdir -p "$T/po" "$T/neos" "$T/plain" "$T/home/.claude/skills"
 ./install.sh --po "$T/po" >/dev/null || fail "install --po failed"
 for f in CLAUDE.md CONTEXT.md .gitignore .claude/settings.json .claude/agents/neos-code-scout.md .claude/agents/neos-doc-scout.md \
          .claude/skills/neos-story/SKILL.md .claude/skills/neos-epic/SKILL.md .claude/commands/nouvel-epic.md \
-         .claude/hooks/story-metrics.sh .claude/hooks/session-guard.sh .claude/commands/mesure-story.md; do
+         .claude/hooks/story-metrics.sh .claude/hooks/session-guard.sh .claude/commands/mesure-story.md \
+         .claude/commands/technical-story.md .claude/skills/neos-story/technical-story-template.md; do
   [ -e "$T/po/$f" ] || fail "install --po: missing $f"; done
 python3 -m json.tool "$T/po/.claude/settings.json" >/dev/null 2>&1 || fail "install --po: settings.json is not valid JSON"
 grep -q 'Edit(./source/\*\*)' "$T/po/.claude/settings.json" || fail "install --po: source/ not read-only"

@@ -156,6 +156,14 @@ either has none.
 - **Shortening an existing story:** move, never delete — evidence goes to `analysis.md`, kept intact.
 - Before Ready, walk the Definition of Ready in the UX playbook and list what is missing.
 
+## Light technical story
+
+`/technical-story` writes a technical story fast from `technical-story-template.md`: need (quantified, with a
+"so that"), requirements as testable constraints, outcome ACs, out of scope, open questions — about 40
+lines. The developer owns the analysis, design and code, so by default no code search, no Impact map, no
+`analysis.md` and no Proposed directions. An AC must be pass/fail and never name a tool, library or design;
+if no AC can be, propose a timeboxed spike. Use the full story above when the PO wants to frame impacts.
+
 ## Bugs
 
 A bug is written from `bug-template.md` into `bugs/<KEY>-<slug>/bug.md` (example: `examples/bug-NEOSAM-9001.md`).
