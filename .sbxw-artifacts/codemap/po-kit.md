@@ -83,3 +83,9 @@ A bug ticket follows the PO's own five sections plus three the playbook requires
 Questions waiting for the PO are always `**Q1**`, `**Q2**`, never items of a numbered list, and keep their number for the whole story in chat, `story.md` and `notes.md`.
 
 The PO found replies mixing a numbered list with Q-labels inside it, then answered "4." and "Q2" in the same message. One scheme per kind of item fixes it: Q-numbers for questions, A, B, C for options, 1, 2, 3 for steps, bullets for everything else. The story template's Open questions use the same labels, and [[.claude/skills/neos-story/scripts/story_metrics.py#is_question]] counts them while ignoring placeholders. `scripts/check.sh` fails if the rule leaves either skill or the project `CLAUDE.md`.
+
+## Light technical story
+
+`/technical-story` is the fast path for technical work the PO hands over whole: need, requirements and outcome ACs in about 40 lines; the developer owns the analysis, design and code.
+
+The PO asked for it because the full story and the epic both make the PO do a first impact pass. Here the template has no Impact map, no `analysis.md` and no PO directions, and the command does no code search unless asked. Industry practice for technical and enabler stories says the same: state the need with its value, write ACs as pass/fail outcomes, never as a solution, and when no AC can be pass/fail, make it a timeboxed spike. It lives in `stories/` and uses the story kind, so measures, `INDEX.md` and `/forge <story.md>` work unchanged; `scripts/check.sh` caps the template at 45 lines.

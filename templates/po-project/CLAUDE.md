@@ -129,10 +129,10 @@ interrupts what they asked for.
 ## Commands
 
 - `/nouvelle-story <title or Jira key>` — create the story folder and its branch.
-- `/reprendre <KEY>` — reload a story and its dependencies.
-- `/fin-story` — end-of-story routine.
+- `/reprendre <KEY>` — reload a story and its dependencies. `/fin-story` — end-of-story routine.
 - `/nouvel-epic <title>` — frame a technical epic: impact pass, outcome ACs, your non-binding directions, questions for the developer.
 - `/question-dev <KEY> <question>` — log a developer's question and draft your answer.
+- `/technical-story <title or key>` — light technical story: need, requirements, outcome ACs; the developer does the analysis.
 - `/nouveau-bug <description>` — bug ticket: scenario, actual vs expected, impact, since when, probable causes, directions.
 - `/mesure-story <KEY>` — automatic measures + independent judge scores (also run at Ready by `/fin-story`).
 - `/resultat-story <KEY>` — record real outcomes: ACs met at first pass, missed impacts, recette bugs.

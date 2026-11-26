@@ -7,7 +7,7 @@
 #             /forge reads the attached story.md as is).
 # --po:       --neos + the product-owner kit: neos-story, neos-epic, neos-code-scout, neos-doc-scout,
 #             story-metrics hook (measures + INDEX.md), session-guard hook,
-#             /nouvelle-story /reprendre /fin-story /revue-ux /nouvel-epic /question-dev /nouveau-bug
+#             /nouvelle-story /technical-story /reprendre /fin-story /revue-ux /nouvel-epic /question-dev /nouveau-bug
 #             /mesure-story /resultat-story /bilan-mesures;
 #             on a project install, also CLAUDE.md, CONTEXT.md, the stories/ bugs/ epics/ layout, and a
 #             git-ignored source/ folder that Claude cannot edit (existing files are never overwritten).
@@ -86,7 +86,7 @@ fi
 if [ "$PO" = 1 ]; then
   cp "$SRC"/commands/nouvelle-story.md "$SRC"/commands/reprendre.md "$SRC"/commands/fin-story.md "$SRC"/commands/revue-ux.md "$SRC"/commands/nouvel-epic.md "$SRC"/commands/question-dev.md \
      "$SRC"/commands/mesure-story.md "$SRC"/commands/resultat-story.md "$SRC"/commands/bilan-mesures.md \
-     "$SRC"/commands/nouveau-bug.md "$DEST/commands/"
+     "$SRC"/commands/nouveau-bug.md "$SRC"/commands/technical-story.md "$DEST/commands/"
   if [ -z "$PROJECT" ]; then
     echo "po: global install — source/ read-only rules come with a project install (./install.sh --po <project>)"
     if command -v python3 >/dev/null; then
@@ -106,7 +106,7 @@ with open(p, "w", encoding="utf-8") as f:
 PY
     fi
   fi
-  echo "po: /nouvelle-story /reprendre /fin-story /revue-ux /nouvel-epic /question-dev /mesure-story /resultat-story /bilan-mesures /nouveau-bug -> $DEST/commands/"
+  echo "po: /nouvelle-story /reprendre /fin-story /revue-ux /nouvel-epic /question-dev /mesure-story /resultat-story /bilan-mesures /nouveau-bug /technical-story -> $DEST/commands/"
   if [ -n "$PROJECT" ]; then
     for f in CLAUDE.md CONTEXT.md; do
       if [ ! -e "$PROJECT/$f" ]; then
