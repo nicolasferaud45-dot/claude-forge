@@ -20,7 +20,7 @@ done
 ok "agents: model, effort, tools, context budget"
 
 # 2. Read-only agents cannot write.
-for a in forge-scout forge-reviewer forge-security forge-ux neos-code-scout neos-doc-scout neos-delivery-check; do
+for a in forge-scout forge-reviewer forge-security forge-ux neos-code-scout neos-doc-scout neos-delivery-check neos-story-critic; do
   key ".claude/agents/$a.md" tools | grep -qE '\b(Edit|Write)\b' && fail "$a: read-only agent has Edit/Write"
 done
 ok "read-only agents have no Edit/Write"
@@ -30,6 +30,10 @@ for f in .claude/skills/*/SKILL.md .claude/commands/*.md; do
   [ -n "$(key "$f" description)" ] || fail "$f: description missing"
   e=$(key "$f" effort); [ -z "$e" ] || case "$e" in low|medium|high|xhigh|max) ;; *) fail "$f: bad effort $e";; esac
   m=$(key "$f" model);  [ -z "$m" ] || case "$m" in haiku|sonnet|opus|fable|inherit) ;; *) fail "$f: bad model $m";; esac
+done
+for f in .claude/commands/*.md; do
+  [ -n "$(key "$f" model)" ] && [ "$(key "$f" context)" != fork ] \
+    && fail "$f: model override without context: fork (the prompt cache is per model: mid-session it re-reads the whole conversation uncached)"
 done
 ok "skills/commands frontmatter"
 
@@ -103,6 +107,10 @@ grep -q 'INDEX.md' templates/po-project/CLAUDE.md || fail "session start must re
 for f in .claude/agents/forge-judge.md .claude/agents/neos-delivery-check.md; do
   grep -q 'confidence: HIGH | MEDIUM | LOW' "$f" && grep -q '| AC | Verdict | Delivered in (file:line) | Proven by test | Recette |' "$f" \
     || fail "$f: recette plan format differs between the forge judge and the PO's delivery check"; done
+grep -q 'Future consideration' templates/po-project/CLAUDE.md && grep -q 'Future consideration' .claude/commands/end-story.md \
+  && grep -q 'Future consideration' .claude/skills/neos-story/SKILL.md || fail "set-aside items (Future consideration) must be recalled at end of story with their command"
+grep -q 'neos-story-critic' .claude/commands/story-review.md && grep -q '/story-review' templates/po-project/CLAUDE.md \
+  || fail "the devil's advocate review must run in the independent neos-story-critic agent and be proposed before Ready"
 ok "invariants"
 
 # 8. Installer: syntax + the four modes in throwaway dirs.
@@ -165,6 +173,12 @@ for src in startup clear resume; do
     | grep -q '"systemMessage".*/new-story' || fail "guide not shown on $src"; done
 [ -z "$(printf '{"hook_event_name":"SessionStart","source":"compact"}' | CLAUDE_PROJECT_DIR="$T/lang" bash "$T/lang/.claude/hooks/story-metrics.sh")" ] \
   || fail "guide shown on compact (it must not interrupt)"
+mkdir -p "$T/lang/stories/US-001-a"; printf '# US-001 — A\n' > "$T/lang/stories/US-001-a/story.md"
+printf '## Future consideration\n\n- [ ] Bulk edit (story): asked\n- [x] Done one (bug) → BUG-001\n' > "$T/lang/stories/US-001-a/notes.md"
+out=$(printf '{"hook_event_name":"SessionStart","source":"clear"}' | CLAUDE_PROJECT_DIR="$T/lang" bash "$T/lang/.claude/hooks/story-metrics.sh")
+printf '%s' "$out" | grep -q '/new-story \\"Bulk edit\\"' || fail "guide does not recall a set-aside item with its command"
+printf '%s' "$out" | grep -q 'Done one' && fail "guide recalls a set-aside item already started"
+printf '%s' "$out" | grep -q 'Not Done: US-001' || fail "guide does not give Claude the not-Done list (it would read INDEX.md instead)"
 ok "languages: fr default, no English leak, switch cleans up, choice kept, guide on startup/clear/resume only"
 
 # 9. Story measures: script on the examples, and the hook end to end.

@@ -9,20 +9,20 @@ import json, os, re, sys
 
 STAGES = [("start", ["new-story", "tech-story", "new-bug", "new-epic"]),
           ("resume", ["resume-story", "guide"]),
-          ("write", ["ux-review", "dev-question", "measure-story", "end-story"]),
+          ("write", ["story-review", "dev-question", "measure-story", "end-story"]),
           ("delivered", ["check-delivery", "story-outcome"]),
           ("monthly", ["metrics-review"])]
 
 TEXT = {
-    "en": {"title": "PO kit — where to pick up", "progress": "In progress:", "none": "Nothing in progress.",
+    "en": {"title": "PO kit — where to pick up", "parked": "Set aside (to start separately):", "progress": "In progress:", "none": "Nothing in progress.",
            "more": "{n} more: {cmd}", "all": "All commands: {cmd}", "start": "Start something new", "sep": ": ",
            "resume": "Pick up and find your way", "write": "While writing", "delivered": "After the developer delivers",
            "monthly": "Once a month", "tip": "Tip: one session per story — /clear, then the resume command above."},
-    "fr": {"title": "Kit PO — par où reprendre", "progress": "En cours :", "none": "Rien en cours.",
+    "fr": {"title": "Kit PO — par où reprendre", "parked": "Laissé de côté (à lancer séparément) :", "progress": "En cours :", "none": "Rien en cours.",
            "more": "{n} de plus : {cmd}", "all": "Toutes les commandes : {cmd}", "start": "Commencer quelque chose", "sep": " : ",
            "resume": "Reprendre et s'y retrouver", "write": "Pendant l'écriture", "delivered": "Après la livraison du développeur",
            "monthly": "Une fois par mois", "tip": "Astuce : une session par story — /clear, puis la commande de reprise ci-dessus."},
-    "es": {"title": "Kit PO — por dónde retomar", "progress": "En curso:", "none": "Nada en curso.",
+    "es": {"title": "Kit PO — por dónde retomar", "parked": "Dejado de lado (para empezar aparte):", "progress": "En curso:", "none": "Nada en curso.",
            "more": "{n} más: {cmd}", "all": "Todos los comandos: {cmd}", "start": "Empezar algo nuevo", "sep": ": ",
            "resume": "Retomar y orientarse", "write": "Mientras escribes", "delivered": "Después de la entrega del desarrollador",
            "monthly": "Una vez al mes", "tip": "Consejo: una sesión por historia — /clear y luego el comando para retomar."},
@@ -75,6 +75,38 @@ def in_progress(root):
     return sorted(items, key=lambda i: i[2].lower().startswith("ready"))
 
 
+KIND_CMD = {"story": "new-story", "tech-story": "tech-story", "bug": "new-bug", "epic": "new-epic"}
+
+
+def parked(root):
+    """(title, kind, from_key) for every unchecked item under '## Future consideration' in a notes.md."""
+    out = []
+    for folder in ("stories", "bugs", "epics"):
+        base = os.path.join(root, folder)
+        for d in sorted(os.listdir(base)) if os.path.isdir(base) else []:
+            inside = False
+            for line in (read(os.path.join(base, d, "notes.md")) or "").splitlines():
+                if line.startswith("#"):
+                    inside = line.lstrip("# ").lower().startswith("future consideration")
+                    continue
+                m = re.match(r"^\s*[-*] \[ \] (.+?)\s*\((story|tech-story|bug|epic)\)", line) if inside else None
+                if m:
+                    key = (re.match(r"^([A-Za-z][A-Za-z0-9]*-\d+)", d) or re.match(r"(.*)", d)).group(1)
+                    out.append((m.group(1).strip(), m.group(2), key))
+    return out
+
+
+def parked_lines(items, cmds, limit, t):
+    if not items:
+        return []
+    out = [t["parked"]]
+    for title, kind, key in items[:limit]:
+        out.append(f'  {cmd(cmds, KIND_CMD[kind], chr(34) + clip(title, 50) + chr(34))}   ({key})')
+    if len(items) > limit:
+        out.append("  " + t["more"].format(n=len(items) - limit, cmd=cmd(cmds, "guide", "")))
+    return out
+
+
 def cmd(cmds, cid, arg=None):
     """/name, then arg if given, else the argument hint; arg="" means the bare name."""
     c = cmds.get(cid, {"name": cid, "hint": ""})
@@ -102,7 +134,7 @@ def progress_lines(items, cmds, limit, t):
 def short_guide(root, lang, cmds):
     t = TEXT[lang]
     starts = " · ".join(cmd(cmds, c, "") for c in STAGES[0][1])
-    return "\n".join([t["title"], *progress_lines(in_progress(root), cmds, 3, t),
+    return "\n".join([t["title"], *progress_lines(in_progress(root), cmds, 3, t), *parked_lines(parked(root), cmds, 3, t),
                       t["start"] + t["sep"] + starts,
                       t["all"].format(cmd=cmd(cmds, "guide", ""))])
 
@@ -110,6 +142,8 @@ def short_guide(root, lang, cmds):
 def full_guide(root, lang, cmds):
     t = TEXT[lang]
     out = [t["title"], "", *progress_lines(in_progress(root), cmds, 10, t)]
+    if parked(root):
+        out += ["", *parked_lines(parked(root), cmds, 10, t)]
     for stage, ids in STAGES:
         out += ["", t[stage]]
         out += [f"  {cmd(cmds, c)} — {cmds[c]['desc']}" for c in ids if c in cmds]
@@ -131,7 +165,11 @@ def main():
     if not any(os.path.isdir(os.path.join(root, d)) for d in ("stories", "bugs", "epics")):
         return
     names = ", ".join("/" + cmds[c]["name"] for _, ids in STAGES for c in ids if c in cmds)
+    work = "; ".join(f"{k} {s}" + (f" (next: {clip(n, 60)})" if n else "") for k, _, s, n in in_progress(root)[:10])
+    later = "; ".join(f"{clip(ti, 50)} ({ki}, from {k})" for ti, ki, k in parked(root)[:10])
     context = (f"The user was just shown the PO kit guide (session {source}); do not repeat it unless asked. "
+               f"Not Done: {work or 'none'}. Set aside for later: {later or 'none'}. Use these instead of reading INDEX.md; "
+               "read it only for a Done item. "
                f"The kit's commands are installed in '{lang}' and only these exist: {names}. Whenever you propose "
                "an action one of them covers, give the exact command to type with its arguments filled in.")
     print(json.dumps({"systemMessage": short_guide(root, lang, cmds),

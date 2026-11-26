@@ -43,3 +43,6 @@ here is applied by `install.sh` to real projects, so it is held to these rules *
   Bash writes: read-only agents that keep Bash (scouts, reviewers) are read-only **by prompt**; the hard
   guarantee for `source/` is a read-only repository token.
 - Opus 5.5 at `medium` matches Opus 5 at `high`; 5.5 models default to `medium`.
+- The prompt cache is per model (claude-api skill, Nov 2026): Opus 5.5 cache reads $0.20/MTok vs $4 input,
+  Sonnet 5.5 $2 input. A command `model:` override in the main session re-reads the whole conversation
+  uncached on the other model, so only `context: fork` commands set a model (`scripts/check.sh` enforces it).
