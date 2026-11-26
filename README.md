@@ -21,6 +21,7 @@ Pour écrire des stories NEOS avec Claude, en gardant un historique repris d'une
 | `/nouvel-epic <titre>` | Epic technique : première passe d'impact sur le code, AC de résultat, tes **pistes non contraignantes** (niveau data model / architecture), questions pour le dev. Le dev tranche et fait son découpage en stories. |
 | `/question-dev <KEY> <question>` | Consigne une question du dev dans `questions.md` et prépare ta réponse (à valider) |
 | `/technical-story <titre ou clé>` | Story technique **légère**, écrite vite (≈ 40 lignes) : besoin chiffré, exigences testables, AC de résultat, hors périmètre. Pas de recherche de code ni d'analyse : le développeur fait l'analyse, la conception et le code (par exemple avec `/forge`). |
+| `/verifier-livraison <KEY> <branche>` | Après le développement : vérifie le code livré contre chaque AC (code + test qui le prouve), et produit un **plan de recette proportionné au risque** dans `verification.md` : AC à tester, non-régression par parcours, ce qu'on peut sauter, avec un **indice de confiance** (élevé / moyen / faible) et ses raisons. Le risque vient d'un script déterministe (`change_risk.py`, gratuit en tokens) : taille du changement, nombre d'appelants, corrections passées, migrations, sécurité, interfaces, tests ajoutés, couverture JaCoCo des lignes modifiées si un rapport existe déjà. Réutilise le `verdict.md` de `/forge` quand le dev le joint. |
 | `/nouveau-bug <description>` | Ticket de bug : scénario (avec environnement et données de test), résultat actuel / attendu, impact, depuis quand, causes probables avec preuve et confiance, pistes non contraignantes, test cases |
 | `/revue-ux [KEY]` | Revue UX de la story et de la maquette contre le playbook NEOS, avant Ready |
 | `CLAUDE.md` (projet) | Règles de travail : Claude détecte une fin de story ou un changement de sujet et **propose** l'action (jamais de commit/push sans accord) |
@@ -63,7 +64,8 @@ Script : `.claude/skills/neos-story/scripts/story_metrics.py <dossier> [--csv me
 | forge-ux | UX, a11y WCAG, DX CLI/API — applique le playbook UX du projet (NEOS) en priorité, sinon frontend-design | Sonnet 5.5 | |
 | neos-doc-scout | tri en lecture seule d'un lot de documents (dossier, archive, export de fichiers `.md`) : une ligne par document (titre, résumé, pertinence) | Sonnet 5.5 (medium) | contexte séparé : un gros dossier ne remplit plus la session du PO ; trier n'exige pas Opus |
 | neos-code-scout | recherche de code en lecture seule pour l'analyse d'impact du PO (renvoie des lignes d'Impact map) | Opus 5.5 (medium story, high epic) | contexte séparé : la session du PO garde les conclusions, pas les fichiers ; Opus pour ne rater aucun impact indirect |
-| forge-judge | vérifie chaque AC, note, ship/rework, écrit les leçons | Fable 5.2 | dernier verrou, appelé 1-2 fois |
+| forge-judge | vérifie chaque AC, note, ship/rework, écrit les leçons, et un **plan de recette** (AC → test qui le prouve, non-régression par risque, confiance) à joindre au ticket | Fable 5.2 | dernier verrou, appelé 1-2 fois |
+| neos-delivery-check | côté PO : vérifie une livraison contre les AC et transforme le risque calculé en plan de recette | Opus 5.5 (high) | indépendant du dev ; une erreur ici coûte un bug en production |
 
 ## Boucles de rétroaction (toutes plafonnées)
 1. Design : architect ⇄ critic (≤ 2 tours) + validation humaine du plan

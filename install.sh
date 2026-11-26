@@ -8,7 +8,7 @@
 # --po:       --neos + the product-owner kit: neos-story, neos-epic, neos-code-scout, neos-doc-scout,
 #             story-metrics hook (measures + INDEX.md), session-guard hook,
 #             /nouvelle-story /technical-story /reprendre /fin-story /revue-ux /nouvel-epic /question-dev /nouveau-bug
-#             /mesure-story /resultat-story /bilan-mesures;
+#             /mesure-story /resultat-story /bilan-mesures /verifier-livraison, neos-delivery-check;
 #             on a project install, also CLAUDE.md, CONTEXT.md, the stories/ bugs/ epics/ layout, and a
 #             git-ignored source/ folder that Claude cannot edit (existing files are never overwritten).
 set -euo pipefail
@@ -36,6 +36,10 @@ fi
 
 # Skills: as a skill if skills/ is writable, else as a slash command (same /<name> usage).
 skills_writable() { mkdir -p "$DEST/skills/$1" 2>/dev/null && [ -w "$DEST/skills/$1" ]; }
+
+# Change risk script: run by the orchestrator before the judge, and by the PO's /verifier-livraison.
+mkdir -p "$DEST/forge" && cp "$SRC/skills/forge/change_risk.py" "$DEST/forge/change_risk.py"
+echo "change risk script -> $DEST/forge/change_risk.py (recette plan sized by risk)"
 
 if skills_writable forge; then
   cp "$SRC/skills/forge/SKILL.md" "$DEST/skills/forge/SKILL.md"
@@ -86,7 +90,7 @@ fi
 if [ "$PO" = 1 ]; then
   cp "$SRC"/commands/nouvelle-story.md "$SRC"/commands/reprendre.md "$SRC"/commands/fin-story.md "$SRC"/commands/revue-ux.md "$SRC"/commands/nouvel-epic.md "$SRC"/commands/question-dev.md \
      "$SRC"/commands/mesure-story.md "$SRC"/commands/resultat-story.md "$SRC"/commands/bilan-mesures.md \
-     "$SRC"/commands/nouveau-bug.md "$SRC"/commands/technical-story.md "$DEST/commands/"
+     "$SRC"/commands/nouveau-bug.md "$SRC"/commands/technical-story.md "$SRC"/commands/verifier-livraison.md "$DEST/commands/"
   if [ -z "$PROJECT" ]; then
     echo "po: global install — source/ read-only rules come with a project install (./install.sh --po <project>)"
     if command -v python3 >/dev/null; then
@@ -106,7 +110,7 @@ with open(p, "w", encoding="utf-8") as f:
 PY
     fi
   fi
-  echo "po: /nouvelle-story /reprendre /fin-story /revue-ux /nouvel-epic /question-dev /mesure-story /resultat-story /bilan-mesures /nouveau-bug /technical-story -> $DEST/commands/"
+  echo "po: /nouvelle-story /reprendre /fin-story /revue-ux /nouvel-epic /question-dev /mesure-story /resultat-story /bilan-mesures /nouveau-bug /technical-story /verifier-livraison -> $DEST/commands/"
   if [ -n "$PROJECT" ]; then
     for f in CLAUDE.md CONTEXT.md; do
       if [ ! -e "$PROJECT/$f" ]; then

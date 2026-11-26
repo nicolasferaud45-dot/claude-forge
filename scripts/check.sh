@@ -20,7 +20,7 @@ done
 ok "agents: model, effort, tools, context budget"
 
 # 2. Read-only agents cannot write.
-for a in forge-scout forge-reviewer forge-security forge-ux neos-code-scout neos-doc-scout; do
+for a in forge-scout forge-reviewer forge-security forge-ux neos-code-scout neos-doc-scout neos-delivery-check; do
   key ".claude/agents/$a.md" tools | grep -qE '\b(Edit|Write)\b' && fail "$a: read-only agent has Edit/Write"
 done
 ok "read-only agents have no Edit/Write"
@@ -83,6 +83,9 @@ grep -q '^## Token discipline' templates/po-project/CLAUDE.md || fail "PO CLAUDE
 grep -q 'neos-doc-scout' templates/po-project/CLAUDE.md && grep -q 'neos-doc-scout' .claude/skills/neos-story/SKILL.md \
   || fail "PO kit must hand batches of documents to neos-doc-scout"
 grep -q 'INDEX.md' templates/po-project/CLAUDE.md || fail "session start must read INDEX.md, not every story"
+for f in .claude/agents/forge-judge.md .claude/agents/neos-delivery-check.md; do
+  grep -q 'confidence: HIGH | MEDIUM | LOW' "$f" && grep -q '| AC | Verdict | Delivered in (file:line) | Proven by test | Recette |' "$f" \
+    || fail "$f: recette plan format differs between the forge judge and the PO's delivery check"; done
 ok "invariants"
 
 # 8. Installer: syntax + the four modes in throwaway dirs.
@@ -93,7 +96,8 @@ mkdir -p "$T/po" "$T/neos" "$T/plain" "$T/home/.claude/skills"
 for f in CLAUDE.md CONTEXT.md .gitignore .claude/settings.json .claude/agents/neos-code-scout.md .claude/agents/neos-doc-scout.md \
          .claude/skills/neos-story/SKILL.md .claude/skills/neos-epic/SKILL.md .claude/commands/nouvel-epic.md \
          .claude/hooks/story-metrics.sh .claude/hooks/session-guard.sh .claude/commands/mesure-story.md \
-         .claude/commands/technical-story.md .claude/skills/neos-story/technical-story-template.md; do
+         .claude/commands/technical-story.md .claude/skills/neos-story/technical-story-template.md \
+         .claude/commands/verifier-livraison.md .claude/agents/neos-delivery-check.md .claude/forge/change_risk.py; do
   [ -e "$T/po/$f" ] || fail "install --po: missing $f"; done
 python3 -m json.tool "$T/po/.claude/settings.json" >/dev/null 2>&1 || fail "install --po: settings.json is not valid JSON"
 grep -q 'Edit(./source/\*\*)' "$T/po/.claude/settings.json" || fail "install --po: source/ not read-only"
@@ -115,6 +119,7 @@ awk '/^## 0\. Setup/{s=1} /^## 1\. Scout/{exit} s&&/Story input/{f=1} END{exit !
 [ -e "$T/neos/.claude/skills/neos-story" ] && fail "install --neos must not install PO skills"
 ./install.sh "$T/plain" >/dev/null || fail "plain install failed"
 [ -e "$T/plain/.claude/skills/neos-story" ] && fail "plain install must not add NEOS skills"
+[ -e "$T/plain/.claude/forge/change_risk.py" ] || fail "plain install: forge change_risk.py missing (the judge's recette plan needs it)"
 chmod a-w "$T/home/.claude/skills"
 HOME="$T/home" ./install.sh --po >/dev/null || fail "read-only skills install failed"
 grep -q 'story-metrics.sh' "$T/home/.claude/settings.json" 2>/dev/null || fail "global --po: measures hook not registered"
@@ -153,7 +158,25 @@ out=$(printf '{"session_id":"chk%s","transcript_path":"%s"}' "$$" "$G/t.jsonl" |
 [ -z "$out" ] || fail "session-guard hook warned twice for the same level"
 ok "story measures: examples clean (stories and bug), hook writes metrics.csv; session-guard warns once"
 
-# 10. Code map.
+# 10. Change risk script: a risky file is rated high, forge snapshot mode works, the index is untouched.
+R="$T/risk"; mkdir -p "$R/src/main/java/a" "$R/target/site/jacoco"
+( cd "$R" && git init -q -b main && git config user.email c@c && git config user.name c
+  printf 'class BookingService {\n}\n' > src/main/java/a/BookingService.java
+  for i in 1 2 3 4 5; do echo "class U$i { BookingService s; }" > "src/main/java/a/U$i.java"; done
+  git add -A && git commit -qm init && echo '// x' >> src/main/java/a/BookingService.java && git commit -qam "fix: booking"
+  git checkout -q -b feature && printf 'class BookingService {\n int a;\n int b;\n}\n' > src/main/java/a/BookingService.java && git commit -qam feat )
+printf '<report><package name="a"><sourcefile name="BookingService.java"><line nr="2" mi="1" ci="0"/><line nr="3" mi="1" ci="0"/></sourcefile></package></report>' > "$R/target/site/jacoco/jacoco.xml"
+CR=.claude/skills/forge/change_risk.py
+python3 -I "$CR" --repo "$R" --base main --head feature | grep -q '^| high | src/main/java/a/BookingService.java' \
+  || fail "change_risk.py: a used, previously fixed, untested, uncovered file is not rated high"
+echo 'class N {}' > "$R/src/main/java/a/N.java"
+t1=$(cd "$R" && GIT_INDEX_FILE="$R/.git/forge-index" git add -A && GIT_INDEX_FILE="$R/.git/forge-index" git write-tree)
+python3 -I "$CR" --repo "$R" --base "$(git -C "$R" rev-parse 'HEAD^{tree}')" --head "$t1" --two-dot --history HEAD | grep -q 'N.java' \
+  || fail "change_risk.py: forge snapshot mode (tree ids) misses an uncommitted file"
+[ -z "$(git -C "$R" diff --cached --name-only)" ] || fail "change_risk.py touched the user's index"
+ok "change risk: high-risk file rated high, snapshot mode, read-only"
+
+# 11. Code map.
 if command -v node >/dev/null && [ -f /home/agent/.sbxw/codemap/check-codemap.mjs ]; then
   if node /home/agent/.sbxw/codemap/check-codemap.mjs >/tmp/forge-codemap.$$ 2>&1; then ok "code map"
   else grep -A3 '^Errors' /tmp/forge-codemap.$$; fail "code map"; fi

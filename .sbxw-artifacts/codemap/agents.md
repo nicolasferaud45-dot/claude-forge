@@ -24,7 +24,7 @@ Verdict is `fail` iff any blocker or major exists; the tester also uses `written
 
 The judge is the final gate and has seen none of the discussion: it grades artifacts and code only. It may run commands but does not edit production code.
 
-It verifies each AC itself, checks for unresolved blocker or major findings, and scores six dimensions out of 5. `ship` needs every AC met, green checks, no open blocker or major, and no score below 3. It reuses check logs when the git tree id is unchanged (see [[tokens#Snapshots]]).
+It verifies each AC itself, checks for unresolved blocker or major findings, and scores six dimensions out of 5. Its verdict ends with a *Recette plan* — AC to proving test, regression areas from the orchestrator's `logs/risk.md`, a confidence level — in the same format as the PO's [[po-kit#Delivery check]]. `ship` needs every AC met, green checks, no open blocker or major, and no score below 3. It reuses check logs when the git tree id is unchanged (see [[tokens#Snapshots]]).
 
 ## Lessons file
 

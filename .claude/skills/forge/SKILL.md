@@ -56,7 +56,7 @@ The orchestrator itself only routes work; the main session does not need Fable. 
    ```
    snap() { I="$(git rev-parse --git-dir)/forge-index"; GIT_INDEX_FILE="$I" git add -A && GIT_INDEX_FILE="$I" git write-tree; }
    ```
-   `snap > $RUN/tree-0.txt` now (includes any uncommitted state). Before each review iteration `i`: `snap > $RUN/tree-i.txt`, then write
+   `snap > $RUN/tree-0.txt` and `git rev-parse HEAD > $RUN/base-commit.txt` now (includes any uncommitted state). Before each review iteration `i`: `snap > $RUN/tree-i.txt`, then write
    - `$RUN/diff-i.patch` = `git diff $(cat tree-0.txt) $(cat tree-i.txt)` (full change, for iteration 1 and the judge)
    - `$RUN/delta-i.patch` = `git diff $(cat tree-<i-1>.txt) $(cat tree-i.txt)` (for re-reviews, i ≥ 2)
    Not a git repo: write the changed-file list to `$RUN/files.txt` instead.
@@ -163,7 +163,7 @@ Minor/nit findings never block; list them in the final report.
 
 ## 6. Judge gate (fable)
 
-Agent `forge-judge` (model per the Fable fallback rules) with `$RUN` and the diff scope. Before calling it, `snap` and run test/lint/typecheck/build yourself into `$RUN/logs/checks-<tree>.txt` (tree id in the name); the judge reuses those logs when the tree id matches instead of re-running them, and spends its effort on AC verification. It writes `verdict.md` and appends lessons to `.forge/lessons.md`.
+Agent `forge-judge` (model per the Fable fallback rules) with `$RUN` and the diff scope. Before calling it, `snap` and run test/lint/typecheck/build yourself into `$RUN/logs/checks-<tree>.txt` (tree id in the name); the judge reuses those logs when the tree id matches instead of re-running them, and spends its effort on AC verification. Also write the change risk, deterministic and free, with the first found of `.claude/forge/change_risk.py`, `~/.claude/forge/change_risk.py`, `.claude/skills/forge/change_risk.py`: `python3 -I <it> --base $(cat $RUN/tree-0.txt) --head <tree> --two-dot --history $(cat $RUN/base-commit.txt) > $RUN/logs/risk.md` (outside git: skip it). The judge turns it into the verdict's *Recette plan*. It writes `verdict.md` and appends lessons to `.forge/lessons.md`.
 
 - After the first judge call, copy `verdict.md` to `verdict-1.md` (a rework overwrites `verdict.md`).
 - `ship` → go to 7.
@@ -173,6 +173,7 @@ Agent `forge-judge` (model per the Fable fallback rules) with `$RUN` and the dif
 
 Lead with what now works and how to try it (a command or URL). Then, short:
 - judge score and AC table (met / not met) — with a story input, the story's `AC-n` first, under their original ids (and the `TCnn` they come from, for a bug), so the product owner can check them one by one
+- the *Recette plan* confidence and its must-test list; `verdict.md` is what the developer attaches to the ticket, so the PO's `/verifier-livraison` reuses it
 - **first verdict**: "x/y story ACs met at the first verdict" (from `verdict-1.md`) — the PO records it with `/resultat-story`
 - loop counts (critique rounds, test iterations, review iterations) — visible feedback on the pipeline itself
 - models and efforts actually used per role (from `models.txt`), Fable fallback included
