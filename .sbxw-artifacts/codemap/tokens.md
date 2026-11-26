@@ -43,3 +43,10 @@ It warns once per level, then again every further half threshold, keyed on the s
 Two things used to load many files into a PO session at once: a batch of documents handed over, and listing stories at session start by opening each one. Both now go through a table instead.
 
 A folder, archive or export is inventoried first (`find`, `wc -l`, first heading), then read by `neos-doc-scout` (`.claude/agents/neos-doc-scout.md`), which returns one row per document; the session opens in full only what matters. `INDEX.md`, built by [[.claude/skills/neos-story/scripts/story_metrics.py#write_index]] in the llms.txt style (one linked line per story, bug and epic with status, open questions, dependencies and next step), is what session start reads. The `story-metrics.sh` hook rebuilds it at SessionStart and after every save, rewriting only on change; it is git-ignored, so branches never conflict on it.
+
+## Model switch
+
+The prompt cache belongs to one model: a main-session command that sets `model:` re-reads the whole conversation uncached. Only `context: fork` commands set a model, enforced by `scripts/check.sh`.
+
+`/resume-story` and `/guide` used to run on Sonnet to save money. Mid-session on an 80k-token conversation that cost about $0.16 on Sonnet 5.5, against $0.016 for the cached read on Opus 5.5 (prices from the claude-api skill, November 2026). Effort overrides in skill frontmatter (`effort: high`) were kept. Whether they break the cache in Claude Code is unverified.
+

@@ -42,9 +42,13 @@ When code was read, `analysis.md` opens with an Impact map: one row per place to
 
 It exists so the developer's agent does not redo the product owner's exploration. The forge scout seeds its context pack from it, diffs the mapped files since the story's `Code read at` commit, explores only the gaps, and reports per row whether it still holds. The developer can still disagree; the map is a starting point, not an order.
 
-## UX review
+## Story review
 
-`/ux-review` reviews a story and its mockup against the NEOS UX playbook before Ready, because the PO usually has no UX designer.
+`/story-review` is the devil's advocate before Ready: an agent that did not write the ticket looks for what contradicts NEOS scope, decisions, other tickets, itself or the UX playbook.
+
+The agent is `neos-story-critic`. It also checks personas, the glossary and hidden cost.
+
+The PO asked for a check that a story does not contradict NEOS scope or its ergonomics. The previous `/story-review` covered UX only. It ran in the session that wrote the story, so it reviewed its own work, and it loaded the whole playbook into the conversation. `/measure-story` only scored consistency. The critic runs in its own context on Opus at high, gets paths only, cites a source for every finding and returns at most 10 rows. Its questions become the story's next **Qn**, and a finding the PO rejects is logged in `notes.md` so it is not raised again. `/end-story` proposes it when it has not run since the story last changed.
 
 The same playbook reaches the developer side: `install.sh --neos` installs only the playbook (not the PO skills, whose descriptions would load into every developer session), the orchestrator copies it into the run, and `forge-ux` applies it ahead of generic design guidance, so the code is reviewed against the rules the story was written with.
 
@@ -102,7 +106,13 @@ The PO commands exist in French, English and Spanish, but a workspace installs o
 
 The English command files in `.claude/commands/` are the source; `.claude/i18n/commands.tsv` gives each one a French and a Spanish name, hint and description. `install.sh --lang` (see [[install#Command language]]) writes the localized files and rewrites every `/<id>` mention in the installed kit. Command bodies stay English: they are instructions for Claude, who chats in the user's language. Names avoid Claude Code built-ins, which is why English has `/resume-story`, not `/resume`. Version 9 mixed both languages (`/technical-story` among French names); it is now `/story-technique` in French.
 
-The PO is new to Claude Code and got lost after `/clear`. `.claude/hooks/po-guide.py`, run by the story-metrics SessionStart hook after `INDEX.md` is rebuilt, shows the user (as a `systemMessage`) the stories, bugs and epics not `Done` with the exact resume command for each, and the start commands. It runs on startup, `/clear` and resume, never on compaction. It also tells Claude which command names exist. `/guide` prints the full guide by step. The project `CLAUDE.md` must name, for each command, the signal on which Claude proposes it, with its arguments filled in. `scripts/check.sh` fails if one is missing, if a language has no name for a command, or if a French install leaks an English name.
+The PO is new to Claude Code and got lost after `/clear`. `.claude/hooks/po-guide.py`, run by the story-metrics SessionStart hook after `INDEX.md` is rebuilt, shows the user (as a `systemMessage`) the stories, bugs and epics not `Done` with the exact resume command for each, and the start commands. It runs on startup, `/clear` and resume, never on compaction. It also gives Claude the command names, the not-Done list and the set-aside list, so a session no longer reads `INDEX.md` to start. `/guide` prints the full guide by step. The project `CLAUDE.md` must name, for each command, the signal on which Claude proposes it, with its arguments filled in. `scripts/check.sh` fails if one is missing, if a language has no name for a command, or if a French install leaks an English name.
+
+## Set-aside reminders
+
+Work found on the way that is out of the current story is set aside, not started. It is one line under `## Future consideration` in the story's `notes.md`, `- [ ] <title> (story|tech-story|bug|epic): <why>`, and the conversation stays on its topic.
+
+The PO wanted these recalled when the current story ends, with the command to continue each one. `/end-story` lists the unchecked items with the command ready to type, and `po-guide.py` shows them in the session guide too. An item is ticked `[x] → <KEY>` once started, and the guide then drops it.
 
 ## Technical story or epic
 

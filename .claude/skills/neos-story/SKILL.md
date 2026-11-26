@@ -150,7 +150,7 @@ either has none.
 
 - **Reuse before invent.** Check the pattern chooser before describing any UI. A new button, table,
   modal, status, notification or edit model triggers the new-pattern checklist.
-- **Scope discipline.** Ideas that do not serve the outcome go to Future consideration in `notes.md`.
+- **Scope discipline.** Ideas that do not serve the outcome, and separate stories, bugs or epics found on the way, go under `## Future consideration` in `notes.md` as `- [ ] <title> (story|tech-story|bug|epic): <why>`; `/end-story` recalls them with their command.
 - **Mine every comment.** Each reviewer question is answered in the story or listed in Open questions.
 - **No AI attribution** in the story, analysis, mockup, commits or merge requests.
 - **Shortening an existing story:** move, never delete — evidence goes to `analysis.md`, kept intact.

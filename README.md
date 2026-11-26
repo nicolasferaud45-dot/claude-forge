@@ -30,7 +30,7 @@ Pour écrire des stories NEOS avec Claude, en gardant un historique repris d'une
 | | `/nouvel-epic` | `/new-epic` | `/nueva-epica` | Epic technique pour **un projet complet** (plusieurs livraisons, zones ou dépôts, migration) : première passe d'impact sur le code, AC de résultat, tes **pistes non contraignantes**, questions pour le dev |
 | Reprendre | `/reprendre` | `/resume-story` | `/retomar` | Recharge la story, ses notes et ses dépendances (`Depends on`) |
 | | `/aide` | `/guide` | `/ayuda` | Tes stories en cours (avec la commande exacte pour reprendre chacune) et toutes les commandes par étape |
-| Pendant l'écriture | `/revue-ux` | `/ux-review` | `/revision-ux` | Revue UX de la story et de la maquette contre le playbook NEOS, avant Ready |
+| Pendant l'écriture | `/revue-story` | `/story-review` | `/revision-historia` | **Avocat du diable** avant Ready, par un agent indépendant (`neos-story-critic`, Opus, lecture seule) qui n'a pas vu la conversation : contradictions avec le scope NEOS (`CONTEXT.md`), les personas, les décisions validées et les autres stories (Done compris), AC contradictoires entre eux, coût caché, ergonomie contre le playbook UX pour une story `ui-change`. Au plus 10 constats sourcés ; chaque question devient un **Qn** |
 | | `/question-dev` | `/dev-question` | `/pregunta-dev` | Consigne une question du dev dans `questions.md` et prépare ta réponse (à valider) |
 | | `/mesure-story` | `/measure-story` | `/medir-historia` | Mesures automatiques + notes d'un juge indépendant |
 | | `/fin-story` | `/end-story` | `/cerrar-historia` | Clôture : Definition of Ready, décisions, commit, fusion dans `main` |
@@ -39,6 +39,8 @@ Pour écrire des stories NEOS avec Claude, en gardant un historique repris d'une
 | Chaque mois | `/bilan-mesures` | `/metrics-review` | `/balance-metricas` | Les notes du juge prédisent-elles les résultats ? |
 
 **Story technique ou epic ?** Règle identique dans les deux skills : un livrable dans une seule zone, ≤ ~8 AC → story technique ; plusieurs livraisons, zones ou dépôts, ou une migration → epic. Claude propose une fois de basculer si le sujet grossit (ou si l'epic ne touche qu'une zone) ; tu décides.
+
+**Pense-bêtes** : une story, un bug ou un epic repéré en cours de route est noté en une ligne dans `notes.md` (`## Future consideration`, `- [ ] titre (story|tech-story|bug|epic) : pourquoi`) sans changer de sujet. `/fin-story` te les rappelle avec la commande prête à taper (`/nouvelle-story "titre"`…), et le guide de début de session les affiche aussi.
 
 **Guide automatique** : au démarrage, après `/clear` et à la reprise d'une session, un hook affiche tes stories, bugs et epics en cours avec la commande exacte pour reprendre chacun, et les commandes pour commencer. Rien après une compaction. Claude reçoit en même temps la liste des commandes installées : quand il propose une action, il donne la commande exacte à taper, arguments remplis (`/reprendre NEOSAM-5301`).
 
@@ -55,6 +57,14 @@ Règles d'or : **les fichiers sont la mémoire, pas la conversation** · une ses
 **Questions numérotées sans ambiguïté** : les questions qui t'attendent sont **Q1**, **Q2**… en fin de message, et gardent leur numéro pendant toute la story (chat, `story.md`, `notes.md`). Les options à choisir sont A, B, C ; les étapes 1, 2, 3 ; le reste en puces. Réponds `Q2 : …`.
 
 Playbooks : `.claude/skills/neos-story/references/` (version agent) et `docs/playbooks/neos-product-ux-playbook.html` (version complète, à ouvrir dans un navigateur).
+
+## Consommation de tokens (kit PO)
+
+Mesuré sur une installation `--po` : à chaque session, environ 3 000 tokens de `CLAUDE.md` et 1 400 tokens de descriptions (agents, skills, commandes), mis en cache. Une relecture en cache coûte un vingtième du prix normal (Opus 5.5 : 0,20 $ contre 4 $ par million de tokens).
+- **Aucune commande ne change de modèle dans la session** : le cache appartient à un seul modèle. Une commande en `model: sonnet` lancée au milieu d'une conversation de 80k tokens relit tout sans cache, à environ 0,16 $, contre 0,016 $ en restant sur Opus. Seules les commandes à contexte séparé (`context: fork`, comme `/mesure-story`) choisissent leur modèle (contrôlé par `check.sh`).
+- **Le début de session ne lit plus `INDEX.md`** : le hook donne à Claude la liste de ce qui n'est pas Done et des pense-bêtes (environ 150 tokens), même quand le projet compte 100 stories.
+- **Les revues se font dans des contextes séparés** : `/revue-story` et `/mesure-story` lisent la story, `CONTEXT.md`, les décisions et le playbook dans leur propre agent. La session ne reçoit que 10 à 15 lignes (avant, `/revue-ux` chargeait le playbook entier dans la conversation).
+- Pas changé : les agents forge installés aussi chez le PO (environ 550 tokens en cache, soit 0,0001 $ par message). Ça ne vaut pas une option de plus.
 
 ## Mesures (kit PO)
 
@@ -82,6 +92,7 @@ Script : `.claude/skills/neos-story/scripts/story_metrics.py <dossier> [--csv me
 | neos-code-scout | recherche de code en lecture seule pour l'analyse d'impact du PO (renvoie des lignes d'Impact map) | Opus 5.5 (medium story, high epic) | contexte séparé : la session du PO garde les conclusions, pas les fichiers ; Opus pour ne rater aucun impact indirect |
 | forge-judge | vérifie chaque AC, note, ship/rework, écrit les leçons, et un **plan de recette** (AC → test qui le prouve, non-régression par risque, confiance) à joindre au ticket | Fable 5.2 | dernier verrou, appelé 1-2 fois |
 | neos-delivery-check | côté PO : vérifie une livraison contre les AC et transforme le risque calculé en plan de recette | Opus 5.5 (high) | indépendant du dev ; une erreur ici coûte un bug en production |
+| neos-story-critic | côté PO : avocat du diable avant Ready (scope NEOS, décisions, autres stories, contradictions, ergonomie), au plus 10 constats sourcés | Opus 5.5 (high) | n'a pas écrit la story ; contexte séparé, la session ne reçoit que le tableau |
 
 ## Boucles de rétroaction (toutes plafonnées)
 1. Design : architect ⇄ critic (≤ 2 tours) + validation humaine du plan

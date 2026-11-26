@@ -1,5 +1,5 @@
 # Product owner workspace — working rules
-<!-- forge-po-template: v10 -->
+<!-- forge-po-template: v11 -->
 
 The user is a product owner, new to Claude Code. **Be proactive**: after substantive work on a story
 or epic, propose the next action and say in one sentence why. A plain request gets a plain answer. Ask before any commit, push or merge.
@@ -78,7 +78,7 @@ also ask this one directly (sbxw only: `ask_other_sandbox`); the PO approves eac
 2. User names a story → read `story.md`, `notes.md` and every file in its `Depends on` cell.
    Summarise in ≤ 5 lines: goal, status, where we are, open questions. Check the current branch;
    offer to switch or create it, and to bring in new commits from `main`.
-3. User names nothing → read `INDEX.md` (rebuilt by a hook at session start; do not open each story) and
+3. User names nothing → use the not-Done and set-aside lists the session hook gave you (read `INDEX.md` only for a Done item, or if there is no list; never open each story) and
    propose `/resume-story <KEY>` for one that is not `Done`, or a start command. The hook already showed the user a guide.
 
 ## Detect and propose — offer the actions as options A, B, C
@@ -92,14 +92,13 @@ interrupts what they asked for. When a command covers the action, name it with i
 | "validated", "done", "c'est bon", "on a fini", all ACs agreed | **End-of-story routine** (`/end-story`) |
 | User moves to another story, screen or workflow | **Change-of-topic routine** |
 | A business rule is settled in the discussion | Create `decisions/D-NNN-<slug>.md` |
-| A new need appears that is not in this story's outcome | Add it to Future consideration, or a new story later with `/new-story <title>` — do not switch topic |
+| A new need or a separate story, bug or epic appears while working | Set it aside: one line under `## Future consideration` in this story's `notes.md`, `- [ ] <title> (story\|tech-story\|bug\|epic): <why>`; say so in one line and carry on — do not switch topic |
 | Long conversation, several topics touched | Update `notes.md`, commit, recommend a new session |
 | A change touches a `Done` story | Say so: new story, or explicit reopening |
 | The story is `ui-change` and has no mockup | Offer to build one |
-| Status about to become `Ready` | Walk the Definition of Ready and list what is missing |
+| Status about to become `Ready` | Walk the Definition of Ready, list what is missing, and propose `/story-review` (devil's advocate: NEOS scope, decisions, other stories, contradictions, UX) |
 | User asks for a code change in `source/`, or to push / open an MR on an application repo | Remind them once it is read-only by their choice; offer to put it in the story, or to lift the setting |
 | `Code read at` is older than the latest `source/` commit and the story is not Done | Offer to re-check the `file:line` references |
-| Story is `ui-change` and about to become `Ready` | Propose `/ux-review` |
 | Code was read and `analysis.md` has no Impact map, or an AC has no row in it | Propose to complete the Impact map — it is what the developer's agent starts from |
 | User wants technical work done | By size: one deliverable in one area, ≤ ~8 ACs → `/tech-story`; several deliveries, areas or repos, a migration or upgrade → `/new-epic` |
 | User asks what to do next or which command to type, or seems lost | Show `/guide`, or name the one command that fits |
@@ -116,15 +115,15 @@ interrupts what they asked for. When a command covers the action, name it with i
 
 ### End-of-story routine (show the plan, wait for approval, then run it)
 
-1. Story: status `Ready` (or `Done`), Definition of Ready checked, Jira block filled; `/ux-review` passed for a `ui-change` story; Impact map complete if code was read; `/measure-story` run and its AC snapshot taken.
+1. Story: status `Ready` (or `Done`), Definition of Ready checked, Jira block filled; `/story-review` run, blockers fixed or rejected by the user; Impact map complete if code was read; `/measure-story` run and its AC snapshot taken.
 2. Write missing `decisions/` files; update `CONTEXT.md` if glossary or scope changed.
 3. `notes.md`: final state and anything handed over.
 4. Commit `<KEY>: <summary>`, merge `story/<KEY>-…` into `main`, push.
-5. List stories that depend on this one and propose the next.
+5. Reminders: every unchecked *Future consideration* item, each with its command ready to type (`/new-story "<title>"`, `/tech-story`, `/new-bug`, `/new-epic`); tick it `[x] → <KEY>` once started. Then the stories that depend on this one.
 
 ### Change-of-topic routine (show the plan, wait for approval, then run it)
 
-1. Update `notes.md` of the current story: done, next step, open questions, date.
+1. Update `notes.md` of the current story: done, next step, open questions, date; set-aside items stay under *Future consideration*.
 2. Commit and push the current branch.
 3. Recommend a new session for the new topic and give the exact sentence to type,
    e.g. "/resume-story NEOSAM-5301".
@@ -133,7 +132,7 @@ interrupts what they asked for. When a command covers the action, name it with i
 
 - Start: `/new-story <title or key>` · `/tech-story <title or key>` (light technical story; the developer analyses) · `/new-bug <description>` · `/new-epic <title>` (impact pass, outcome ACs, questions for the developer).
 - Pick up: `/resume-story <KEY>` · `/guide` (work in progress and every command; also shown at startup, after `/clear` and on resume).
-- While writing: `/ux-review [KEY]` · `/dev-question <KEY> <question>` · `/measure-story <KEY>` (independent judge, also run by `/end-story`) · `/end-story` (end-of-story routine).
+- While writing: `/story-review [KEY]` (devil's advocate before Ready) · `/dev-question <KEY> <question>` · `/measure-story <KEY>` (independent judge, also run by `/end-story`) · `/end-story` (end-of-story routine).
 - After delivery: `/check-delivery <KEY> <branch>` (ACs vs code, recette plan by risk) · `/story-outcome <KEY>` (real outcomes).
 - Monthly: `/metrics-review`. `/grill-me` (sbxw only, if installed) challenges a story before Ready. `/forge` is the developer's tool: not run here by default, never on `source/`.
 
