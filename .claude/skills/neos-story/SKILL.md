@@ -74,6 +74,7 @@ this story as its brief and its judge grades the code against these ACs, so Part
   there is one. A PO direction (see below) goes in its own short block, labelled non-binding.
 - **Test cases** — 3 to 6 rows, each with a suggested level (unit / API / E2E / manual, UX playbook §9); the developer chooses.
 - **Scope** — out of scope, and what was not verified.
+- **Known uncertainties (non-blocking)** — ≤ 3 side notes from `/story-review`: left open on purpose, with the default to take. Ready is not perfect.
 - Technical stories may add one compact table (e.g. rollout steps, one line per step).
 
 **Whole story: target ≤ 90 lines.** Past ~120, suggest moving evidence to `analysis.md` — unless the
