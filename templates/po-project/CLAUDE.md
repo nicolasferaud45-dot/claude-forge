@@ -100,7 +100,7 @@ interrupts what they asked for. When a command covers the action, name it with i
 | User asks for a code change in `source/`, or to push / open an MR on an application repo | Remind them once it is read-only by their choice; offer to put it in the story, or to lift the setting |
 | `Code read at` is older than the latest `source/` commit and the story is not Done | Offer to re-check the `file:line` references |
 | Code was read and `analysis.md` has no Impact map, or an AC has no row in it | Propose to complete the Impact map — it is what the developer's agent starts from |
-| User wants technical work done | By size: one deliverable in one area, ≤ ~8 ACs → `/tech-story`; several deliveries, areas or repos, a migration or upgrade → `/new-epic` |
+| User wants technical work done | By size: one deliverable in one area, ≤ ~8 ACs → `/new-story <title> technical`; several deliveries, areas or repos, a migration or upgrade → `/new-epic` |
 | User asks what to do next or which command to type, or seems lost | Show `/guide`, or name the one command that fits |
 | User pastes or quotes a developer's question | Propose `/dev-question` |
 | A draft presents a tool, library, design or migration path as decided | Label it a PO direction (non-binding) or make it a question for the developer |
@@ -119,7 +119,7 @@ interrupts what they asked for. When a command covers the action, name it with i
 2. Write missing `decisions/` files; update `CONTEXT.md` if glossary or scope changed.
 3. `notes.md`: final state and anything handed over.
 4. Commit `<KEY>: <summary>`, merge `story/<KEY>-…` into `main`, push.
-5. Reminders: every unchecked *Future consideration* item, each with its command ready to type (`/new-story "<title>"`, `/tech-story`, `/new-bug`, `/new-epic`); tick it `[x] → <KEY>` once started. Then the stories that depend on this one.
+5. Reminders: every unchecked *Future consideration* item, each with its command ready to type (`/new-story "<title>"`, add `technical` for a tech-story, `/new-bug`, `/new-epic`); tick it `[x] → <KEY>` once started. Then the stories that depend on this one.
 
 ### Change-of-topic routine (show the plan, wait for approval, then run it)
 
@@ -130,7 +130,7 @@ interrupts what they asked for. When a command covers the action, name it with i
 
 ## Commands (installed in one language: name only these)
 
-- Start: `/new-story <title or key>` · `/tech-story <title or key>` (light technical story; the developer analyses) · `/new-bug <description>` · `/new-epic <title>` (impact pass, outcome ACs, questions for the developer).
+- Start: `/new-story <title or key> [technical]` (functional, or light technical story where the developer analyses) · `/new-bug <description>` · `/new-epic <title>` (impact pass, outcome ACs, questions for the developer).
 - Pick up: `/resume-story <KEY>` · `/guide` (work in progress and every command; also shown at startup, after `/clear` and on resume).
 - While writing: `/story-review [KEY]` (devil's advocate before Ready) · `/dev-question <KEY> <question>` · `/measure-story <KEY>` (independent judge, also run by `/end-story`) · `/end-story` (end-of-story routine).
 - After delivery: `/check-delivery <KEY> <branch> [E2E branch]` (ACs vs code and tests, recette plan by risk) · `/story-outcome <KEY>` (real outcomes).

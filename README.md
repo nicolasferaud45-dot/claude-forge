@@ -24,8 +24,7 @@ Pour écrire des stories NEOS avec Claude, en gardant un historique repris d'une
 
 | Étape | fr | en | es | Rôle |
 |---|---|---|---|---|
-| Commencer | `/nouvelle-story` | `/new-story` | `/nueva-historia` | Crée `stories/<KEY>-<slug>/story.md` + `notes.md` et propose la branche `story/<KEY>-…` |
-| | `/story-technique` | `/tech-story` | `/historia-tecnica` | Story technique **légère** (≈ 40 lignes) pour **un petit changement** : besoin chiffré, exigences testables, AC de résultat. Pas de recherche de code : le dev fait l'analyse et la solution |
+| Commencer | `/nouvelle-story` | `/new-story` | `/nueva-historia` | Crée `stories/<KEY>-<slug>/story.md` + `notes.md` et propose la branche `story/<KEY>-…`. Ajoute `technique` (ou un titre clairement technique) pour une story technique **légère** (≈ 40 lignes) : besoin chiffré, exigences testables, AC de résultat, pas de recherche de code, le dev fait l'analyse et la solution |
 | | `/nouveau-bug` | `/new-bug` | `/nuevo-bug` | Ticket de bug : scénario, actuel / attendu, impact, depuis quand, causes probables avec preuve et confiance, pistes non contraignantes |
 | | `/nouvel-epic` | `/new-epic` | `/nueva-epica` | Epic technique pour **un projet complet** (plusieurs livraisons, zones ou dépôts, migration) : première passe d'impact sur le code, AC de résultat, tes **pistes non contraignantes**, questions pour le dev |
 | Reprendre | `/reprendre` | `/resume-story` | `/retomar` | Recharge la story, ses notes et ses dépendances (`Depends on`) |

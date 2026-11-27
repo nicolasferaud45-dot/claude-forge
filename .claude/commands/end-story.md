@@ -16,5 +16,5 @@ inform, they do not block) and snapshot the ACs with `story_metrics.py <folder> 
 metrics.csv`, so later AC changes are counted. Commit `metrics.csv` and `.ready-acs.txt` with the story.
 
 Finish with the reminders: every unchecked item under *Future consideration* in `notes.md` (this story's,
-and others' still open), each as the command to type — `/new-story "<title>"`, `/tech-story "<title>"`,
+and others' still open), each as the command to type — `/new-story "<title>"`, `/new-story "<title>" technical`,
 `/new-bug "<title>"` or `/new-epic "<title>"` — and remind me that each starts best in a fresh session (`/clear`).

@@ -1,6 +1,7 @@
 ---
 name: neos-story
 description: Write or update a NEOS user story (with its Impact map analysis when code is read, and optionally an HTML mockup) in English - short story, essentials first (Context, user story, UI details, acceptance criteria, open questions), then a compact developer section; investigation goes to a separate analysis file. Use when the user asks to write, refine, shorten, review or finish a NEOS story, ticket, US, mockup or acceptance criteria.
+user-invocable: false
 effort: high
 ---
 
@@ -159,13 +160,12 @@ either has none.
 
 ## Light technical story
 
-`/tech-story` writes a technical story fast from `technical-story-template.md`: need (quantified, with a
-"so that"), requirements as testable constraints, outcome ACs, out of scope, open questions — about 40
-lines. The developer owns the analysis, design and code, so by default no code search, no Impact map, no
-`analysis.md` and no Proposed directions. An AC must be pass/fail and never name a tool, library or design;
-if no AC can be, propose a timeboxed spike. **Technical work, by size:** one deliverable in one area, ≤ ~8 ACs →
-light technical story; several deliveries, areas or repos, or a migration or upgrade → epic (`/new-epic`), where the
-PO makes a first impact pass. A technical story that outgrows that → propose the epic once; the PO decides.
+`/new-story … technical` writes a technical story fast from `technical-story-template.md`: need (quantified,
+with a "so that"), requirements as testable constraints, outcome ACs, out of scope, open questions — about 40
+lines. The developer owns the analysis, design and code: by default no code search, Impact map, `analysis.md`
+or Proposed directions. An AC is pass/fail and never names a tool, library or design; if none can be, propose a
+timeboxed spike. Several deliveries, areas or repos, or a migration or upgrade → epic (`/new-epic`), where the
+PO makes a first impact pass; a technical story that outgrows its size → propose the epic once; the PO decides.
 
 ## Bugs
 

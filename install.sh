@@ -128,7 +128,7 @@ if [ "$PO" = 1 ]; then
   # Only one language in the / menu: remove this kit's commands in the other languages (and v9's
   # /technical-story). A file is removed only if the kit wrote it: marker, or a v9 command's content.
   keep=" $(cut -f2 "$DEST/forge/commands.tsv" | tr '\n' ' ') "
-  for n in $(ls "$SRC"/commands/ | sed 's/\.md$//') $(grep -v '^#' "$I18N" | cut -f3) technical-story; do
+  for n in $(ls "$SRC"/commands/ | sed 's/\.md$//') $(grep -v '^#' "$I18N" | cut -f3) technical-story tech-story story-technique historia-tecnica; do
     f="$DEST/commands/$n.md"
     case "$keep" in *" $n "*) continue ;; esac
     [ -f "$f" ] && { grep -q 'forge-po-command:' "$f" || grep -qE 'neos-|story_metrics|stories/' "$f"; } && rm -f "$f" \

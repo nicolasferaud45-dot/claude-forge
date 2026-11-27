@@ -1,6 +1,7 @@
 ---
 name: neos-epic
 description: Frame a technical epic as a product owner (e.g. "migrate NEOS from Java 8 to 21") - a first impact pass on the code so the developer misses nothing, outcome acceptance criteria, an Impact map, questions for the developer, and a log of the developer's questions and the PO's answers. Never decides a technical solution: the PO may propose non-binding directions, the developer decides. Use for /new-epic, /dev-question, or when the user wants to start or follow a technical project and give its ownership to a developer.
+user-invocable: false
 effort: high
 ---
 
@@ -19,7 +20,7 @@ query, a script, a long story, code to look at, a format of their own — withou
 they did not ask for and without lecturing. Mention a default at most once, in one line, only when it
 really matters, and never block on it.
 
-**Technical work, by size:** one deliverable in one area, ≤ ~8 ACs → light technical story (`/tech-story`,
+**Technical work, by size:** one deliverable in one area, ≤ ~8 ACs → light technical story (`/new-story … technical`,
 neos-story skill); several deliveries, areas or repos, or a migration or upgrade → epic (this skill). If the
 impact pass finds a single area and family, propose the light technical story once; the PO decides.
 

@@ -7,7 +7,7 @@ Reads <root>/INDEX.md and the forge dir's lang + commands.tsv written by install
 """
 import json, os, re, sys
 
-STAGES = [("start", ["new-story", "tech-story", "new-bug", "new-epic"]),
+STAGES = [("start", ["new-story", "new-bug", "new-epic"]),
           ("resume", ["resume-story", "guide"]),
           ("write", ["story-review", "dev-question", "measure-story", "end-story"]),
           ("delivered", ["check-delivery", "story-outcome"]),
@@ -15,15 +15,15 @@ STAGES = [("start", ["new-story", "tech-story", "new-bug", "new-epic"]),
 
 TEXT = {
     "en": {"title": "PO kit — where to pick up", "parked": "Set aside (to start separately):", "progress": "In progress:", "none": "Nothing in progress.",
-           "more": "{n} more: {cmd}", "all": "All commands: {cmd}", "start": "Start something new", "sep": ": ",
+           "more": "{n} more: {cmd}", "all": "All commands: {cmd}", "start": "Start something new", "sep": ": ", "tech": "technical",
            "resume": "Pick up and find your way", "write": "While writing", "delivered": "After the developer delivers",
            "monthly": "Once a month", "tip": "Tip: one session per story — /clear, then the resume command above."},
     "fr": {"title": "Kit PO — par où reprendre", "parked": "Laissé de côté (à lancer séparément) :", "progress": "En cours :", "none": "Rien en cours.",
-           "more": "{n} de plus : {cmd}", "all": "Toutes les commandes : {cmd}", "start": "Commencer quelque chose", "sep": " : ",
+           "more": "{n} de plus : {cmd}", "all": "Toutes les commandes : {cmd}", "start": "Commencer quelque chose", "sep": " : ", "tech": "technique",
            "resume": "Reprendre et s'y retrouver", "write": "Pendant l'écriture", "delivered": "Après la livraison du développeur",
            "monthly": "Une fois par mois", "tip": "Astuce : une session par story — /clear, puis la commande de reprise ci-dessus."},
     "es": {"title": "Kit PO — por dónde retomar", "parked": "Dejado de lado (para empezar aparte):", "progress": "En curso:", "none": "Nada en curso.",
-           "more": "{n} más: {cmd}", "all": "Todos los comandos: {cmd}", "start": "Empezar algo nuevo", "sep": ": ",
+           "more": "{n} más: {cmd}", "all": "Todos los comandos: {cmd}", "start": "Empezar algo nuevo", "sep": ": ", "tech": "técnica",
            "resume": "Retomar y orientarse", "write": "Mientras escribes", "delivered": "Después de la entrega del desarrollador",
            "monthly": "Una vez al mes", "tip": "Consejo: una sesión por historia — /clear y luego el comando para retomar."},
 }
@@ -75,7 +75,7 @@ def in_progress(root):
     return sorted(items, key=lambda i: i[2].lower().startswith("ready"))
 
 
-KIND_CMD = {"story": "new-story", "tech-story": "tech-story", "bug": "new-bug", "epic": "new-epic"}
+KIND_CMD = {"story": "new-story", "tech-story": "new-story", "bug": "new-bug", "epic": "new-epic"}
 
 
 def parked(root):
@@ -101,7 +101,8 @@ def parked_lines(items, cmds, limit, t):
         return []
     out = [t["parked"]]
     for title, kind, key in items[:limit]:
-        out.append(f'  {cmd(cmds, KIND_CMD[kind], chr(34) + clip(title, 50) + chr(34))}   ({key})')
+        arg = chr(34) + clip(title, 50) + chr(34) + (" " + t["tech"] if kind == "tech-story" else "")
+        out.append(f'  {cmd(cmds, KIND_CMD[kind], arg)}   ({key})')
     if len(items) > limit:
         out.append("  " + t["more"].format(n=len(items) - limit, cmd=cmd(cmds, "guide", "")))
     return out
