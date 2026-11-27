@@ -25,7 +25,7 @@ knows what to build, how it is checked and what will bite. Everything that *prov
 ## Read first (only what you need)
 
 1. `references/ux-playbook.md` (next to this file) — journeys, labels, personas, UI patterns A–I,
-   scope rules, Ready/Done. For a story with no UI change, read only §1–§5 and §8 (by line range).
+   scope rules, Ready/Done. For a story with no UI change, read only §1–§5, §8 and §9 (by line range).
 2. `examples/` (next to this file) — two stories at the target length: a UI story and a heavy
    technical one split into story + analysis. Read one only when `stories/` has no story yet, or the
    user asks; otherwise an existing story in the repository shows the expected shape.
@@ -72,7 +72,7 @@ this story as its brief and its judge grades the code against these ACs, so Part
   Two ⚠️ at most.
 - **≤ 6 bullets**, each "where + what must change, `file:line`" — and an existing pattern to reuse when
   there is one. A PO direction (see below) goes in its own short block, labelled non-binding.
-- **Test cases** — 3 to 6 rows.
+- **Test cases** — 3 to 6 rows, each with a suggested level (unit / API / E2E / manual, UX playbook §9); the developer chooses.
 - **Scope** — out of scope, and what was not verified.
 - Technical stories may add one compact table (e.g. rollout steps, one line per step).
 

@@ -72,13 +72,13 @@ resource that has an event. Rewrite it in the same change.
 
 ### Test cases
 
-| # | Scenario | Expected |
-|---|----------|----------|
-| TC01 | Change the event of a network resource, Save | New event saved; no dialog |
-| TC02 | Resource with no event: pick one, Save | Event saved |
-| TC03 | Set `Parent`, then clear it, without saving | Field becomes read-only, then editable |
-| TC04 | Log in without the permission | Read-only field with explanatory tooltip |
-| TC05 | Open a resource that has an event | No console error |
+| # | Scenario | Expected | Level (suggested) |
+|---|----------|----------|-------------------|
+| TC01 | Change the event of a network resource, Save | New event saved; no dialog | E2E |
+| TC02 | Resource with no event: pick one, Save | Event saved | unit |
+| TC03 | Set `Parent`, then clear it, without saving | Field becomes read-only, then editable | unit |
+| TC04 | Log in without the permission | Read-only field with explanatory tooltip | E2E |
+| TC05 | Open a resource that has an event | No console error | E2E |
 
 ### Scope
 

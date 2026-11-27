@@ -11,7 +11,7 @@ fr	new-epic	nouvel-epic	<titre, ex. "Migrer NEOS de Java 8 à 21"> [clé Jira]	L
 fr	dev-question	question-dev	<KEY> <la question du développeur, collée>	Consigner la question d'un développeur sur un epic ou une story et préparer ta réponse
 fr	story-review	revue-story	[KEY] (par défaut : la story de la branche courante)	Avocat du diable avant Ready : scope NEOS, cohérence avec les décisions et les autres stories, contradictions, ergonomie (playbook UX), par un agent indépendant
 fr	measure-story	mesure-story	<KEY>	Mesurer une story ou un epic : mesures automatiques + notes d'un juge indépendant, dans metrics.csv
-fr	check-delivery	verifier-livraison	<KEY> <branche, commit ou merge request>	Vérifier une livraison contre ses AC et obtenir un plan de recette proportionné au risque, avec un indice de confiance
+fr	check-delivery	verifier-livraison	<KEY> <branche, commit ou merge request> [branche E2E dans neos-playwright]	Vérifier une livraison contre ses AC et obtenir un plan de recette proportionné au risque, avec un indice de confiance
 fr	story-outcome	resultat-story	<KEY> [colle le rapport forge ou tes notes de recette]	Enregistrer les résultats réels d'une story (rapport forge, recette, impacts trouvés par le dev) dans metrics.csv
 fr	metrics-review	bilan-mesures	-	Bilan mensuel de metrics.csv : les notes du juge prédisent-elles les résultats ? Où Claude se trompe-t-il ?
 fr	guide	aide	-	Guide du kit PO : tes stories en cours et les commandes à taper, par étape
@@ -24,7 +24,7 @@ es	new-epic	nueva-epica	<título, p. ej. "Migrar NEOS de Java 8 a 21"> [clave Ji
 es	dev-question	pregunta-dev	<KEY> <la pregunta del desarrollador, pegada>	Registrar la pregunta de un desarrollador sobre una épica o historia y preparar tu respuesta
 es	story-review	revision-historia	[KEY] (por defecto: la historia de la rama actual)	Abogado del diablo antes de Ready: alcance de NEOS, coherencia con decisiones y otras historias, contradicciones, ergonomía (playbook UX), por un agente independiente
 es	measure-story	medir-historia	<KEY>	Medir una historia o épica: medidas automáticas + notas de un juez independiente, en metrics.csv
-es	check-delivery	verificar-entrega	<KEY> <rama, commit o merge request>	Verificar una entrega contra sus AC y obtener un plan de pruebas de aceptación según el riesgo, con un nivel de confianza
+es	check-delivery	verificar-entrega	<KEY> <rama, commit o merge request> [rama E2E en neos-playwright]	Verificar una entrega contra sus AC y obtener un plan de pruebas de aceptación según el riesgo, con un nivel de confianza
 es	story-outcome	resultado-historia	<KEY> [pega el informe de forge o tus notas de pruebas]	Registrar los resultados reales de una historia (informe forge, pruebas, impactos que encontró el desarrollador) en metrics.csv
 es	metrics-review	balance-metricas	-	Balance mensual de metrics.csv: ¿las notas del juez predicen los resultados? ¿Dónde se equivoca Claude?
 es	guide	ayuda	-	Guía del kit PO: tus historias en curso y los comandos que escribir, por etapa

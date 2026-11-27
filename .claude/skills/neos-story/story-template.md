@@ -55,9 +55,9 @@ Code read at: `<repo>@<short-sha>` (<date>)
 
 ### Test cases
 
-| # | Scenario | Expected |
-|---|----------|----------|
-| TC01 | <happy path> | |
+| # | Scenario | Expected | Level (suggested) |
+|---|----------|----------|-------------------|
+| TC01 | <happy path> | | unit / API / E2E / manual |
 
 ### Scope
 

@@ -28,7 +28,7 @@ score: <avg>/5  (correctness x, completeness x, quality x, security x, ux x, tes
 confidence: HIGH | MEDIUM | LOW — <one line: why>
 | AC | Verdict | Delivered in (file:line) | Proven by test | Recette |
 |----|---------|--------------------------|----------------|---------|
-| AC-1 | met / met, untested / partially / not met / cannot tell | path:line | Class#method or none | must test / spot check |
+| AC-1 | met / met, untested / partially / not met / cannot tell | path:line | <level>: Class#method, or none | must test / spot check |
 | Area or journey | Why (changed file → who uses it) | Risk | Depth |
 |-----------------|-----------------------------------|------|-------|
 | <screen, journey, interface> | <file> used by <n> | high / medium / low (from risk.md) | full + exploratory 30 min / nominal path / skip |

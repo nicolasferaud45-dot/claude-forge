@@ -107,7 +107,7 @@ interrupts what they asked for. When a command covers the action, name it with i
 | The user contradicts an Impact map row or states a data-model fact | Re-check it, then record the outcome with evidence (row corrected or kept) |
 | A claim needs data to be confirmed | Write hypothesis `H-n` and a read-only SQL query for the user to run; record the result |
 | The user describes a defect (something that used to work, or does not do what it should) | Propose `/new-bug` |
-| The developer says a ticket is delivered (branch, merge request, forge `verdict.md`) | Propose `/check-delivery` |
+| The developer says a ticket is delivered (branch, merge request, forge `verdict.md`, a test run) | Propose `/check-delivery <KEY> <branch>` (plus the E2E branch in `neos-playwright` when a TC is E2E); a pasted test run says which tests passed |
 | The user pastes a forge report, recette notes or says the developer found something | Propose `/story-outcome` |
 | About a month since the last `/metrics-review` and new outcomes in `metrics.csv` | Propose `/metrics-review` |
 | `story.md` grows past 120 lines | Propose moving evidence and inventories to `analysis.md` |
@@ -133,7 +133,7 @@ interrupts what they asked for. When a command covers the action, name it with i
 - Start: `/new-story <title or key>` · `/tech-story <title or key>` (light technical story; the developer analyses) · `/new-bug <description>` · `/new-epic <title>` (impact pass, outcome ACs, questions for the developer).
 - Pick up: `/resume-story <KEY>` · `/guide` (work in progress and every command; also shown at startup, after `/clear` and on resume).
 - While writing: `/story-review [KEY]` (devil's advocate before Ready) · `/dev-question <KEY> <question>` · `/measure-story <KEY>` (independent judge, also run by `/end-story`) · `/end-story` (end-of-story routine).
-- After delivery: `/check-delivery <KEY> <branch>` (ACs vs code, recette plan by risk) · `/story-outcome <KEY>` (real outcomes).
+- After delivery: `/check-delivery <KEY> <branch> [E2E branch]` (ACs vs code and tests, recette plan by risk) · `/story-outcome <KEY>` (real outcomes).
 - Monthly: `/metrics-review`. `/grill-me` (sbxw only, if installed) challenges a story before Ready. `/forge` is the developer's tool: not run here by default, never on `source/`.
 
 ## Token discipline (every message re-sends the whole conversation)

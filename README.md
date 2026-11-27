@@ -66,6 +66,13 @@ Mesuré sur une installation `--po` : à chaque session, environ 3 000 tokens de
 - **Les revues se font dans des contextes séparés** : `/revue-story` et `/mesure-story` lisent la story, `CONTEXT.md`, les décisions et le playbook dans leur propre agent. La session ne reçoit que 10 à 15 lignes (avant, `/revue-ux` chargeait le playbook entier dans la conversation).
 - Pas changé : les agents forge installés aussi chez le PO (environ 550 tokens en cache, soit 0,0001 $ par message). Ça ne vaut pas une option de plus.
 
+## Tests automatisés (kit PO)
+
+Les tests sont écrits par le **développeur**, E2E compris (plus de QA dans l'équipe). Le PO suggère, le développeur décide, le PO vérifie.
+- **Dans la story** : chaque cas de test (`TC01`…) a un **niveau suggéré**, non contraignant : unit (JUnit, Jasmine), API (Bruno), E2E (Playwright, dépôt `neos-playwright`, en 1710×1276) ou manuel. Règle : le niveau le plus bas qui prouve le cas, jamais un E2E pour compenser un test unitaire manquant (QA Strategy). Détail : playbook UX §9.
+- **Chez le développeur** : chaque test porte la clé et l'id (`NEOSAM-5216 TC03 garde le filtre après rafraîchissement`). Le testeur forge suit ces règles (structure Arrange/Act/Assert, tests indépendants, services externes simulés). Un E2E à écrire dans `neos-playwright` est listé dans le rapport forge.
+- **À la livraison** : `/verifier-livraison <KEY> <branche> [branche E2E]` cherche chaque id dans les tests des deux dépôts, sans rien compiler, et montre le niveau choisi par rapport au niveau suggéré. Il n'y a pas encore de CI qui publie des résultats : colle la sortie de `mvn test`, `ng test` ou du rapport Playwright pour avoir « passé / échoué », sinon il indique « tests non exécutés ».
+
 ## Mesures (kit PO)
 
 Les mesures **informent, elles ne bloquent jamais**.

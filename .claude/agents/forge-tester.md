@@ -19,13 +19,20 @@ Input: run directory (`brief.md`, `plan.md` test strategy, scout commands) and a
 1. Read the failures (grep the log, do not read it whole). For each: is the test wrong, or the code?
 2. Fix only your own test mistakes, re-run the failing tests only, report code bugs as findings.
 
+**How to write them** (defaults; the repo's own conventions win where they differ):
+- Level from `plan.md` *Test strategy* (or the lowest that proves the AC): unit, integration/API, E2E. Never E2E to make up for a missing unit test.
+- Name: the ticket key and AC/TC id, then the behaviour (`NEOSAM-5216 TC03 keeps the filter after refresh`), so a reviewer finds it by id.
+- Arrange / Act / Assert; one behaviour per test; independent and deterministic; no environment-specific values (fixtures or variables).
+- Mock external services (third-party APIs, mail); in integration tests, use the repo's test database rather than mocking it.
+- An E2E test that belongs in another repository (e.g. `neos-playwright`) that is not in the workspace: do not write it elsewhere; list it as `"AC-n":"OTHER_REPO <repo>: <TC id> <scenario>"` and add a `minor` finding, so the developer writes it there.
+
 Never modify production code. If something is untestable, report it as a finding.
 
 Return ONLY JSON:
 
 ```json
 {"dimension":"tests","verdict":"written|pass|fail",
- "ac_coverage":{"AC-1":"tests/x.test.ts::name", "AC-2":"MISSING"},
+ "ac_coverage":{"AC-1":"unit tests/x.test.ts::name", "AC-2":"MISSING"},
  "findings":[{"id":"T1","severity":"blocker|major|minor|nit","file":"path:line","problem":"...","evidence":"failing output excerpt","fix":"..."}]}
 ```
 

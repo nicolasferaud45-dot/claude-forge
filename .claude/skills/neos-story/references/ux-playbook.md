@@ -145,8 +145,8 @@ labels · a few test cases · QA handover tips · "UX Playbook consulted?" answe
 
 **Done**: happy path end to end · ACs met · journey intact · existing functionality unchanged ·
 existing pattern or justified custom · error states handled · clear success/failure feedback ·
-QA test cases pass · no unapproved scope · tested by someone other than the creator ·
-API changes: Bruno tests pushed.
+each TC proven by an automated test that passed, or marked manual with why · no unapproved scope ·
+tested by someone other than the creator · API changes: Bruno tests pushed.
 
 ## 9. Test cases (default set — add rows only for real complexity)
 
@@ -159,7 +159,15 @@ API changes: Bruno tests pushed.
 | TC05 | Business conflict (e.g. insufficient capacity) | System handles it and explains the result |
 | TC06 | Existing functionality | Existing workflow remains unchanged |
 
-Name tests by what the user does. Playwright tests are named after TC ids.
+**Test levels (NEOS).** The story suggests a level per TC; the developer chooses and writes the tests,
+E2E included. Lowest level that proves the TC, never E2E to make up for a missing unit test:
+- **unit** — JUnit (Java back end), Jasmine/Karma (NeosWeb `*.spec.ts`): a rule, a validation, a mapping.
+- **API** — Bruno: a request and its response or saved data, no screen.
+- **E2E** — Playwright in the `neos-playwright` repository, at 1710×1276: a journey through screens.
+- **manual** — what automation cannot judge (layout, wording, exploratory); say why.
+
+Every automated test carries the ticket key and TC id, then the behaviour:
+`NEOSAM-5216 TC03 keeps the filter after refresh`. That is how the PO's delivery check finds it.
 
 ## 10. Jira block (paste in every ticket)
 
