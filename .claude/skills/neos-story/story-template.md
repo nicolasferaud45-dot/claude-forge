@@ -63,3 +63,6 @@ Code read at: `<repo>@<short-sha>` (<date>)
 
 - **Out:** <…>
 - **Not verified:** <what the analysis did not check — delete if nothing>
+
+### Known uncertainties (non-blocking)
+- <side note from the devil's advocate review: what is left open and the default the developer can take — ≤ 3, delete if none>

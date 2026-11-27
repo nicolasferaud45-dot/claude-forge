@@ -96,7 +96,7 @@ interrupts what they asked for. When a command covers the action, name it with i
 | Long conversation, several topics touched | Update `notes.md`, commit, recommend a new session |
 | A change touches a `Done` story | Say so: new story, or explicit reopening |
 | The story is `ui-change` and has no mockup | Offer to build one |
-| Status about to become `Ready` | Walk the Definition of Ready, list what is missing, and propose `/story-review` (devil's advocate: NEOS scope, decisions, other stories, contradictions, UX) |
+| Status about to become `Ready` | Walk the Definition of Ready, list what is missing, and propose `/story-review` (devil's advocate: NEOS scope, decisions, other stories, contradictions, UX; recommends an answer per finding, narrows each round) |
 | User asks for a code change in `source/`, or to push / open an MR on an application repo | Remind them once it is read-only by their choice; offer to put it in the story, or to lift the setting |
 | `Code read at` is older than the latest `source/` commit and the story is not Done | Offer to re-check the `file:line` references |
 | Code was read and `analysis.md` has no Impact map, or an AC has no row in it | Propose to complete the Impact map — it is what the developer's agent starts from |

@@ -118,6 +118,11 @@ grep -q 'Future consideration' templates/po-project/CLAUDE.md && grep -q 'Future
   && grep -q 'Future consideration' .claude/skills/neos-story/SKILL.md || fail "set-aside items (Future consideration) must be recalled at end of story with their command"
 grep -q 'neos-story-critic' .claude/commands/story-review.md && grep -q '/story-review' templates/po-project/CLAUDE.md \
   || fail "the devil's advocate review must run in the independent neos-story-critic agent and be proposed before Ready"
+grep -q 'Ready, not perfect' .claude/agents/neos-story-critic.md && grep -q '^## Settled' .claude/agents/neos-story-critic.md \
+  && grep -q 'Round 3 and later' .claude/agents/neos-story-critic.md && grep -q 'Recommended answer' .claude/agents/neos-story-critic.md \
+  && grep -q 'Known uncertainties' .claude/commands/story-review.md && grep -q 'Known uncertainties' .claude/skills/neos-story/story-template.md \
+  && ! grep -q 'Assume there is a problem' .claude/agents/neos-story-critic.md \
+  || fail "story critic must converge: Ready-not-perfect bar, settled points, narrowing rounds, recommended answers, side notes"
 ok "invariants"
 
 # 8. Installer: syntax + the four modes in throwaway dirs.
