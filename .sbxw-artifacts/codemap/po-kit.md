@@ -98,7 +98,19 @@ The PO asked for it because the full story and the epic both make the PO do a fi
 
 `/check-delivery` checks a delivered branch against the story's ACs and plans the recette by risk, so the PO spends test time where the change is risky, whether or not the developer used `/forge`.
 
-Risk is computed, not judged: [[.claude/skills/forge/change_risk.py#assess]] scores each changed file from git and the code (size, fan-in, past fixes, churn, migration, security, interface, config, tests touched, and changed-line coverage when a JaCoCo report already exists; it never builds) into low, medium or high with the reasons. The thresholds are defaults to calibrate: `/story-outcome` notes the risk level of the area each recette bug came from. `neos-delivery-check`, an Opus agent that saw no development, maps each AC to the code and a proving test and writes `verification.md`: confidence, per-AC recette (must test or spot check, never skip) and regression by journey with a depth. It reuses the forge judge's *Recette plan* when the developer attaches `verdict.md`; `scripts/check.sh` keeps both formats identical.
+Risk is computed, not judged: [[.claude/skills/forge/change_risk.py#assess]] scores each changed file from git and the code (size, fan-in, past fixes, churn, migration, security, interface, config, tests touched, and changed-line coverage when a JaCoCo report already exists; it never builds) into low, medium or high with the reasons. The thresholds are defaults to calibrate: `/story-outcome` notes the risk level of the area each recette bug came from. `neos-delivery-check`, an Opus agent that saw no development, maps each AC to the code and a proving test and writes `verification.md`: confidence, per-AC recette (must test or spot check, never skip) and regression by journey with a depth. It reuses the forge judge's *Recette plan* when the developer attaches `verdict.md`; `scripts/check.sh` keeps both formats identical. Test levels and ids: [[po-kit#Automated tests]].
+
+## Automated tests
+
+The QA engineer left the team, so the developer now writes every automated test, Playwright E2E included, and the PO checks they exist.
+
+The team's QA Strategy (a pyramid of unit, integration and E2E tests) was kept where it fits NEOS; its JavaScript tools, folders and CI gates were not.
+
+Each test case in a story or bug carries a suggested level: unit (JUnit, Jasmine), API (Bruno), E2E (Playwright in the separate `neos-playwright` repo) or manual. The levels and naming are in the UX playbook §9. The level is non-binding: `forge-architect` picks the lowest level that proves each AC, and never uses E2E to replace a unit test.
+
+`forge-tester` names each test with the ticket key and the TC id. An E2E test whose repository is not in the workspace is reported as `OTHER_REPO`, and the forge report lists it for the developer.
+
+`neos-delivery-check` finds tests by id with `git grep` in the delivered repository and in the E2E repository. It shows the chosen level next to the suggested one. Without CI reports it says the tests were not run, unless the PO pastes a test run.
 
 ## Languages and guide
 

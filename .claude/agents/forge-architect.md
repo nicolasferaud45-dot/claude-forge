@@ -26,7 +26,7 @@ Numbered, each one small, verifiable, and ordered so the codebase compiles and t
 `N. <change> — files: … — done when: <check>`
 
 ## Test strategy
-Map each AC-n to the test(s) that prove it. Note what is unit vs integration vs manual.
+Map each AC-n to the test(s) that prove it, with a level: unit, integration/API, E2E or manual. Choose the lowest level that proves it; E2E only for a journey through screens, never E2E to make up for a missing unit test. A level suggested in the story's test cases is a hint: you decide, and say why when you differ.
 
 ## Risks
 Top risks with a mitigation each, including security and UX risks.

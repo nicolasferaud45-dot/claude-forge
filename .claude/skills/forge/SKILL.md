@@ -175,6 +175,7 @@ Lead with what now works and how to try it (a command or URL). Then, short:
 - judge score and AC table (met / not met) — with a story input, the story's `AC-n` first, under their original ids (and the `TCnn` they come from, for a bug), so the product owner can check them one by one
 - the *Recette plan* confidence and its must-test list; `verdict.md` is what the developer attaches to the ticket, so the PO's `/check-delivery` reuses it
 - **first verdict**: "x/y story ACs met at the first verdict" (from `verdict-1.md`) — the PO records it with `/story-outcome`
+- tests still to write in another repository (the tester's `OTHER_REPO` entries, e.g. E2E in `neos-playwright`), one line each with its TC id — the developer writes them there before delivery
 - loop counts (critique rounds, test iterations, review iterations) — visible feedback on the pipeline itself
 - models and efforts actually used per role (from `models.txt`), Fable fallback included
 - PO directions (story input): adopted or rejected, with the reason — the PO does not read `plan.md`

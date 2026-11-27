@@ -11,7 +11,7 @@ Each agent's tool allowlist enforces its role: reviewers have no Edit or Write, 
 - **architect**: 2–3 genuinely different options, a decision with its trade-off, numbered steps, AC-to-test map. Revises from critiques and must rebut or fix every blocker and major.
 - **critic**: adversarial plan review; verdict `revise` only if a blocker or major exists, at most 10 findings.
 - **builder**: implements the plan step by step, never proceeds on red, never edits the tester's files, appends to `build-log.md`.
-- **tester**: Mode write and Mode triage, see [[pipeline#Build and test loop]]. Never edits production code.
+- **tester**: Mode write and Mode triage, see [[pipeline#Build and test loop]]. Never edits production code. Names tests by ticket key and AC/TC id at the lowest level that proves the AC, see [[po-kit#Automated tests]].
 - **reviewer**, **security**, **ux**: read-only, JSON findings only.
 
 ## Findings contract

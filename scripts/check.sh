@@ -107,6 +107,13 @@ grep -q 'INDEX.md' templates/po-project/CLAUDE.md || fail "session start must re
 for f in .claude/agents/forge-judge.md .claude/agents/neos-delivery-check.md; do
   grep -q 'confidence: HIGH | MEDIUM | LOW' "$f" && grep -q '| AC | Verdict | Delivered in (file:line) | Proven by test | Recette |' "$f" \
     || fail "$f: recette plan format differs between the forge judge and the PO's delivery check"; done
+for f in .claude/skills/neos-story/story-template.md .claude/skills/neos-story/bug-template.md; do
+  grep -q '| # | Scenario | Expected | Level (suggested) |' "$f" || fail "$f: test cases lost their suggested level column"; done
+grep -q 'never E2E to make up' .claude/agents/forge-architect.md && grep -q 'Never E2E to make up' .claude/agents/forge-tester.md \
+  && grep -q 'never E2E to make up' .claude/skills/neos-story/references/ux-playbook.md || fail "test pyramid rule (no E2E for a missing unit test) must read the same in architect, tester and UX playbook"
+grep -q 'OTHER_REPO' .claude/agents/forge-tester.md && grep -q 'OTHER_REPO' .claude/skills/forge/SKILL.md || fail "E2E tests in another repo must be reported (tester OTHER_REPO -> forge report)"
+grep -q 'neos-playwright' .claude/commands/check-delivery.md && grep -q 'tests not run' .claude/agents/neos-delivery-check.md \
+  || fail "delivery check must read the E2E repository and say when tests were not run"
 grep -q 'Future consideration' templates/po-project/CLAUDE.md && grep -q 'Future consideration' .claude/commands/end-story.md \
   && grep -q 'Future consideration' .claude/skills/neos-story/SKILL.md || fail "set-aside items (Future consideration) must be recalled at end of story with their command"
 grep -q 'neos-story-critic' .claude/commands/story-review.md && grep -q '/story-review' templates/po-project/CLAUDE.md \
