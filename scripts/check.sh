@@ -103,6 +103,7 @@ for f in .claude/skills/neos-story/SKILL.md .claude/skills/neos-epic/SKILL.md te
 grep -q '^## Token discipline' templates/po-project/CLAUDE.md || fail "PO CLAUDE.md lost its Token discipline section"
 grep -q 'neos-doc-scout' templates/po-project/CLAUDE.md && grep -q 'neos-doc-scout' .claude/skills/neos-story/SKILL.md \
   || fail "PO kit must hand batches of documents to neos-doc-scout"
+grep -q 'never in `.sbxw-artifacts/`' templates/po-project/CLAUDE.md || fail "PO CLAUDE.md lost the rule: ticket files stay in their folder, not .sbxw-artifacts/ (sbxw hook redirect)"
 grep -q 'INDEX.md' templates/po-project/CLAUDE.md || fail "session start must read INDEX.md, not every story"
 for f in .claude/agents/forge-judge.md .claude/agents/neos-delivery-check.md; do
   grep -q 'confidence: HIGH | MEDIUM | LOW' "$f" && grep -q '| AC | Verdict | Delivered in (file:line) | Proven by test | Recette |' "$f" \
