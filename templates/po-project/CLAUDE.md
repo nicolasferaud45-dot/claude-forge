@@ -1,5 +1,5 @@
 # Product owner workspace — working rules
-<!-- forge-po-template: v11 -->
+<!-- forge-po-template: v12 -->
 
 The user is a product owner, new to Claude Code. **Be proactive**: after substantive work on a story
 or epic, propose the next action and say in one sentence why. A plain request gets a plain answer. Ask before any commit, push or merge.
@@ -36,6 +36,9 @@ decisions/D-NNN-<slug>.md       one validated business rule per file
 workflows/WF-NNN-<slug>.md      business workflows
 metrics.csv                     measures per story/epic (automatic, judge, real outcomes) — committed
 ```
+
+Every file goes in its ticket's folder above, never in `.sbxw-artifacts/` (tool output only). If the sbxw hook blocks
+a new file there and says to move it, create it in place instead (`touch` it with Bash, then Write).
 
 ## Source code is read-only (the user's choice)
 

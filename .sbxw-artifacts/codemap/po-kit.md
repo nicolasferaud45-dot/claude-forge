@@ -28,6 +28,8 @@ Conversation is disposable and files are the memory: each story has a `notes.md`
 
 One session handles one story. A story that depends on another lists it in its `Depends on` cell, and a new session reads the final version from `main` instead of carrying an old conversation. The project `CLAUDE.md` from `templates/po-project/CLAUDE.md` makes Claude propose the end-of-story and change-of-topic routines itself, because the user is new to Claude Code. It never commits, pushes or merges without approval.
 
+Every file lives in its ticket's folder (`stories/`, `bugs/`, `epics/`, `decisions/`, `workflows/`), never in `.sbxw-artifacts/`, which keeps tool output only. sbxw installs a user-level Write hook that blocks any new `.md` or `.html` outside `.sbxw-artifacts/` and tells Claude to move it there; Claude obeyed and story files landed in the wrong place. A project cannot turn off a user-level hook, so the project `CLAUDE.md` tells Claude to create the file in place instead, and `scripts/check.sh` fails if that rule disappears.
+
 ## Read-only code and hand-off
 
 The product owner reads application code but never changes it; the developer's agent turns the story into code.
