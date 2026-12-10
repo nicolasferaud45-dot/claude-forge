@@ -151,7 +151,7 @@ since `Code read at`, instead of exploring from zero. So:
   observable or measurable result (e.g. "no membership audit table remains"); a way to get there goes
   in *Proposed directions (PO, non-binding — the developer decides)*.
 - Add **Given / When / Then** only when the starting state changes the outcome.
-- Run the AC checklist (story-and-mockup playbook §5) and keep the ACs that matter: nominal ·
+- Run the AC checklist (story-and-mockup playbook §5, inlined here: do not open the playbook for it) and keep the ACs that matter: nominal ·
   disabled · replaces vs combines · empty · clear/restore · multi-tab · auto-refresh ·
   persistence · labels & column order. The others become test cases or nothing.
 - A ruled-out AC is kept only if a reviewer asked for it: one line in Open questions or Scope.
@@ -161,7 +161,7 @@ since `Code read at`, instead of exploring from zero. So:
 - **Reuse before invent.** Pattern chooser before any UI; a new component triggers the new-pattern checklist.
 - **Scope discipline.** Ideas that do not serve the outcome, and separate stories, bugs or epics found on the way, go under `## Future consideration` in `notes.md` as `- [ ] <title> (story|tech-story|bug|epic): <why>`; `/end-story` recalls them with their command.
 - **Mine every comment** (answer it in the story or in Open questions). **No AI attribution** anywhere.
-- **Shortening a story:** move evidence to `analysis.md`, never delete. Before Ready, walk the playbook's Definition of Ready.
+- **Shortening a story:** move evidence to `analysis.md`, never delete. Before Ready, walk the Definition of Ready (UX playbook §8, by line range).
 
 ## Light technical story
 
