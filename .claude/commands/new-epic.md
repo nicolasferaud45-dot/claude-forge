@@ -13,7 +13,8 @@ Frame the epic: $ARGUMENTS
 4. Run the impact radar: decisions, tickets in flight, `CONTEXT.md` scope, playbook journeys and personas,
    contracts, and which areas the epic touches. Show me what may change the scope, each with a proposed
    handling (no-go, dependency, question for the developer, my decision), before writing the ACs.
-5. Write the epic at PM altitude: outcome ACs, my leads in *Proposed directions* (non-binding), open
+5. Write the epic at PM altitude: outcome ACs, the *Test focus* (what must be proven before Done, high
+   level, for the Definition of Done — no test cases), my leads in *Proposed directions* (non-binding), open
    choices as questions for the developer. No `file:line` or solution detail unless I ask for a deep
    impact pass.
 6. End with what I must still decide, and one next action.

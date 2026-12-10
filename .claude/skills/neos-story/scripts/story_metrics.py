@@ -134,7 +134,8 @@ def measure(folder, root):
                  "signal": [l for l in filled(section(doc, "Direction")) if "know it when" in l.lower()],
                  "no-gos": [l for l in filled(section(doc, "Scope frame")) if "no-go" in l.lower()],
                  "constraints": filled(section(doc, "Constraints")),
-                 "impacts on scope": filled(section(doc, "Impacts on scope"))[1:]}
+                 "impacts on scope": filled(section(doc, "Impacts on scope"))[1:],
+                 "test focus": filled(section(doc, "Test focus"))}
         m["frame_missing"] = ";".join(k for k, v in frame.items() if not v)
     oq = section(doc, "Open questions") or section(doc, "Questions for the developer" if m["kind"] == "epic" else "\0")
     m["open_questions"] = sum(1 for l in oq if is_question(l))

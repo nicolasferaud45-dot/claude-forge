@@ -25,7 +25,8 @@ the conversation that produced it. Read only — change nothing except `metrics.
    - **consistency** — any contradiction with CONTEXT.md, decisions or related stories? (5 = none)
    - **ux** — playbook compliance (pattern, icons, statuses, alerts, accessibility); `n/a` if no UI.
    For an **epic**, score the PM's frame instead (`ux` is `n/a`):
-   - **testability** — is every outcome AC checkable without reading code?
+   - **testability** — is every outcome AC checkable without reading code, and does the *Test focus* say
+     what must be proven before Done (ACs, non-regression of *Must not change*, where) without test cases?
    - **comprehension** — could a feature lead start from `epic.md` alone: problem, direction and its
      signal, priority, appetite, constraints?
    - **coverage** — would the impact radar avoid a scope surprise: decisions, tickets in flight,

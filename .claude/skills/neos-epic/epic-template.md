@@ -35,14 +35,17 @@ We believe that <this change> for <persona> will result in <outcome>. We will kn
 - **AC-1** <observable outcome, checkable without reading code>
 - **AC-2** <…>
 
+## Test focus (Definition of Done — what must be proven before Done)
+
+- <one line each: a journey, behaviour or risk to prove, or what must still work unchanged (a *Must not change*, a contract); where (TEST, QUAL, which data). No test cases: the developer writes them.>
+
 ## Proposed directions (PO, non-binding — the developer decides)
 
 - <data-model / architecture level lead, what it solves — delete if none>
 
 ## Expected from the feature lead
 
-- Detailed impact analysis, solution, breakdown into stories, order and estimates against the appetite.
-- Rabbit holes found, and every point that needs a PM decision, early.
+- Impact analysis, solution, stories, order and estimates against the appetite; a test plan covering each *Test focus* line; rabbit holes and PM decisions, early.
 
 ## Questions for the developer
 

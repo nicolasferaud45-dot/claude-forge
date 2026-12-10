@@ -57,8 +57,14 @@ later. Not: an analysis.
    default **one** `neos-code-scout` call at `effort: "medium"` asking for areas and modules only — no
    `file:line` rows. Each finding becomes a row of *Impacts on scope* with a proposed handling: no-go,
    dependency, question for the developer, or PM decision. Say in one line what you launch.
-4. Write `epic.md` from the template: 3–6 outcome ACs at epic level, the PM's directions if any, the
-   questions for the developer, the decisions the PM will take. One page: ≤ 60 lines, one line per
+4. Write `epic.md` from the template: 3–6 outcome ACs at epic level, the **Test focus**, the PM's
+   directions if any, the questions for the developer, the decisions the PM will take.
+5. **Test focus — part of the Definition of Done.** Tell the developer, at high level, what must be proven
+   before the epic is Done, so their test plan and estimate include it. Derive 2–5 lines, one each, from:
+   the ACs (the journeys and behaviours to prove), *Must not change* (non-regression: contracts, existing
+   journeys, approvals), the risky impacts on scope, and where it is proven (TEST, QUAL, which data, a
+   rollback rehearsal for a migration). Name *what* to prove, never *how*: no test cases, tools, frameworks
+   or coverage targets — those are the developer's. Ask the PM to confirm or add. One page: ≤ 60 lines, one line per
    bullet; reasoning and options go to `notes.md` and the chat, not the epic.
 
 ## Keep the altitude
@@ -119,7 +125,7 @@ evidence: check it rather than conceding or insisting blindly.
    the epic (scope, no-go, AC, constraint) update `epic.md` and say what changed.
 5. Give the PM the answer text, ready to paste back to the developer (Jira comment).
 
-When the feature lead returns their plan (breakdown, rabbit holes, estimate), propose `/check-proposal <KEY>`:
+When the feature lead returns their plan (breakdown, rabbit holes, estimate, test plan), propose `/check-proposal <KEY>`:
 an independent agent checks it against the frame and recommends Go, Rework, Hold or Stop; what does not fit
 the appetite is a PM decision — cut scope (new no-go), move the date, or raise the appetite.
 

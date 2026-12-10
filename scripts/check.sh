@@ -125,11 +125,12 @@ grep -q 'Ready, not perfect' .claude/agents/neos-story-critic.md && grep -q '^##
   && grep -q 'Known uncertainties' .claude/commands/story-review.md && grep -q 'Known uncertainties' .claude/skills/neos-story/story-template.md \
   && ! grep -q 'Assume there is a problem' .claude/agents/neos-story-critic.md \
   || fail "story critic must converge: Ready-not-perfect bar, settled points, narrowing rounds, recommended answers, side notes"
-for w in '| Status | Priority | Appetite |' '**No-gos:**' '## Impacts on scope' '## Expected from the feature lead'; do
+for w in '| Status | Priority | Appetite |' '**No-gos:**' '## Impacts on scope' '## Expected from the feature lead' '## Test focus (Definition of Done'; do
   grep -qF "$w" .claude/skills/neos-epic/epic-template.md || fail "epic template lost the PM frame: $w"; done
 grep -q 'Keep the altitude' .claude/skills/neos-epic/SKILL.md && grep -q 'only when the PM asks' .claude/skills/neos-epic/SKILL.md \
   && grep -q 'epic_code_detail' .claude/skills/neos-story/scripts/story_metrics.py \
-  && grep -q 'frame_missing' .claude/skills/neos-story/scripts/story_metrics.py && grep -q 'score_altitude' .claude/commands/measure-story.md \
+  && grep -q 'frame_missing' .claude/skills/neos-story/scripts/story_metrics.py && grep -q '"test focus"' .claude/skills/neos-story/scripts/story_metrics.py \
+  && grep -q 'Test focus' .claude/agents/neos-proposal-check.md && grep -q 'score_altitude' .claude/commands/measure-story.md \
   && grep -q 'neos-proposal-check' .claude/commands/check-proposal.md && grep -q 'Go | Rework | Hold | Stop' .claude/agents/neos-proposal-check.md \
   && grep -q 'proposal_appetite_ratio' .claude/commands/metrics-review.md \
   || fail "epics: PM altitude (rule, deep pass on request, code-detail measure) and measured (frame, judge altitude, proposal check, monthly review)"

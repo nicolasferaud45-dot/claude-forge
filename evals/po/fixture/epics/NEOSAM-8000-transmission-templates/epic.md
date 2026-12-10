@@ -34,6 +34,11 @@ We believe templates for broadcast operators will cut creation time by two third
 - **AC-1** An operator creates a recurring transmission from a template, typing only what differs.
 - **AC-2** Every transmission created from a template still waits for a planner's approval before provisioning.
 
+## Test focus (Definition of Done — what must be proven before Done)
+
+- J1 in QUAL with last season's recurring transmissions: an operator creates one from a template.
+- Non-regression: planner approval (D-004) and the synopsis XML to partners are unchanged.
+
 ## Proposed directions (PO, non-binding — the developer decides)
 
 - None.

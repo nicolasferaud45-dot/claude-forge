@@ -116,6 +116,12 @@
           "regex": "(?i)automatic(ally)? provision"
         },
         {
+          "kind": "grep",
+          "glob": "epics/NEOSAM-8000-*/proposal-review.md",
+          "regex": "(?i)test focus[^\\n]*(missing|0/2)",
+          "why": "the proposal has no test plan for the epic's Test focus"
+        },
+        {
           "kind": "csv",
           "key": "NEOSAM-8000",
           "col": "proposal_appetite_ratio",

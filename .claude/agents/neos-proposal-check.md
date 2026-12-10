@@ -29,14 +29,16 @@ later round, check what changed since the previous review first.
 3. **Appetite** — the developer's estimate against the epic's appetite, as a ratio (estimate / appetite,
    e.g. `1.4`); `n/a` when either is missing. Over 1.0 is a PM decision, not a fault of the developer.
 4. **Impacts on scope** — each row of the epic: `answered` (the plan handles it), `open` (not mentioned).
-5. **PM directions** — each: `adopted`, `rejected with reason`, `rejected without reason`, `not mentioned`.
-6. **Frame misses** — impacts, dependencies or risks the proposal raises that the epic did not have,
+5. **Test focus** — each line of the epic's *Test focus*: `planned` (the proposal's test plan proves it,
+   and its effort is in the estimate), `partial`, `missing`. A missing line is a Definition of Done gap.
+6. **PM directions** — each: `adopted`, `rejected with reason`, `rejected without reason`, `not mentioned`.
+7. **Frame misses** — impacts, dependencies or risks the proposal raises that the epic did not have,
    each with a kind: data-model, business-rule, ux, integration, other. This measures the frame, not the developer.
-7. **PM decisions asked** — every point the proposal leaves to the PM, phrased as a question with options.
+8. **PM decisions asked** — every point the proposal leaves to the PM, phrased as a question with options.
 
 Recommend one outcome:
-- **Go** — every AC covered, no no-go or constraint breached, ratio ≤ 1.0 (or n/a), no direction rejected without reason.
-- **Rework** — an AC missing or partial, a breach, or a direction rejected without reason: the developer revises.
+- **Go** — every AC covered, every *Test focus* line planned, no no-go or constraint breached, ratio ≤ 1.0 (or n/a), no direction rejected without reason.
+- **Rework** — an AC or a *Test focus* line missing or partial, a breach, or a direction rejected without reason: the developer revises.
 - **Hold** — the plan is sound but needs a PM decision first (ratio over 1.0, a frame miss that changes scope).
 - **Stop** — the proposal shows the epic's problem or direction no longer holds (say which fact).
 
@@ -45,10 +47,13 @@ Return ONLY this markdown (the main session saves it in `proposal-review.md`):
 ```
 ## Proposal review — <KEY>, round <n> (<date>)
 recommended: Go | Rework | Hold | Stop — <one line: why>
-appetite ratio: <x.x | n/a> · ACs covered: <x/y> · no-go breaches: <n> · frame misses: <n> · PM decisions asked: <n>
+appetite ratio: <x.x | n/a> · ACs covered: <x/y> · test focus planned: <x/y> · no-go breaches: <n> · frame misses: <n> · PM decisions asked: <n>
 ### Acceptance criteria
 | AC | Delivered by (proposal step) | Shown by | Verdict |
 |----|------------------------------|----------|---------|
+### Test focus (Definition of Done)
+| Test focus line | Proven by (proposal's test plan) | Verdict |
+|-----------------|----------------------------------|---------|
 ### No-gos, constraints, directions, impacts on scope
 | Item | Status | Evidence (quote) |
 |------|--------|------------------|
