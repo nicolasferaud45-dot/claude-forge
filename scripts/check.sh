@@ -101,6 +101,9 @@ grep -q 'at most 3 per message' .claude/skills/neos-story/SKILL.md && grep -q 'a
   || fail "PO skills lost the per-message cap on neos-code-scout calls (token discipline)"
 for f in .claude/skills/neos-story/SKILL.md .claude/skills/neos-epic/SKILL.md templates/po-project/CLAUDE.md; do
   grep -q 'never inside a numbered list' "$f" || fail "$f: question numbering rule (Q1, Q2… never in a numbered list) missing"; done
+grep -q 'Widen the solution space' .claude/skills/neos-epic/SKILL.md && grep -q 'optimise · restructure · rethink · generalise' .claude/skills/neos-epic/epic-template.md \
+  && grep -q 'Solution space' .claude/agents/neos-story-critic.md && grep -q 'too narrow for the outcome' .claude/agents/forge-critic.md \
+  || fail "epics must widen the PM's solution (optimise, restructure, rethink, generalise) and forge must challenge a narrow plan"
 grep -q '^## Token discipline' templates/po-project/CLAUDE.md || fail "PO CLAUDE.md lost its Token discipline section"
 grep -q 'neos-doc-scout' templates/po-project/CLAUDE.md && grep -q 'neos-doc-scout' .claude/skills/neos-story/SKILL.md \
   || fail "PO kit must hand batches of documents to neos-doc-scout"

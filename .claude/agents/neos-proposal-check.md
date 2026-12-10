@@ -31,8 +31,11 @@ later round, check what changed since the previous review first.
 4. **Impacts on scope** — each row of the epic: `answered` (the plan handles it), `open` (not mentioned).
 5. **Test focus** — each line of the epic's *Test focus*: `planned` (the proposal's test plan proves it,
    and its effort is in the estimate), `partial`, `missing`. A missing line is a Definition of Done gap.
-6. **PM directions** — each: `adopted`, `rejected with reason`, `rejected without reason`, `not mentioned`.
-7. **Frame misses** — impacts, dependencies or risks the proposal raises that the epic did not have,
+6. **PM directions** — each: `adopted`, `rejected with reason`, `rejected without reason`, `not mentioned`;
+   and one row `own approach weighed: yes / no` (did the plan compare them with an approach of its own).
+   `no` informs the PM; it is not a Rework reason.
+7. **Frame misses** — impacts, dependencies or risks the proposal raises that the epic did not have (the
+   functional impacts of the chosen approach included: behaviour users or API consumers will see change),
    each with a kind: data-model, business-rule, ux, integration, other. This measures the frame, not the developer.
 8. **PM decisions asked** — every point the proposal leaves to the PM, phrased as a question with options.
 
