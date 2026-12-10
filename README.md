@@ -24,16 +24,17 @@ Pour écrire des stories NEOS avec Claude, en gardant un historique repris d'une
 
 | Étape | fr | en | es | Rôle |
 |---|---|---|---|---|
-| Commencer | `/nouvelle-story` | `/new-story` | `/nueva-historia` | Crée `stories/<KEY>-<slug>/story.md` + `notes.md` et propose la branche `story/<KEY>-…` |
+| Commencer | `/nouvelle-story` | `/new-story` | `/nueva-historia` | Crée `stories/<KEY>-<slug>/story.md` + `notes.md` et propose la branche `story/<KEY>-…`. Te demande le **niveau de détail** : `frame` (besoin et AC, le dev fait toute l'analyse), `areas` (zones touchées et risque principal, sans `fichier:ligne`) ou `detailed` (Impact map `fichier:ligne` dans `analysis.md`) ; modifiable à tout moment, comparé aux résultats par `/bilan-mesures` |
 | | `/story-technique` | `/tech-story` | `/historia-tecnica` | Story technique **légère** (≈ 40 lignes) pour **un petit changement** : besoin chiffré, exigences testables, AC de résultat. Pas de recherche de code : le dev fait l'analyse et la solution |
 | | `/nouveau-bug` | `/new-bug` | `/nuevo-bug` | Ticket de bug : scénario, actuel / attendu, impact, depuis quand, causes probables avec preuve et confiance, pistes non contraignantes |
-| | `/nouvel-epic` | `/new-epic` | `/nueva-epica` | Epic technique pour **un projet complet** (plusieurs livraisons, zones ou dépôts, migration) : première passe d'impact sur le code, AC de résultat, tes **pistes non contraignantes**, questions pour le dev |
+| | `/nouvel-epic` | `/new-epic` | `/nueva-epica` | Epic (produit ou technique) pour **un projet complet** (plusieurs livraisons, zones ou dépôts, migration), **cadré en PM** : problème, direction, priorité, budget de temps (*appetite*), contraintes, périmètre avec **no-go**, **impacts sur le périmètre** (décisions, tickets en cours, parcours du playbook, contrats, zones touchées), AC de résultat, **ce qu'il faut tester** à haut niveau (pour la Definition of Done : parcours à prouver, non-régression, où), tes **pistes non contraignantes**, questions pour le dev. Pas de `fichier:ligne` : l'analyse détaillée est au développeur. Passe d'impact profonde sur le code seulement si tu la demandes |
 | Reprendre | `/reprendre` | `/resume-story` | `/retomar` | Recharge la story, ses notes et ses dépendances (`Depends on`) |
 | | `/aide` | `/guide` | `/ayuda` | Tes stories en cours (avec la commande exacte pour reprendre chacune) et toutes les commandes par étape |
 | Pendant l'écriture | `/revue-story` | `/story-review` | `/revision-historia` | **Avocat du diable** avant Ready, par un agent indépendant (`neos-story-critic`, Opus, lecture seule) qui n'a pas vu la conversation : contradictions avec le scope NEOS (`CONTEXT.md`), les personas, les décisions validées et les autres stories (Done compris), AC contradictoires entre eux, coût caché, ergonomie contre le playbook UX pour une story `ui-change`. Au plus 10 constats sourcés ; chaque question devient un **Qn** |
 | | `/question-dev` | `/dev-question` | `/pregunta-dev` | Consigne une question du dev dans `questions.md` et prépare ta réponse (à valider) |
 | | `/mesure-story` | `/measure-story` | `/medir-historia` | Mesures automatiques + notes d'un juge indépendant |
 | | `/fin-story` | `/end-story` | `/cerrar-historia` | Clôture : Definition of Ready, décisions, commit, fusion dans `main` |
+| Plan du dev (epic) | `/verifier-proposition` | `/check-proposal` | `/verificar-propuesta` | Compare la proposition du développeur à ton cadrage, par un agent indépendant (`neos-proposal-check`, Opus, lecture seule) : AC couverts, no-go et contraintes respectés, **ratio estimation / budget de temps**, pistes adoptées ou rejetées (avec raison), **ce que ton cadrage a raté**, décisions qu'il te demande. Recommande **Go, Rework, Hold ou Stop** ; tu décides, la décision est consignée dans `proposal-review.md` |
 | Après livraison | `/verifier-livraison` | `/check-delivery` | `/verificar-entrega` | Vérifie le code livré contre chaque AC et produit un **plan de recette proportionné au risque** dans `verification.md`, avec un **indice de confiance**. Le risque vient d'un script déterministe (`change_risk.py`, gratuit en tokens). Réutilise le `verdict.md` de `/forge` quand le dev le joint |
 | | `/resultat-story` | `/story-outcome` | `/resultado-historia` | Résultats réels : AC validés du premier coup, impacts manqués, bugs de recette |
 | Chaque mois | `/bilan-mesures` | `/metrics-review` | `/balance-metricas` | Les notes du juge prédisent-elles les résultats ? |
@@ -52,7 +53,7 @@ Ton expertise compte : Claude vérifie quand tu le contredis, te propose des **r
 
 Règles d'or : **les fichiers sont la mémoire, pas la conversation** · une session = une story · `main` = référentiel validé, une branche par story, fusionnée à la fin.
 
-**Économie de tokens** (chaque message renvoie toute la conversation) : au plus 3 recherches `neos-code-scout` par message (4 pour un epic), annoncées ; lecture par plages de lignes, modifications ciblées plutôt que réécriture ; captures de maquette une seule fois, à la fin. Un hook (`session-guard.sh`) prévient quand la conversation dépasse ~100k tokens : Claude propose alors `notes.md` + commit + `/clear` + `/reprendre <KEY>`. Seuil réglable avec `FORGE_SESSION_GUARD_TOKENS` (`0` = désactivé). Un gros lot de documents (dossier, archive) est d'abord inventorié, puis trié par l'agent `neos-doc-scout`, qui renvoie une ligne par document. `INDEX.md`, régénéré par un hook à chaque début de session et à chaque sauvegarde (non versionné), liste stories, bugs et epics avec statut et prochaine étape : Claude le lit au lieu d'ouvrir chaque story.
+**Économie de tokens** (chaque message renvoie toute la conversation) : au plus 3 recherches `neos-code-scout` par message (une seule, au niveau des zones, pour cadrer un epic ; 4 pour une passe d'impact profonde demandée), annoncées ; lecture par plages de lignes, modifications ciblées plutôt que réécriture ; captures de maquette une seule fois, à la fin. Un hook (`session-guard.sh`) prévient quand la conversation dépasse ~100k tokens : Claude propose alors `notes.md` + commit + `/clear` + `/reprendre <KEY>`. Seuil réglable avec `FORGE_SESSION_GUARD_TOKENS` (`0` = désactivé). Un gros lot de documents (dossier, archive) est d'abord inventorié, puis trié par l'agent `neos-doc-scout`, qui renvoie une ligne par document. `INDEX.md`, régénéré par un hook à chaque début de session et à chaque sauvegarde (non versionné), liste stories, bugs et epics avec statut et prochaine étape : Claude le lit au lieu d'ouvrir chaque story.
 
 **Questions numérotées sans ambiguïté** : les questions qui t'attendent sont **Q1**, **Q2**… en fin de message, et gardent leur numéro pendant toute la story (chat, `story.md`, `notes.md`). Les options à choisir sont A, B, C ; les étapes 1, 2, 3 ; le reste en puces. Réponds `Q2 : …`.
 
@@ -79,9 +80,14 @@ Les mesures **informent, elles ne bloquent jamais**.
 - **Automatiques** (longueur, AC, Impact map, chemins valides au commit lu, fraîcheur, hypothèses contre-vérifiées, corrections, questions du dev) : recalculées par un hook à chaque sauvegarde de `story.md` ou `analysis.md`, dans `metrics.csv`. Claude ne signale que ce qui dérape.
 - **Juge indépendant** (`/mesure-story`, lancé aussi à Ready par `/fin-story`) : testabilité, compréhension, couverture, cohérence, UX, notées de 1 à 5 par un agent qui n'a pas vu la conversation.
 - **Résultats réels** (`/resultat-story`) : AC validés du premier coup par forge, impacts manqués, bugs de recette dus à un AC manquant.
+- **Epics** : le hook signale un cadrage incomplet (problème, direction et son signal, no-go, contraintes, impacts sur le périmètre) et les lignes de niveau code hors pistes ; le juge (`/mesure-story`) note le cadrage (AC vérifiables, compréhension, impacts, cohérence, **altitude**) ; `/verifier-proposition` mesure le résultat : AC couverts, ratio au budget, no-go franchis, impacts ratés par le cadrage, nombre de tours, décision.
 - **Bilan mensuel** (`/bilan-mesures`) : les notes prédisent-elles les résultats ? Où Claude se trompe-t-il ?
 
 Script : `.claude/skills/neos-story/scripts/story_metrics.py <dossier> [--csv metrics.csv]`. `install.sh --po` ajoute les hooks (mesures, session-guard) et les règles `source/` à un `settings.json` existant sans rien retirer.
+
+## Évaluations de comportement (kit PO)
+
+`scripts/eval-po.sh` lance de vraies sessions `claude -p` sur une fixture (une décision et une story en cours plantées pour le radar d'impacts, une proposition de dev avec des no-go franchis) et vérifie des critères objectifs : cadre complet, pas de détail de niveau code, D-004 repérée, recommandation Rework, ratio 1,5. `--baseline` rejoue les mêmes demandes sans le kit pour voir ce qu'il apporte. Coûte de vrais tokens (une session Opus par cas) : à lancer après un changement des skills epic, pas à chaque commit (`check.sh` ne vérifie que la structure).
 
 ## Agents et modèles
 | Agent | Rôle | Modèle | Pourquoi |
@@ -96,9 +102,10 @@ Script : `.claude/skills/neos-story/scripts/story_metrics.py <dossier> [--csv me
 | forge-security | OWASP/CWE, secrets, deps | Opus 5.5 | |
 | forge-ux | UX, a11y WCAG, DX CLI/API — applique le playbook UX du projet (NEOS) en priorité, sinon frontend-design | Sonnet 5.5 | |
 | neos-doc-scout | tri en lecture seule d'un lot de documents (dossier, archive, export de fichiers `.md`) : une ligne par document (titre, résumé, pertinence) | Sonnet 5.5 (medium) | contexte séparé : un gros dossier ne remplit plus la session du PO ; trier n'exige pas Opus |
-| neos-code-scout | recherche de code en lecture seule pour l'analyse d'impact du PO (renvoie des lignes d'Impact map) | Opus 5.5 (medium story, high epic) | contexte séparé : la session du PO garde les conclusions, pas les fichiers ; Opus pour ne rater aucun impact indirect |
+| neos-code-scout | recherche de code en lecture seule pour l'analyse d'impact du PO (renvoie des lignes d'Impact map) | Opus 5.5 (medium story et cadrage d'epic, high passe d'impact profonde) | contexte séparé : la session du PO garde les conclusions, pas les fichiers ; Opus pour ne rater aucun impact indirect |
 | forge-judge | vérifie chaque AC, note, ship/rework, écrit les leçons, et un **plan de recette** (AC → test qui le prouve, non-régression par risque, confiance) à joindre au ticket | Fable 5.2 | dernier verrou, appelé 1-2 fois |
 | neos-delivery-check | côté PO : vérifie une livraison contre les AC et transforme le risque calculé en plan de recette | Opus 5.5 (high) | indépendant du dev ; une erreur ici coûte un bug en production |
+| neos-proposal-check | côté PM : vérifie la proposition du dev pour un epic contre le cadrage, recommande Go / Rework / Hold / Stop | Opus 5.5 (high) | n'a écrit ni l'epic ni le plan ; ne juge pas la solution technique, seulement si le plan livre le cadrage |
 | neos-story-critic | côté PO : avocat du diable avant Ready (scope NEOS, décisions, autres stories, contradictions, ergonomie), au plus 10 constats sourcés | Opus 5.5 (high) | n'a pas écrit la story ; contexte séparé, la session ne reçoit que le tableau |
 
 ## Boucles de rétroaction (toutes plafonnées)

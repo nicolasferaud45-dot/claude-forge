@@ -30,7 +30,7 @@ Agents never read lockfiles, build output, coverage, minified files or more than
 
 A product owner's session is one long Opus conversation, and every message re-sends all of it; the PO reported burning a session's quota in minutes, so the kit caps the usual multipliers.
 
-Code search stays on Opus (the PO kept recall over cost) but each skill caps parallel `neos-code-scout` calls per message: 3 for a story, 4 for an epic, which groups its eight impact families, each scout stopping near 15 tool calls. The UX playbook is read in part for stories without UI, examples only for a first story, and mockup screenshots are taken once after the last edit, not read back. The *Token discipline* section of `templates/po-project/CLAUDE.md` adds the general agentic rules: read by line range, edit rather than rewrite, batch independent calls, stop after two failed attempts.
+Code search stays on Opus (the PO kept recall over cost) but each skill caps parallel `neos-code-scout` calls per message: 3 for a story, one area-level call to frame an epic, 4 for a deep epic impact pass, which groups its eight impact families, each scout stopping near 15 tool calls. The UX playbook is read in part for stories without UI, examples only for a first story, and mockup screenshots are taken once after the last edit, not read back. The *Token discipline* section of `templates/po-project/CLAUDE.md` adds the general agentic rules: read by line range, edit rather than rewrite, batch independent calls, stop after two failed attempts.
 
 ## Session guard
 
