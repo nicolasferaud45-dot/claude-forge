@@ -267,6 +267,46 @@ python3 -I "$CR" --repo "$R" --base "$(git -C "$R" rev-parse 'HEAD^{tree}')" --h
 [ -z "$(git -C "$R" diff --cached --name-only)" ] || fail "change_risk.py touched the user's index"
 ok "change risk: high-risk file rated high, snapshot mode, read-only"
 
+# 10b. AWS Quick build: builds in every language, frontmatter within Quick's limits, every module and
+#      companion file present, no "/command" left, agent instructions <= 50,000 chars, guide runs from .neos-po/.
+Q="$T/quick"
+for l in fr en es; do python3 scripts/build-quick.py --lang "$l" --out "$Q/$l" >/dev/null || fail "build-quick.py --lang $l fails"; done
+QS="$Q/fr/neos-po/skills/neos-po"
+if [ -f "$QS/SKILL.md" ]; then
+  python3 - "$Q" <<'PY' || FAIL=1
+import pathlib, re, sys
+q, bad = pathlib.Path(sys.argv[1]), []
+for lang in ("fr", "en", "es"):
+    s = q / lang / "neos-po/skills/neos-po"
+    text = (s / "SKILL.md").read_text(encoding="utf-8")
+    fm = text.split("---")[1]
+    name = re.search(r"^name: (.*)$", fm, re.M).group(1)
+    desc = re.search(r'^description: "(.*)"$', fm, re.M).group(1)
+    if len(name) > 64 or len(desc) > 1024: bad.append(f"{lang}: name > 64 or description > 1024 chars")
+    if "{{" in text: bad.append(f"{lang}: placeholder left in SKILL.md")
+    if len(text) > 16000: bad.append(f"{lang}: SKILL.md > 16,000 chars (read at every start)")
+    for p in re.findall(r"`(modules/[\w.-]+\.md)`", text) + ["neos-story/MODULE.md", "neos-epic/MODULE.md"]:
+        if not (s / p).is_file(): bad.append(f"{lang}: {p} missing")
+    ids = [l.split("\t")[0] for l in (s / "scripts/commands.tsv").read_text(encoding="utf-8").splitlines()]
+    rx = re.compile(r"(?<![\w./-])/(" + "|".join(map(re.escape, ids)) + r")(?![\w-])")
+    for f in list(s.rglob("*.md")) + list((q / lang / "agents").glob("*.md")):
+        if lang != "en" and rx.search(f.read_text(encoding="utf-8")): bad.append(f"{lang}: /command left in {f.name}")
+    for f in (q / lang / "agents").glob("*.md"):
+        body = f.read_text(encoding="utf-8").split("paste everything below this line", 1)[-1]
+        if len(body) > 50000: bad.append(f"{lang}: {f.name} instructions > 50,000 chars")
+    if len(list((q / lang / "agents").glob("*.md"))) != 4: bad.append(f"{lang}: not 4 agents")
+    for p in ("scripts/story_metrics.py", "scripts/po-guide.py", "scripts/change_risk.py", "scripts/commands.tsv"):
+        if not (s / p).is_file(): bad.append(f"{lang}: {p} missing")
+for b in bad: print("FAIL  quick build: " + b)
+sys.exit(1 if bad else 0)
+PY
+  W="$T/quickws"; mkdir -p "$W/stories/US-001-x" "$W/.neos-po"; cp "$QS"/scripts/* "$W/.neos-po/"
+  cp .claude/skills/neos-story/examples/ui-story-event-picker.md "$W/stories/US-001-x/story.md"
+  ( cd "$W" && python3 -I .neos-po/story_metrics.py --index --root . >/dev/null && python3 -I .neos-po/po-guide.py --quick .neos-po --short ) \
+    | grep -q '^  reprendre US-001' || fail "quick: guide from .neos-po/ does not list the story with its fr command"
+  ok "quick build: fr/en/es, limits, modules, no /command, agents, guide from .neos-po/"
+else fail "quick build: no SKILL.md"; fi
+
 # 11. Code map.
 if command -v node >/dev/null && [ -f /home/agent/.sbxw/codemap/check-codemap.mjs ]; then
   if node /home/agent/.sbxw/codemap/check-codemap.mjs >/tmp/forge-codemap.$$ 2>&1; then ok "code map"

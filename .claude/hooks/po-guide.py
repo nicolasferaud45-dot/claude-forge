@@ -1,6 +1,8 @@
 """PO kit guide: the user's work in progress and the commands to type, in the installed language.
 
   po-guide.py           full guide (printed by the /guide command)
+  po-guide.py --quick <kit dir> [--short]   AWS Quick build: commands.tsv and lang in <kit dir>, names typed
+                        without "/", "new chat" instead of /clear; --short for the start-of-chat guide
   po-guide.py --hook    SessionStart hook (via story-metrics.sh): on startup, /clear and resume, show a short
                         guide to the user (systemMessage) and tell Claude which command names to use.
 Reads <root>/INDEX.md and the forge dir's lang + commands.tsv written by install.sh. Never fails loudly.
@@ -38,7 +40,13 @@ def read(path):
         return None
 
 
+PREFIX = "/"      # Claude Code commands; AWS Quick names are typed without it
+KIT = None        # --quick <kit dir>
+
+
 def forge_dir(root):
+    if KIT:
+        return KIT if os.path.isfile(os.path.join(KIT, "commands.tsv")) else None
     for d in (os.path.join(root, ".claude", "forge"), os.path.expanduser("~/.claude/forge")):
         if os.path.isfile(os.path.join(d, "commands.tsv")):
             return d
@@ -113,7 +121,7 @@ def cmd(cmds, cid, arg=None):
     """/name, then arg if given, else the argument hint; arg="" means the bare name."""
     c = cmds.get(cid, {"name": cid, "hint": ""})
     tail = arg if arg is not None else c["hint"]
-    return "/" + c["name"] + (" " + tail if tail else "")
+    return PREFIX + c["name"] + (" " + tail if tail else "")
 
 
 def clip(text, n):
@@ -152,9 +160,23 @@ def full_guide(root, lang, cmds):
     return "\n".join(out + ["", t["tip"]])
 
 
+QUICK_TIP = {"en": "Tip: one chat per story — open a new chat, then type the resume command above.",
+             "fr": "Astuce : une conversation par story — ouvre une nouvelle conversation, puis tape la commande de reprise ci-dessus.",
+             "es": "Consejo: una conversación por historia — abre una conversación nueva y escribe el comando para retomar."}
+
+
 def main():
+    global PREFIX, KIT
     root = os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
+    if "--quick" in sys.argv:
+        i = sys.argv.index("--quick")
+        KIT, PREFIX = (sys.argv[i + 1] if i + 1 < len(sys.argv) else "."), ""
+        for lang_ in TEXT:
+            TEXT[lang_]["tip"] = QUICK_TIP[lang_]
     lang, cmds = load(root)
+    if "--short" in sys.argv:
+        print(short_guide(root, lang or "en", cmds) if cmds else "PO kit not found.")
+        return
     if "--hook" not in sys.argv:
         print(full_guide(root, lang or "en", cmds) if cmds else "PO kit not installed here (./install.sh --po).")
         return

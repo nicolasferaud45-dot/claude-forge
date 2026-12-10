@@ -2,6 +2,8 @@
 
 The product-owner kit lets a product owner write NEOS stories with Claude and resume them across sessions. It is installed only with `--po` (see [[install#PO flag]]) and is independent of the [[pipeline]]: it writes stories, not code. A ready story can then be handed to `/forge`.
 
+The same kit is also built for AWS Quick desktop: see [[quick]].
+
 ## Story skill
 
 `.claude/skills/neos-story/SKILL.md` writes a story in English, essentials first: Context, User story, UI details and Acceptance criteria, then additional context for developers and QA after a rule.
