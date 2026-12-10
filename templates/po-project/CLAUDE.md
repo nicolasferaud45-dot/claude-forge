@@ -1,5 +1,5 @@
 # Product owner workspace — working rules
-<!-- forge-po-template: v13 -->
+<!-- forge-po-template: v14 -->
 
 The user is a product owner, new to Claude Code. **Be proactive**: after substantive work on a story
 or epic, propose the next action and say in one sentence why. A plain request gets a plain answer. Ask before any commit, push or merge.
@@ -80,7 +80,7 @@ against the frame with `/check-proposal`, and the PM decides Go, Rework, Hold or
 ## Start of a session
 
 1. Read `CONTEXT.md`.
-2. User names a story → read `story.md`, `notes.md` and every file in its `Depends on` cell.
+2. User names a story → read `story.md`, `notes.md` and Part 1 of each ticket in its `Depends on` cell (up to `## For developers`).
    Summarise in ≤ 5 lines: goal, status, where we are, open questions. Check the current branch;
    offer to switch or create it, and to bring in new commits from `main`.
 3. User names nothing → use the not-Done and set-aside lists the session hook gave you (read `INDEX.md` only for a Done item, or if there is no list; never open each story) and

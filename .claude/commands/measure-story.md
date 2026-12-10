@@ -14,9 +14,9 @@ the conversation that produced it. Read only — change nothing except `metrics.
    `python3 -I <neos-story skill dir>/scripts/story_metrics.py <folder> --root . --csv metrics.csv`
    (the skill dir is the first that exists of `.claude/skills/neos-story`, `.claude/neos-story`,
    `~/.claude/skills/neos-story`, `~/.claude/neos-story`).
-2. Read the folder's `story.md` / `bug.md` / `epic.md`, `analysis.md`, `CONTEXT.md`, `decisions/`, and the
-   stories or epics it depends on. For a `ui-change` story, also the `neos-story` skill's
-   `references/ux-playbook.md`.
+2. Read the folder's `story.md` / `bug.md` / `epic.md`, `CONTEXT.md`, the `decisions/` whose title touches the
+   ticket, and Part 1 of the tickets it depends on (up to `## For developers`); `analysis.md` only to check a claim. For a
+   `ui-change` story, also the `neos-story` skill's `references/ux-playbook.md`, by section (§1–§7).
 3. Score 1–5, each with a one-line reason quoting the story:
    - **testability** — could a tester write a test for every AC as written?
    - **comprehension** — would a developer reading only Part 1 know what to build and how it is checked?
