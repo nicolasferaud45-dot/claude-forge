@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Close the current story - final review, decisions, commit, merge into main
 ---
 

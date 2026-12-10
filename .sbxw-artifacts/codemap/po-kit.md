@@ -28,6 +28,8 @@ Conversation is disposable and files are the memory: each story has a `notes.md`
 
 One session handles one story. A story that depends on another lists it in its `Depends on` cell, and a new session reads the final version from `main` instead of carrying an old conversation. The project `CLAUDE.md` from `templates/po-project/CLAUDE.md` makes Claude propose the end-of-story and change-of-topic routines itself, because the user is new to Claude Code. It never commits, pushes or merges without approval.
 
+Every file lives in its ticket's folder (`stories/`, `bugs/`, `epics/`, `decisions/`, `workflows/`), never in `.sbxw-artifacts/`, which keeps tool output only. sbxw installs a user-level Write hook that blocks any new `.md` or `.html` outside `.sbxw-artifacts/` and tells Claude to move it there; Claude obeyed and story files landed in the wrong place. A project cannot turn off a user-level hook, so the project `CLAUDE.md` tells Claude to create the file in place instead, and `scripts/check.sh` fails if that rule disappears.
+
 ## Read-only code and hand-off
 
 The product owner reads application code but never changes it; the developer's agent turns the story into code.
@@ -35,6 +37,12 @@ The product owner reads application code but never changes it; the developer's a
 Code is cloned under `source/<repo>/`, git-ignored in the PO repository, and `install.sh --po` denies Edit and Write on it (see [[install#PO flag]]). The PO decided this because they cannot review AI-written code, so a merge request from them would make the developer redo the work. The real guarantee is a GitLab token limited to `read_repository`; the deny rules and the `CLAUDE.md` rule are a second layer. Each story records the commit its `file:line` references were read at.
 
 A Ready story is the developer's brief: `/forge <story.md>` keeps its acceptance criteria verbatim as the judge's contract (see [[agents#Roles and tools]]).
+
+## Story detail level
+
+Each story records how much analysis the PO hands to the developer: `frame`, `areas` or `detailed`, chosen at `/new-story` and changeable at any time.
+
+The PO wanted to choose, story by story, whether to go into the code or delegate it. `frame` reads no code and writes no `analysis.md`; `areas` runs one `neos-code-scout` call at medium and names modules and the main risk without `file:line`; `detailed` is the full Impact map below. ACs and test cases do not change with the level. The level sits in the metadata table's `Detail` cell, [[.claude/skills/neos-story/scripts/story_metrics.py]] records it as `detail_level` and flags a `detailed` story without an Impact map, the judge does not mark a `frame` story down for missing code, and `/metrics-review` compares developer questions, first-pass ACs and recette bugs by level, so the PO learns from data how much delegation costs. On the forge side a story without an Impact map makes the scout map from scratch.
 
 ## Impact map
 
@@ -54,11 +62,17 @@ The first version never converged: the PO reached 77 questions on one story, bec
 
 The same playbook reaches the developer side: `install.sh --neos` installs only the playbook (not the PO skills, whose descriptions would load into every developer session), the orchestrator copies it into the run, and `forge-ux` applies it ahead of generic design guidance, so the code is reviewed against the rules the story was written with.
 
-## Technical epics
+## Epics
 
-For a technical project the PO frames and the developer decides: `neos-epic` writes an epic with outcome acceptance criteria, the PO's non-binding directions and questions.
+The PM frames an epic and the developer analyses it: `neos-epic` writes direction, priority, appetite, constraints, scope with no-gos, the impacts that may change it, and outcome ACs.
 
-The PO wanted to initiate projects such as a Java 8 to 21 migration without challenging technical choices. The session's value is a first impact pass on the read-only code, family by family (exchange formats, dates and locales, connections, performance, runtime, dependencies, tests, operations), so the developer misses nothing; each family that applies becomes an Impact map row and an outcome AC. A no-decision rule makes any way of doing it either a labelled PO direction or a question for the developer. The epic folder then serves as the PO's point of answer: `/dev-question` logs each developer question in `questions.md`, classifies it as PO decision, fact or developer decision, and drafts an answer the PO approves.
+The first version, made for a Java 8 to 21 migration, ran a code impact pass of four Opus scouts at high effort and filled an Impact map with `file:line` rows. Moving from PO to product manager, the user found that too detailed: their role is direction, constraints and priority, and the developer (feature lead) does the detailed analysis. The template now follows Shape Up's pitch (appetite as a time budget, no-gos, rabbit holes left to the team) and the epic hypothesis statement (we believe … we will know it when …). The impact radar looks for what changes scope, not code: validated decisions, tickets in flight, `CONTEXT.md` scope, playbook journeys and personas, contracts, and one area-level `neos-code-scout` call at medium as a size signal. The code pass by family survives as a deep impact pass run only when the PM asks. A *Keep the altitude* rule moves detail to directions, questions or notes, once, and [[.claude/skills/neos-story/scripts/story_metrics.py]] counts code-level lines outside the PM's directions so the save hook flags a drift. When the feature lead's plan exceeds the appetite, the PM cuts scope, moves the date or raises the appetite. The epic also carries a *Test focus*: two to five lines saying, at high level, what must be proven before the epic is Done (the journeys behind the ACs, non-regression of *Must not change*, where: TEST, QUAL, which data). The PM asked for it so that testing enters the developer's Definition of Done and estimate rather than being discovered at recette; it names what to prove, never test cases or tools, to keep the altitude. `frame_missing` flags it when empty, and `neos-proposal-check` rates each line `planned`, `partial` or `missing` against the developer's test plan; a missing line means Rework. `/dev-question` logs each developer question in `questions.md`, classifies it as PM decision, fact or developer decision, and drafts an answer the PM approves.
+
+## Measuring epics
+
+An epic is measured twice: its frame when it is written, and the developer's proposal against that frame.
+
+The PM asked how to tell a good epic from a bad one, and how to judge the developer's answer. The frame is measured like a story: [[.claude/skills/neos-story/scripts/story_metrics.py]] records the frame parts still empty (problem, direction and its signal, no-gos, constraints, impacts on scope) and code-level lines outside the PM's directions, and `/measure-story` scores an epic on its own rubric, with an altitude score for detail left to the developer. `/check-proposal` saves the developer's plan in `proposal.md` and has `neos-proposal-check`, an Opus agent that wrote neither, check it: ACs covered, no-gos and constraints kept, the estimate over the appetite as a ratio, PM directions adopted or rejected with a reason, and the impacts the frame missed. It recommends Go, Rework, Hold or Stop, the four outcomes of the team's governance framework, and the PM's decision is recorded under the round with rationale, conditions and actions. Frame misses go to `impacts_missed`, so `/metrics-review` can check whether the frame scores predict proposal outcomes, as it does for stories and recette.
 
 ## PO expertise and directions
 
@@ -132,7 +146,7 @@ The PO wanted these recalled when the current story ends, with the command to co
 
 ## Technical story or epic
 
-Size separates them: one deliverable in one area, about eight ACs or fewer, is a light technical story; several deliveries, areas or repositories, or a migration, is an epic with the PO's impact pass.
+Size separates them: one deliverable in one area, about eight ACs or fewer, is a light technical story; several deliveries, areas or repositories, or a migration, is an epic framed by the PM.
 
 Both leave the solution to the developer.
 

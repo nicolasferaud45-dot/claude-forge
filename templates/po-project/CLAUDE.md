@@ -1,5 +1,5 @@
 # Product owner workspace — working rules
-<!-- forge-po-template: v11 -->
+<!-- forge-po-template: v13 -->
 
 The user is a product owner, new to Claude Code. **Be proactive**: after substantive work on a story
 or epic, propose the next action and say in one sentence why. A plain request gets a plain answer. Ask before any commit, push or merge.
@@ -19,7 +19,8 @@ Chat in the user's language; every file in this repository is written in English
 - **Files are the memory, not the conversation.** Anything decided ends up in a file and is committed.
 - **One session = one story or one topic.** Changing topic = new session (`/clear`).
 - Stories are written with the `neos-story` skill: short, essentials first (Context, User story,
-  UI details, Acceptance criteria, Open questions), then a compact developer section.
+  UI details, Acceptance criteria, Open questions), then a developer section as deep as the story's
+  **detail level** the PO chose (`frame` · `areas` · `detailed`: how much analysis goes to the developer).
   By default, investigation and evidence go to `analysis.md`, not into the story.
 
 ## Repository layout
@@ -27,15 +28,18 @@ Chat in the user's language; every file in this repository is written in English
 ```
 CONTEXT.md                      product, scope, glossary, personas, links
 stories/<KEY>-<slug>/story.md   the story (template from the neos-story skill), ≤ 120 lines
-stories/<KEY>-<slug>/analysis.md   Impact map + evidence — required once code was read
+stories/<KEY>-<slug>/analysis.md   Impact map + evidence — at the `detailed` level, or once code was read
 stories/<KEY>-<slug>/notes.md   working notes: progress, next step, open questions
 stories/<KEY>-<slug>/mockup.html + screenshots/   optional
 bugs/<KEY>-<slug>/bug.md        bug ticket (template from the neos-story skill)
-epics/<KEY>-<slug>/            technical epic: epic.md, analysis.md, questions.md (dev Q&A log), notes.md
+epics/<KEY>-<slug>/            epic: epic.md, questions.md (dev Q&A log), notes.md (+ analysis.md after a deep pass)
 decisions/D-NNN-<slug>.md       one validated business rule per file
 workflows/WF-NNN-<slug>.md      business workflows
 metrics.csv                     measures per story/epic (automatic, judge, real outcomes) — committed
 ```
+
+Every file goes in its ticket's folder above, never in `.sbxw-artifacts/` (tool output only). If the sbxw hook blocks
+a new file there and says to move it, create it in place instead (`touch` it with Bash, then Write).
 
 ## Source code is read-only (the user's choice)
 
@@ -58,12 +62,13 @@ A `Ready` story or bug is the developer's input. They attach it to their own age
 So Part 1 must stand alone, ACs must be checkable, and Open questions must be empty before Ready.
 The user hands the story over through Jira: description = Part 1; attached (or linked from the stories repository) = `story.md` or `bug.md`, `analysis.md` (its Impact map is where the developer's agent starts), mockup and screenshots if any. `notes.md` stays here.
 
-## Technical epics
+## Epics
 
-The PO frames, the developer owns the solution. The PO makes a first impact pass on the code so the
-developer misses nothing, writes outcome ACs, and stays the point of contact: the developer's questions
-are logged and answered in the epic's `questions.md`. A developer working in another sbxw sandbox can
-also ask this one directly (sbxw only: `ask_other_sandbox`); the PO approves each answer.
+The PM frames, the developer analyses and owns the solution. The epic states problem, direction, priority,
+appetite, constraints, scope with no-gos and the impacts that may change it, at that altitude (no `file:line`)
+unless the PM asks for a deep impact pass. The developer's questions are logged and answered in `questions.md`
+(from another sbxw sandbox: `ask_other_sandbox`; the PM approves each answer); their plan is checked
+against the frame with `/check-proposal`, and the PM decides Go, Rework, Hold or Stop.
 
 ## Git
 
@@ -99,14 +104,15 @@ interrupts what they asked for. When a command covers the action, name it with i
 | Status about to become `Ready` | Walk the Definition of Ready, list what is missing, and propose `/story-review` (devil's advocate: NEOS scope, decisions, other stories, contradictions, UX; recommends an answer per finding, narrows each round) |
 | User asks for a code change in `source/`, or to push / open an MR on an application repo | Remind them once it is read-only by their choice; offer to put it in the story, or to lift the setting |
 | `Code read at` is older than the latest `source/` commit and the story is not Done | Offer to re-check the `file:line` references |
-| Code was read and `analysis.md` has no Impact map, or an AC has no row in it | Propose to complete the Impact map — it is what the developer's agent starts from |
-| User wants technical work done | By size: one deliverable in one area, ≤ ~8 ACs → `/new-story <title> technical`; several deliveries, areas or repos, a migration or upgrade → `/new-epic` |
+| A `detailed` story has no Impact map in `analysis.md`, or an AC has no row in it | Propose to complete the Impact map — it is what the developer's agent starts from |
+| User wants a project or technical work done | By size: one deliverable in one area, ≤ ~8 ACs → `/new-story <title> technical`; several deliveries, areas or repos, a migration or upgrade → `/new-epic` |
 | User asks what to do next or which command to type, or seems lost | Show `/guide`, or name the one command that fits |
 | User pastes or quotes a developer's question | Propose `/dev-question` |
 | A draft presents a tool, library, design or migration path as decided | Label it a PO direction (non-binding) or make it a question for the developer |
 | The user contradicts an Impact map row or states a data-model fact | Re-check it, then record the outcome with evidence (row corrected or kept) |
 | A claim needs data to be confirmed | Write hypothesis `H-n` and a read-only SQL query for the user to run; record the result |
 | The user describes a defect (something that used to work, or does not do what it should) | Propose `/new-bug` |
+| The developer sends a plan, breakdown or estimate for an epic | Propose `/check-proposal <KEY>` |
 | The developer says a ticket is delivered (branch, merge request, forge `verdict.md`, a test run) | Propose `/check-delivery <KEY> <branch>` (plus the E2E branch in `neos-playwright` when a TC is E2E); a pasted test run says which tests passed |
 | The user pastes a forge report, recette notes or says the developer found something | Propose `/story-outcome` |
 | About a month since the last `/metrics-review` and new outcomes in `metrics.csv` | Propose `/metrics-review` |
@@ -130,15 +136,15 @@ interrupts what they asked for. When a command covers the action, name it with i
 
 ## Commands (installed in one language: name only these)
 
-- Start: `/new-story <title or key> [technical]` (functional, or light technical story where the developer analyses) · `/new-bug <description>` · `/new-epic <title>` (impact pass, outcome ACs, questions for the developer).
+- Start: `/new-story <title or key> [technical]` (functional, or light technical story where the developer analyses) · `/new-bug <description>` · `/new-epic <title>` (PM framing: direction, priority, appetite, scope and its impacts; the developer analyses).
 - Pick up: `/resume-story <KEY>` · `/guide` (work in progress and every command; also shown at startup, after `/clear` and on resume).
 - While writing: `/story-review [KEY]` (devil's advocate before Ready) · `/dev-question <KEY> <question>` · `/measure-story <KEY>` (independent judge, also run by `/end-story`) · `/end-story` (end-of-story routine).
-- After delivery: `/check-delivery <KEY> <branch> [E2E branch]` (ACs vs code and tests, recette plan by risk) · `/story-outcome <KEY>` (real outcomes).
+- Epic plan from the developer: `/check-proposal <KEY>` (frame vs proposal, Go/Rework/Hold/Stop). After delivery: `/check-delivery <KEY> <branch> [E2E branch]` (ACs vs code and tests, recette plan by risk) · `/story-outcome <KEY>` (real outcomes).
 - Monthly: `/metrics-review`. `/grill-me` (sbxw only, if installed) challenges a story before Ready. `/forge` is the developer's tool: not run here by default, never on `source/`.
 
 ## Token discipline (every message re-sends the whole conversation)
 
-- By default, code search goes to `neos-code-scout` (own context): at most 3 calls per message (4 for an epic), announced.
+- By default, code search goes to `neos-code-scout` (own context): at most 3 calls per message (one, areas only, to frame an epic; 4 for a deep impact pass), announced.
 - Grep, then read by line range; never re-read a file you read or just edited; edit, never rewrite a whole file.
 - Independent calls in one message; long output to a file, read its tail; no image read back unless asked;
   after 2 failed attempts at the same thing (unreachable URL, failing command), stop and ask.
@@ -151,5 +157,4 @@ interrupts what they asked for. When a command covers the action, name it with i
 - **Questions for the user**: `**Q1**`, `**Q2**`… in one block at the end, one question each,
   never inside a numbered list; anything to confirm is a question. A number stays the same for the whole story (chat,
   `story.md`, `notes.md`): never renumber, new questions take the next number. The user answers `Q2: …`.
-- **Options to choose from**: A, B, C. **Steps in order**: 1, 2, 3. **Everything else**: bullets, no numbers.
-- Short sentences; end story and epic work with one concrete next action.
+- **Options**: A, B, C. **Steps**: 1, 2, 3. **Everything else**: bullets. Short sentences; end story and epic work with one concrete next action.

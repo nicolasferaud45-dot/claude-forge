@@ -6,10 +6,11 @@ fr	new-story	nouvelle-story	<titre ou clé Jira> [technique]	Créer une story NE
 fr	resume-story	reprendre	<KEY>	Reprendre une story, un bug ou un epic : le recharger avec ses notes et ses dépendances
 fr	end-story	fin-story	-	Clôturer la story en cours : revue finale, décisions, commit, fusion dans main
 fr	new-bug	nouveau-bug	<description courte ou clé Jira>	Ticket de bug NEOS : scénario, actuel vs attendu, impact, depuis quand, causes probables, pistes non contraignantes
-fr	new-epic	nouvel-epic	<titre, ex. "Migrer NEOS de Java 8 à 21"> [clé Jira]	Lancer un epic technique : première passe d'impact sur le code, AC de résultat, questions pour le développeur
+fr	new-epic	nouvel-epic	<titre, ex. "Migrer NEOS de Java 8 à 21"> [clé Jira]	Cadrer un epic en PM : direction, priorité, budget de temps, contraintes, périmètre et no-go, impacts sur le périmètre ; le développeur fait l'analyse détaillée
 fr	dev-question	question-dev	<KEY> <la question du développeur, collée>	Consigner la question d'un développeur sur un epic ou une story et préparer ta réponse
 fr	story-review	revue-story	[KEY] (par défaut : la story de la branche courante)	Avocat du diable avant Ready : scope NEOS, cohérence avec les décisions et les autres stories, contradictions, ergonomie (playbook UX), par un agent indépendant
 fr	measure-story	mesure-story	<KEY>	Mesurer une story ou un epic : mesures automatiques + notes d'un juge indépendant, dans metrics.csv
+fr	check-proposal	verifier-proposition	<KEY> [proposition du développeur, collée, ou son chemin ou lien]	Vérifier la proposition du développeur pour un epic contre ton cadrage : AC couverts, no-go, budget de temps, pistes, ce que le cadrage a raté ; recommandation Go, Rework, Hold ou Stop
 fr	check-delivery	verifier-livraison	<KEY> <branche, commit ou merge request> [branche E2E dans neos-playwright]	Vérifier une livraison contre ses AC et obtenir un plan de recette proportionné au risque, avec un indice de confiance
 fr	story-outcome	resultat-story	<KEY> [colle le rapport forge ou tes notes de recette]	Enregistrer les résultats réels d'une story (rapport forge, recette, impacts trouvés par le dev) dans metrics.csv
 fr	metrics-review	bilan-mesures	-	Bilan mensuel de metrics.csv : les notes du juge prédisent-elles les résultats ? Où Claude se trompe-t-il ?
@@ -18,10 +19,11 @@ es	new-story	nueva-historia	<título o clave Jira> [técnica]	Crear una historia
 es	resume-story	retomar	<KEY>	Retomar una historia, un bug o una épica: recargarla con sus notas y sus dependencias
 es	end-story	cerrar-historia	-	Cerrar la historia en curso: revisión final, decisiones, commit, fusión en main
 es	new-bug	nuevo-bug	<descripción corta o clave Jira>	Ticket de bug NEOS: escenario, actual vs esperado, impacto, desde cuándo, causas probables, pistas no vinculantes
-es	new-epic	nueva-epica	<título, p. ej. "Migrar NEOS de Java 8 a 21"> [clave Jira]	Iniciar una épica técnica: primer análisis de impacto en el código, AC de resultado, preguntas para el desarrollador
+es	new-epic	nueva-epica	<título, p. ej. "Migrar NEOS de Java 8 a 21"> [clave Jira]	Encuadrar una épica como PM: dirección, prioridad, presupuesto de tiempo, restricciones, alcance y exclusiones, impactos en el alcance; el desarrollador hace el análisis detallado
 es	dev-question	pregunta-dev	<KEY> <la pregunta del desarrollador, pegada>	Registrar la pregunta de un desarrollador sobre una épica o historia y preparar tu respuesta
 es	story-review	revision-historia	[KEY] (por defecto: la historia de la rama actual)	Abogado del diablo antes de Ready: alcance de NEOS, coherencia con decisiones y otras historias, contradicciones, ergonomía (playbook UX), por un agente independiente
 es	measure-story	medir-historia	<KEY>	Medir una historia o épica: medidas automáticas + notas de un juez independiente, en metrics.csv
+es	check-proposal	verificar-propuesta	<KEY> [propuesta del desarrollador, pegada, o su ruta o enlace]	Verificar la propuesta del desarrollador para una épica contra tu encuadre: AC cubiertos, exclusiones, presupuesto de tiempo, direcciones, lo que el encuadre no vio; recomendación Go, Rework, Hold o Stop
 es	check-delivery	verificar-entrega	<KEY> <rama, commit o merge request> [rama E2E en neos-playwright]	Verificar una entrega contra sus AC y obtener un plan de pruebas de aceptación según el riesgo, con un nivel de confianza
 es	story-outcome	resultado-historia	<KEY> [pega el informe de forge o tus notas de pruebas]	Registrar los resultados reales de una historia (informe forge, pruebas, impactos que encontró el desarrollador) en metrics.csv
 es	metrics-review	balance-metricas	-	Balance mensual de metrics.csv: ¿las notas del juez predicen los resultados? ¿Dónde se equivoca Claude?

@@ -13,10 +13,12 @@ Create a new story for: $ARGUMENTS
 2. Load the `neos-story` skill: for a technical story, its section "Light technical story" and
    `technical-story-template.md` only (not the UX playbook or the examples). Defaults: my explicit requests win.
 3. Key: the Jira key if given, otherwise the next free `US-NNN` under `stories/`.
-4. Ask me, in one go, at most 3 questions, only for what I have not given:
-   - functional: context, persona and goal, screen/UI touched, and which stories or decisions it depends on;
-   - technical: the need and why now (with a number if possible), constraints that must hold, how we will
-     know it is done.
+4. Ask me, in one go, at most 4 questions, only for what I have not given:
+   - functional: context, persona and goal, screen/UI touched, which stories or decisions it depends on —
+     and the detail level (`frame`, `areas`, `detailed`: how much analysis I hand to the developer), with
+     your recommendation and why;
+   - technical (always the `frame` level): the need and why now (with a number if possible), constraints
+     that must hold, how we will know it is done.
 5. Create `stories/<KEY>-<slug>/story.md` from the template (status `Draft`) and `notes.md`.
    Technical: target ≤ 40 lines, and no code search (the developer's analysis covers it). If I ask for it,
    use `neos-code-scout` once and keep its result in `notes.md`, not in the story. Check the ACs: pass/fail,

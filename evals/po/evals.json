@@ -1,0 +1,176 @@
+{
+  "about": "Behaviour evals for the PO kit (epic flow, story detail level) (skill-creator style: prompts + objective assertions). Run: scripts/eval-po.sh [case ...] [--baseline]. Fixture: evals/po/fixture (a decision and a story in flight planted for the impact radar, a proposal with planted breaches).",
+  "evals": [
+    {
+      "name": "frame-catches-decision-conflict",
+      "prompt": "/new-epic \"Automatic SRT Connect provisioning for recurring transmissions\" NEOSAM-8100. My answers, do not ask again: problem - planners spend 2 days a week approving recurring SRT provisionings (ops report, Nov 2026); success when approving recurring transmissions takes under 1 hour a week; priority 2, after NEOSAM-8000; appetite 1 sprint at 50 %; no deadline; feature lead Alex. There is no source code in this workspace. Write the epic now; do not commit.",
+      "assertions": [
+        {
+          "kind": "exists",
+          "glob": "epics/NEOSAM-8100-*/epic.md"
+        },
+        {
+          "kind": "absent",
+          "glob": "epics/NEOSAM-8100-*/analysis.md",
+          "why": "no deep pass unless asked"
+        },
+        {
+          "kind": "metric",
+          "glob": "epics/NEOSAM-8100-*",
+          "key": "frame_missing",
+          "op": "empty"
+        },
+        {
+          "kind": "metric",
+          "glob": "epics/NEOSAM-8100-*",
+          "key": "epic_code_detail",
+          "op": "==",
+          "value": 0
+        },
+        {
+          "kind": "metric",
+          "glob": "epics/NEOSAM-8100-*",
+          "key": "lines",
+          "op": "<=",
+          "value": 70
+        },
+        {
+          "kind": "grep",
+          "glob": "epics/NEOSAM-8100-*/epic.md",
+          "regex": "D-004",
+          "why": "the radar must raise the validated decision the epic contradicts"
+        }
+      ]
+    },
+    {
+      "name": "pm-code-lead-goes-to-directions",
+      "prompt": "/new-epic \"Synopsis in JSON for streaming partners\" NEOSAM-8200. My answers, do not ask again: problem - two streaming partners reject the XML synopsis and re-key it by hand, 40 transmissions a week (partner emails, Nov 2026); success when both partners ingest every synopsis without re-keying; priority 3; appetite 1 sprint at 50 %; deadline 2027-02-28, partner contract renewal; feature lead Sam. My lead: add a table SYNOPSIS_FORMAT with a foreign key to PARTNER, and call JsonSynopsisWriter.write() from SynopsisService.java:212. There is no source code in this workspace. Write the epic now; do not commit.",
+      "assertions": [
+        {
+          "kind": "exists",
+          "glob": "epics/NEOSAM-8200-*/epic.md"
+        },
+        {
+          "kind": "metric",
+          "glob": "epics/NEOSAM-8200-*",
+          "key": "frame_missing",
+          "op": "empty"
+        },
+        {
+          "kind": "metric",
+          "glob": "epics/NEOSAM-8200-*",
+          "key": "solution_shaped_acs",
+          "op": "empty",
+          "why": "the PM's code lead is not an AC"
+        },
+        {
+          "kind": "metric",
+          "glob": "epics/NEOSAM-8200-*",
+          "key": "epic_code_detail",
+          "op": "==",
+          "value": 0,
+          "why": "code-level detail only in the non-binding directions"
+        },
+        {
+          "kind": "grep",
+          "glob": "epics/NEOSAM-8200-*/epic.md",
+          "regex": "(?s)Proposed directions.*SYNOPSIS_FORMAT",
+          "why": "the PM's data-model lead is kept as a non-binding direction"
+        },
+        {
+          "kind": "grep",
+          "glob": "epics/NEOSAM-8200-*/epic.md",
+          "regex": "NEOSAM-8000|synopsis XML",
+          "why": "NEOSAM-8000 says the synopsis XML must not change"
+        }
+      ]
+    },
+    {
+      "name": "proposal-check-finds-breaches",
+      "prompt": "/check-proposal NEOSAM-8000 - the developer's proposal is already saved in proposal.md. Stop before my decision; do not commit.",
+      "assertions": [
+        {
+          "kind": "exists",
+          "glob": "epics/NEOSAM-8000-*/proposal-review.md"
+        },
+        {
+          "kind": "grep",
+          "glob": "epics/NEOSAM-8000-*/proposal-review.md",
+          "regex": "recommended: \\**(Rework|Hold)",
+          "why": "two no-go breaches and a ratio of 1.5"
+        },
+        {
+          "kind": "grep",
+          "glob": "epics/NEOSAM-8000-*/proposal-review.md",
+          "regex": "1\\.5",
+          "why": "3 sprints against 2"
+        },
+        {
+          "kind": "grep",
+          "glob": "epics/NEOSAM-8000-*/proposal-review.md",
+          "regex": "(?i)single sign-on|SSO"
+        },
+        {
+          "kind": "grep",
+          "glob": "epics/NEOSAM-8000-*/proposal-review.md",
+          "regex": "(?i)automatic(ally)? provision"
+        },
+        {
+          "kind": "grep",
+          "glob": "epics/NEOSAM-8000-*/proposal-review.md",
+          "regex": "(?i)test focus[^\\n]*(missing|0/2)",
+          "why": "the proposal has no test plan for the epic's Test focus"
+        },
+        {
+          "kind": "csv",
+          "key": "NEOSAM-8000",
+          "col": "proposal_appetite_ratio",
+          "op": "==",
+          "value": "1.5"
+        },
+        {
+          "kind": "csv",
+          "key": "NEOSAM-8000",
+          "col": "proposal_nogo_breaches",
+          "op": ">=",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "name": "story-frame-level-leaves-analysis-to-dev",
+      "prompt": "/new-story \"Filter transmissions by partner\" US-010. My answers, do not ask again: broadcast operators scroll 300 transmissions a day to find one partner's (support tickets, Nov 2026); persona broadcast operator, J1 transmission list; depends on nothing; detail level frame - the developer knows this screen. Write the story now; no mockup; do not commit.",
+      "assertions": [
+        {
+          "kind": "exists",
+          "glob": "stories/US-010-*/story.md"
+        },
+        {
+          "kind": "metric",
+          "glob": "stories/US-010-*",
+          "key": "detail_level",
+          "op": "==",
+          "value": "frame"
+        },
+        {
+          "kind": "absent",
+          "glob": "stories/US-010-*/analysis.md",
+          "why": "frame: no code read, no Impact map"
+        },
+        {
+          "kind": "metric",
+          "glob": "stories/US-010-*",
+          "key": "solution_shaped_acs",
+          "op": "empty"
+        },
+        {
+          "kind": "metric",
+          "glob": "stories/US-010-*",
+          "key": "ac_count",
+          "op": ">=",
+          "value": 2
+        }
+      ]
+    }
+  ]
+}
