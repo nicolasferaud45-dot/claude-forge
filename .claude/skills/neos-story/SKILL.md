@@ -92,8 +92,8 @@ this story as its brief and its judge grades the code against these ACs, so Part
 user wants it in the story.
 
 **Warn when a story should be split** (once, with a proposed breakdown; the user decides whether splitting is worth it): it still runs past ~120
-lines after evidence moved to `analysis.md`; it has 10 or more ACs; its ACs form groups that
-could be delivered and accepted separately; or it spans several screens, journeys or Impact map areas.
+lines after evidence moved to `analysis.md`; it has 10 or more ACs; its ACs form groups that could be delivered and accepted separately; or it spans several screens, journeys or Impact map areas.
+**Challenge the request** the same way, once, with the source: it belongs inside an existing feature or ticket, should merge with another, or goes against `CONTEXT.md` scope, a decision or a playbook rule.
 
 ## The PO's knowledge, hypotheses and directions
 

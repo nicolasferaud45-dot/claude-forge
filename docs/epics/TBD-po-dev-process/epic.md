@@ -55,6 +55,12 @@ Diagram: `.sbxw-artifacts/archify/workflow-po-dev-handoff-20261120-071813/po-dev
 - Open questions are raised before work starts, and answered by the PO through the question log.
 - The developer decides the solution, the breakdown into stories, the order and the estimates.
 - The developer says which points need a PO decision, early.
+- **The developer challenges the request too**, as the PO does before handing it over, whatever it asks, with the evidence:
+  - it should extend an existing feature, screen or flow rather than add a new one;
+  - it overlaps another feature or ticket and should merge with it, or share one concept;
+  - it goes against NEOS scope, a validated decision or a UX playbook rule;
+  - the PO's direction is too narrow for the outcome (only optimise, when restructure or rethink would serve better).
+  Each one goes to the PO as a question, before coding; the PO decides. `/forge` raises them (brief *Fit*, critic) and lists them in its report.
 - The work is checked against the acceptance criteria, not against the PO's idea of the code.
 
 ## Proposed directions (PO, non-binding — the developer decides)

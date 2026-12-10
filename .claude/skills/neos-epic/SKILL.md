@@ -58,18 +58,26 @@ later. Not: an analysis.
    default **one** `neos-code-scout` call at `effort: "medium"` asking for areas and modules only — no
    `file:line` rows. Each finding becomes a row of *Impacts on scope* with a proposed handling: no-go,
    dependency, question for the developer, or PM decision. Say in one line what you launch.
-4. **Widen the solution space** — when the PM brings a solution, or states the problem as one, challenge
-   it once in the chat before writing, at product altitude (the how stays the developer's):
-   - Restate the need behind it (who waits or suffers, the outcome), then ask whether the idea reaches the
-     whole outcome or a part of it, and what we would do if the feature were designed today.
+4. **Challenge the request** — every epic, whatever it asks (a new feature, a change, a fix, a migration),
+   once in the chat before writing, at product altitude (the how stays the developer's). Restate the need
+   behind it (who waits or suffers, the outcome), then check its **fit**, each point with its source:
+   - **Integrate** — does an existing feature, screen or flow already do part of it, so it should extend
+     that one rather than add a new one?
+   - **Merge** — does it overlap a ticket in flight or another request, so they should be one epic, or one
+     shared concept for similar features (another entity, screen or flow; glossary, decisions, `INDEX.md`,
+     the area-level scout answer)?
+   - **NEOS logic** — does it go against `CONTEXT.md` scope or personas, a validated decision, or a UX
+     playbook rule? Say so plainly and offer to reshape it, park it or make it a no-go.
+   The PM decides; their answer goes to *Proposed directions* or *Impacts on scope*.
+   **Widen the solution space** — when the PM brings a solution, or states the problem as one:
+   - Ask whether the idea reaches the whole outcome or a part of it, and what we would do if the feature
+     were designed today.
    - Offer 2–3 directions at different levels, the PM's own included: **optimise** (make the current feature
      work better, e.g. faster queries, a cache), **restructure** (change how it is delivered, e.g. split an
      API, add steps, make it asynchronous, pre-compute), **rethink** (change what the user gets or does,
-     e.g. another journey, less data, another trigger). For each: what it solves, what it leaves open, and
-     its **functional impacts** (users, journeys, consumers of an API or file, data, operations).
-   - **Generalise** — look in the glossary, decisions, `INDEX.md` and the area-level scout answer for
-     features that do the same thing elsewhere (another entity, screen or flow); propose one shared concept
-     or grouping, with what it would merge, as a direction or a question.
+     e.g. another journey, less data, another trigger), **generalise** (the shared concept found above).
+     For each: what it solves, what it leaves open, and its **functional impacts** (users, journeys,
+     consumers of an API or file, data, operations).
    - The PM keeps what they want in *Proposed directions*, each tagged. Every functional impact of a kept
      direction becomes a row of *Impacts on scope*, so development does not discover it. The epic always
      invites the developer to propose another approach, broader or narrower.

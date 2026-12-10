@@ -105,7 +105,7 @@ Script : `.claude/skills/neos-story/scripts/story_metrics.py <dossier> [--csv me
 | forge-judge | vérifie chaque AC, note, ship/rework, écrit les leçons, et un **plan de recette** (AC → test qui le prouve, non-régression par risque, confiance) à joindre au ticket | Fable 5.2 | dernier verrou, appelé 1-2 fois |
 | neos-delivery-check | côté PO : vérifie une livraison contre les AC et transforme le risque calculé en plan de recette | Opus 5.5 (high) | indépendant du dev ; une erreur ici coûte un bug en production |
 | neos-proposal-check | côté PM : vérifie la proposition du dev pour un epic contre le cadrage, recommande Go / Rework / Hold / Stop | Opus 5.5 (high) | n'a écrit ni l'epic ni le plan ; ne juge pas la solution technique, seulement si le plan livre le cadrage |
-| neos-story-critic | côté PO : avocat du diable avant Ready (scope NEOS, décisions, autres stories, contradictions, ergonomie), au plus 10 constats sourcés | Opus 5.5 (high) | n'a pas écrit la story ; contexte séparé, la session ne reçoit que le tableau |
+| neos-story-critic | côté PO : avocat du diable avant Ready (scope NEOS, décisions, autres stories, intégrer ou fusionner avec une fonctionnalité existante, contradictions, ergonomie), au plus 10 constats sourcés | Opus 5.5 (high) | n'a pas écrit la story ; contexte séparé, la session ne reçoit que le tableau |
 
 ## Boucles de rétroaction (toutes plafonnées)
 1. Design : architect ⇄ critic (≤ 2 tours) + validation humaine du plan

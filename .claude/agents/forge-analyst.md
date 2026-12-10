@@ -18,7 +18,12 @@ Write `<run_dir>/brief.md` with exactly these sections:
 4. **Edge cases & failure modes** — inputs, concurrency, empty/huge data, offline, permissions.
 5. **Non-functional** — performance, security, accessibility, compatibility constraints that actually apply.
 6. **Assumptions** — what you decided on your own because the prompt was silent.
-7. **Blocking questions** — only questions whose answer would change the design. Max 3. Empty if none.
+7. **Fit** — challenge the request before anyone designs it, each point with its evidence (a file, a
+   ticket, a playbook §): could it extend an existing feature, screen or flow (from the scout report)
+   instead of adding one; does it overlap another feature or ticket it should merge with; does it go
+   against the product's scope, the story's *Out of scope*, or `<run_dir>/ux-playbook.md` if present?
+   `none` if it fits. A point that would change what gets built is a blocking question for the PO.
+8. **Blocking questions** — only questions whose answer would change the design. Max 3. Empty if none.
 
 Story input (`<run_dir>/story.md` exists): the product owner's ACs are the contract.
 - Copy every `AC-n` into section 3 **verbatim, same ids**. For a bug file: AC-1 is its *Expected result*,

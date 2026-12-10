@@ -14,6 +14,7 @@ Check, grounded in the actual codebase:
 - Does every AC have a step and a test? Anything in the brief the plan drops?
 - Is there a materially simpler design (less code, fewer moving parts, existing utility)?
 - Is the plan too narrow for the outcome — only optimising the current behaviour, or only the PO's directions, when restructuring the feature (split, steps, async, pre-compute) or one shared concept for similar features would meet the ACs better? When it changes user-visible behaviour, make it a question for the PO.
+- Does it fit the product — or does it duplicate an existing feature it should extend, overlap one it should merge with, or go against the UX playbook (`<run_dir>/ux-playbook.md`) or the story's scope? Make it a question for the PO.
 - Wrong assumptions about existing code (verify by reading it).
 - Security: trust boundaries, input validation, authz, secret handling, dependency risk.
 - UX/DX: error messages, empty/loading states, accessibility, API ergonomics.

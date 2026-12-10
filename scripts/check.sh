@@ -101,6 +101,10 @@ grep -q 'at most 3 per message' .claude/skills/neos-story/SKILL.md && grep -q 'a
   || fail "PO skills lost the per-message cap on neos-code-scout calls (token discipline)"
 for f in .claude/skills/neos-story/SKILL.md .claude/skills/neos-epic/SKILL.md templates/po-project/CLAUDE.md; do
   grep -q 'never inside a numbered list' "$f" || fail "$f: question numbering rule (Q1, Q2… never in a numbered list) missing"; done
+grep -q 'Challenge the request' .claude/skills/neos-epic/SKILL.md && grep -q 'Challenge the request' .claude/skills/neos-story/SKILL.md \
+  && grep -q '^7. \*\*Fit\*\*' .claude/agents/forge-analyst.md && grep -q 'Does it fit the product' .claude/agents/forge-critic.md \
+  && grep -q '^6. \*\*Fit\*\*' .claude/agents/neos-story-critic.md \
+  || fail "every request is challenged (integrate, merge, NEOS logic) by the PO kit and by forge"
 grep -q 'Widen the solution space' .claude/skills/neos-epic/SKILL.md && grep -q 'optimise · restructure · rethink · generalise' .claude/skills/neos-epic/epic-template.md \
   && grep -q 'Solution space' .claude/agents/neos-story-critic.md && grep -q 'too narrow for the outcome' .claude/agents/forge-critic.md \
   || fail "epics must widen the PM's solution (optimise, restructure, rethink, generalise) and forge must challenge a narrow plan"

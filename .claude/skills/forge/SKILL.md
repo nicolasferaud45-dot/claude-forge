@@ -73,7 +73,7 @@ Pick the pipeline from the triage (flags override):
 
 | size | analyst | architect | critic rounds | tester | reviewers | judge |
 |---|---|---|---|---|---|---|
-| S | skip — you write a 5-line brief with ACs | skip — add a `## Steps` list (≤ 5) to the brief; the builder works from it | 0 | yes | reviewer (+security if sensitive) | yes |
+| S | skip — you write a 5-line brief with ACs, plus a `Fit:` line when the scout found a feature it should extend or merge with | skip — add a `## Steps` list (≤ 5) to the brief; the builder works from it | 0 | yes | reviewer (+security if sensitive) | yes |
 | M | yes | 2–3 options | ≤ 1 | yes | reviewer + security if sensitive + ux if has_ui | yes |
 | L | yes | 2–3 options | ≤ 2 | yes | reviewer + security + ux if has_ui | yes |
 
@@ -178,6 +178,7 @@ Lead with what now works and how to try it (a command or URL). Then, short:
 - tests still to write in another repository (the tester's `OTHER_REPO` entries, e.g. E2E in `neos-playwright`), one line each with its TC id — the developer writes them there before delivery
 - loop counts (critique rounds, test iterations, review iterations) — visible feedback on the pipeline itself
 - models and efforts actually used per role (from `models.txt`), Fable fallback included
+- fit challenges (brief §7, critic): feature to extend or merge with, scope or playbook conflict, and the PO's answer if asked
 - PO directions (story input): adopted or rejected, with the reason, the option of the architect's own if chosen, and the functional impacts of the chosen option — the PO does not read `plan.md`
 - residual risks and minor findings not fixed
 - path to `$RUN/` for full artifacts
