@@ -106,9 +106,11 @@ The PO found replies mixing a numbered list with Q-labels inside it, then answer
 
 ## Light technical story
 
-`/tech-story` is the fast path for technical work the PO hands over whole: need, requirements and outcome ACs in about 40 lines; the developer owns the analysis, design and code.
+`/new-story <title> technical` is the fast path for technical work the PO hands over whole: need, requirements and outcome ACs in about 40 lines; the developer owns the analysis, design and code.
 
 The PO asked for it because the full story and the epic both make the PO do a first impact pass. Here the template has no Impact map, no `analysis.md` and no PO directions, and the command does no code search unless asked. Industry practice for technical and enabler stories says the same: state the need with its value, write ACs as pass/fail outcomes, never as a solution, and when no AC can be pass/fail, make it a timeboxed spike. It lives in `stories/` and uses the story kind, so measures, `INDEX.md` and `/forge <story.md>` work unchanged; `scripts/check.sh` caps the template at 45 lines.
+
+It was a separate `/tech-story` command until the PO found the `/` menu too long: it is now a kind of `/new-story`, chosen by a word in the arguments or by a plainly technical title, and asked when unsure. The installer removes the old command files, and a parked `(tech-story)` item is recalled as `/new-story "<title>" technical`. For the same reason the `neos-story` and `neos-epic` skills are `user-invocable: false`: Claude still loads them, but the menu shows only the commands that start or follow the work.
 
 ## Delivery check
 

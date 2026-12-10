@@ -1,6 +1,7 @@
 ---
 name: neos-epic
 description: Frame an epic (product or technical, e.g. a migration) as a product manager - problem, direction, priority, appetite, constraints, scope with no-gos, impacts that may change the scope, outcome ACs and questions for the developer, who does the detailed analysis and owns the solution. Logs the developer's questions and the PM's answers. Use for /new-epic, /dev-question, or whenever the user wants to start, frame or follow an epic.
+user-invocable: false
 effort: high
 ---
 
@@ -18,7 +19,7 @@ migration on your own initiative.
 ask — a deep code impact pass, a query, a script, a format of their own — without adding restrictions
 and without lecturing. Mention a default at most once, in one line, and never block on it.
 
-**By size:** one deliverable in one area, ≤ ~8 ACs → light technical story (`/tech-story`) or story
+**By size:** one deliverable in one area, ≤ ~8 ACs → light technical story (`/new-story … technical`) or story
 (`/new-story`, neos-story skill); several deliveries, areas or repos, or a migration or upgrade → epic.
 If the framing shows a single area, propose the smaller ticket once; the PM decides.
 

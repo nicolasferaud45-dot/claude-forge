@@ -1,6 +1,7 @@
 ---
 name: neos-story
 description: Write or update a NEOS user story (with its Impact map analysis when code is read, and optionally an HTML mockup) in English - short story, essentials first (Context, user story, UI details, acceptance criteria, open questions), then a compact developer section; investigation goes to a separate analysis file. Use when the user asks to write, refine, shorten, review or finish a NEOS story, ticket, US, mockup or acceptance criteria.
+user-invocable: false
 effort: high
 ---
 
@@ -164,12 +165,11 @@ since `Code read at`, instead of exploring from zero. So:
 
 ## Light technical story
 
-`/tech-story` writes a technical story at the `frame` level from `technical-story-template.md`: need (quantified,
-with a "so that"), requirements as testable constraints, outcome ACs, out of scope, open questions — about 40
-lines; no code search, Impact map or Proposed directions unless asked. An AC is pass/fail and never names a tool,
-library or design; if none can be, propose a timeboxed spike. **Technical work, by size:** one deliverable in one area, ≤ ~8 ACs →
-light technical story; several deliveries, areas or repos, or a migration or upgrade → epic (`/new-epic`), where the
-PO makes a first impact pass. A technical story that outgrows that → propose the epic once; the PO decides.
+`/new-story … technical` writes a technical story at the `frame` level from `technical-story-template.md`: need
+(quantified, with a "so that"), requirements as testable constraints, outcome ACs, out of scope, open questions —
+about 40 lines; no code search, Impact map or Proposed directions unless asked. An AC is pass/fail and never names
+a tool, library or design; if none can be, propose a timeboxed spike. **By size:** one deliverable in one area,
+≤ ~8 ACs → light technical story; more deliveries, areas or repos, or a migration → propose `/new-epic` once.
 
 ## Bugs
 

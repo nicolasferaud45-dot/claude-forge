@@ -125,6 +125,10 @@ grep -q 'Ready, not perfect' .claude/agents/neos-story-critic.md && grep -q '^##
   && grep -q 'Known uncertainties' .claude/commands/story-review.md && grep -q 'Known uncertainties' .claude/skills/neos-story/story-template.md \
   && ! grep -q 'Assume there is a problem' .claude/agents/neos-story-critic.md \
   || fail "story critic must converge: Ready-not-perfect bar, settled points, narrowing rounds, recommended answers, side notes"
+for s in neos-story neos-epic; do grep -q '^user-invocable: false' ".claude/skills/$s/SKILL.md" \
+  || fail "$s skill must stay out of the / menu (user-invocable: false): the commands start the work"; done
+[ ! -e .claude/commands/tech-story.md ] && grep -q 'technical' .claude/commands/new-story.md \
+  || fail "light technical stories are a kind of /new-story, not a separate command"
 for w in '| Status | Priority | Appetite |' '**No-gos:**' '## Impacts on scope' '## Expected from the feature lead' '## Test focus (Definition of Done'; do
   grep -qF "$w" .claude/skills/neos-epic/epic-template.md || fail "epic template lost the PM frame: $w"; done
 grep -q 'Keep the altitude' .claude/skills/neos-epic/SKILL.md && grep -q 'only when the PM asks' .claude/skills/neos-epic/SKILL.md \
@@ -150,7 +154,7 @@ mkdir -p "$T/po" "$T/neos" "$T/plain" "$T/home/.claude/skills"
 for f in CLAUDE.md CONTEXT.md .gitignore .claude/settings.json .claude/agents/neos-code-scout.md .claude/agents/neos-doc-scout.md \
          .claude/skills/neos-story/SKILL.md .claude/skills/neos-epic/SKILL.md .claude/commands/nouvel-epic.md \
          .claude/hooks/story-metrics.sh .claude/hooks/session-guard.sh .claude/commands/mesure-story.md \
-         .claude/commands/story-technique.md .claude/commands/aide.md .claude/hooks/po-guide.py .claude/skills/neos-story/technical-story-template.md \
+         .claude/commands/aide.md .claude/hooks/po-guide.py .claude/skills/neos-story/technical-story-template.md \
          .claude/commands/verifier-livraison.md .claude/agents/neos-delivery-check.md .claude/commands/verifier-proposition.md .claude/agents/neos-proposal-check.md .claude/forge/change_risk.py; do
   [ -e "$T/po/$f" ] || fail "install --po: missing $f"; done
 python3 -m json.tool "$T/po/.claude/settings.json" >/dev/null 2>&1 || fail "install --po: settings.json is not valid JSON"
