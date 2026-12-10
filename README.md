@@ -58,6 +58,16 @@ Règles d'or : **les fichiers sont la mémoire, pas la conversation** · une ses
 
 Playbooks : `.claude/skills/neos-story/references/` (version agent) et `docs/playbooks/neos-product-ux-playbook.html` (version complète, à ouvrir dans un navigateur).
 
+## Kit PO sur AWS Quick desktop
+
+Le kit PO (pas le pipeline `/forge`) se construit aussi pour AWS Quick desktop : `python3 scripts/build-quick.py
+--lang fr` écrit dans `dist/quick/` un dossier `neos-po/` à importer (**Customize → Skills → Create → From
+folder**) et les instructions de quatre agents de revue (critique, proposition, livraison, juge) à créer à la
+main. Les modèles, règles et commandes viennent de `.claude/` : une seule source. Les commandes se tapent sans
+`/` (`nouvelle-story NEOSAM-1234`), les agents de revue tournent dans une nouvelle conversation, les scripts
+de mesure sont lancés par la compétence (pas de hooks dans Quick), et tout tourne en mode **Smart**. Guide
+d'installation : [`quick/README.md`](quick/README.md) ; plan et faits vérifiés : [`quick/PLAN.md`](quick/PLAN.md).
+
 ## Consommation de tokens (kit PO)
 
 Mesuré sur une installation `--po` : à chaque session, environ 3 000 tokens de `CLAUDE.md` et 1 400 tokens de descriptions (agents, skills, commandes), mis en cache. Une relecture en cache coûte un vingtième du prix normal (Opus 5.5 : 0,20 $ contre 4 $ par million de tokens).
