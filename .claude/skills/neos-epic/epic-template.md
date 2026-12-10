@@ -41,11 +41,12 @@ We believe that <this change> for <persona> will result in <outcome>. We will kn
 
 ## Proposed directions (PO, non-binding — the developer decides)
 
-- <data-model / architecture level lead, what it solves — delete if none>
+- **[optimise · restructure · rethink · generalise]** <lead at product or architecture level> — solves <…>; leaves <…>; functional impacts <…>
+- The developer may propose another approach, broader or narrower: the ACs hold whichever is chosen.
 
 ## Expected from the feature lead
 
-- Impact analysis, solution, stories, order and estimates against the appetite; a test plan covering each *Test focus* line; rabbit holes and PM decisions, early.
+- Impact analysis, solution (the PM's directions weighed against at least one approach of your own), its functional impacts, stories, order and estimates against the appetite; a test plan covering each *Test focus* line; rabbit holes and PM decisions, early.
 
 ## Questions for the developer
 
@@ -55,6 +56,5 @@ We believe that <this change> for <persona> will result in <outcome>. We will kn
 
 - <scope, dates, trade-offs the PM commits to arbitrate, and how fast>
 
-## Stories (the developer's breakdown)
+## Stories (the developer's breakdown — links when they exist)
 
-- <links when they exist>

@@ -58,6 +58,10 @@ it as `apply` (see below): the answer exists, it only has to be written.
    happy path longer than it needs.
 5. **Hidden cost** — an AC that looks small but implies migration, permissions, or a change on several
    screens: say what it implies, not how to build it.
+6. **Solution space** (epic only) — the problem or an AC states a solution; every direction is at one level
+   (only optimise, never restructure or rethink); a feature elsewhere in NEOS does the same thing and could
+   be generalised; a direction's functional impact (users, journeys, API or file consumers) has no row in
+   *Impacts on scope*. Name the broader option as a question, never the technical how.
 
 Each finding must quote the ticket and cite its source (`CONTEXT.md §`, `D-NNN`, `<KEY>`, playbook §).
 No source, no finding. Do not report style, wording or length: other checks cover them.

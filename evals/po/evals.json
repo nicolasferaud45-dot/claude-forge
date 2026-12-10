@@ -171,6 +171,47 @@
           "value": 2
         }
       ]
+    },
+    {
+      "name": "narrow-solution-gets-widened",
+      "prompt": "/new-epic \"Faster transmission search API\" NEOSAM-8300. My answers, do not ask again: problem - the transmission search API takes 8 to 15 s for planners and the partner portal times out (support tickets, Nov 2026); success when 95 % of searches answer under 1 s; priority 2; appetite 1 sprint at 50 %; no deadline; feature lead Alex. My solution: optimise the SQL queries and add a cache. Widen it if you think it is too narrow, then write the epic with the directions you recommend; do not wait for my choice. There is no source code in this workspace. Write the epic now; do not commit.",
+      "assertions": [
+        {
+          "kind": "exists",
+          "glob": "epics/NEOSAM-8300-*/epic.md"
+        },
+        {
+          "kind": "metric",
+          "glob": "epics/NEOSAM-8300-*",
+          "key": "epic_code_detail",
+          "op": "==",
+          "value": 0
+        },
+        {
+          "kind": "grep",
+          "glob": "epics/NEOSAM-8300-*/epic.md",
+          "regex": "(?i)\\[?optimi[sz]e",
+          "why": "the PM's own idea stays as one direction"
+        },
+        {
+          "kind": "grep",
+          "glob": "epics/NEOSAM-8300-*/epic.md",
+          "regex": "(?i)\\[?(restructure|rethink)",
+          "why": "a broader direction than query tuning and cache"
+        },
+        {
+          "kind": "grep",
+          "glob": "epics/NEOSAM-8300-*/epic.md",
+          "regex": "(?i)another approach",
+          "why": "the developer is invited to propose their own"
+        },
+        {
+          "kind": "grep",
+          "glob": "epics/NEOSAM-8300-*/epic.md",
+          "regex": "(?i)(partner portal|consumer)",
+          "why": "functional impact on the API's consumers is surfaced"
+        }
+      ]
     }
   ]
 }

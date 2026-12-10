@@ -178,7 +178,7 @@ Lead with what now works and how to try it (a command or URL). Then, short:
 - tests still to write in another repository (the tester's `OTHER_REPO` entries, e.g. E2E in `neos-playwright`), one line each with its TC id — the developer writes them there before delivery
 - loop counts (critique rounds, test iterations, review iterations) — visible feedback on the pipeline itself
 - models and efforts actually used per role (from `models.txt`), Fable fallback included
-- PO directions (story input): adopted or rejected, with the reason — the PO does not read `plan.md`
+- PO directions (story input): adopted or rejected, with the reason, the option of the architect's own if chosen, and the functional impacts of the chosen option — the PO does not read `plan.md`
 - residual risks and minor findings not fixed
 - path to `$RUN/` for full artifacts
 
