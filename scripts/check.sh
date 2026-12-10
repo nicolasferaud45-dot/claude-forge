@@ -20,7 +20,7 @@ done
 ok "agents: model, effort, tools, context budget"
 
 # 2. Read-only agents cannot write.
-for a in forge-scout forge-reviewer forge-security forge-ux neos-code-scout neos-doc-scout neos-delivery-check neos-story-critic; do
+for a in forge-scout forge-reviewer forge-security forge-ux neos-code-scout neos-doc-scout neos-delivery-check neos-story-critic neos-proposal-check; do
   key ".claude/agents/$a.md" tools | grep -qE '\b(Edit|Write)\b' && fail "$a: read-only agent has Edit/Write"
 done
 ok "read-only agents have no Edit/Write"
@@ -69,6 +69,7 @@ ok "commands: fr/es names, no clash, documented, proposed by CLAUDE.md, in the g
 # 6. Size budgets (every line here is paid on each use).
 lines() { wc -l < "$1" | tr -d ' '; }
 [ "$(lines .claude/skills/neos-story/story-template.md)" -le 70 ] || fail "story template > 70 lines"
+[ "$(lines .claude/skills/neos-epic/epic-template.md)" -le 60 ] || fail "epic template > 60 lines (PM altitude)"
 [ "$(lines .claude/skills/neos-story/technical-story-template.md)" -le 45 ] || fail "technical story template > 45 lines (it must stay light)"
 for e in .claude/skills/neos-story/examples/*story*.md; do case "$e" in *analysis*) continue;; esac
   [ "$(lines "$e")" -le 120 ] || fail "$e > 120 lines (story hard limit)"; done
@@ -124,6 +125,20 @@ grep -q 'Ready, not perfect' .claude/agents/neos-story-critic.md && grep -q '^##
   && grep -q 'Known uncertainties' .claude/commands/story-review.md && grep -q 'Known uncertainties' .claude/skills/neos-story/story-template.md \
   && ! grep -q 'Assume there is a problem' .claude/agents/neos-story-critic.md \
   || fail "story critic must converge: Ready-not-perfect bar, settled points, narrowing rounds, recommended answers, side notes"
+for w in '| Status | Priority | Appetite |' '**No-gos:**' '## Impacts on scope' '## Expected from the feature lead'; do
+  grep -qF "$w" .claude/skills/neos-epic/epic-template.md || fail "epic template lost the PM frame: $w"; done
+grep -q 'Keep the altitude' .claude/skills/neos-epic/SKILL.md && grep -q 'only when the PM asks' .claude/skills/neos-epic/SKILL.md \
+  && grep -q 'epic_code_detail' .claude/skills/neos-story/scripts/story_metrics.py \
+  && grep -q 'frame_missing' .claude/skills/neos-story/scripts/story_metrics.py && grep -q 'score_altitude' .claude/commands/measure-story.md \
+  && grep -q 'neos-proposal-check' .claude/commands/check-proposal.md && grep -q 'Go | Rework | Hold | Stop' .claude/agents/neos-proposal-check.md \
+  && grep -q 'proposal_appetite_ratio' .claude/commands/metrics-review.md \
+  || fail "epics: PM altitude (rule, deep pass on request, code-detail measure) and measured (frame, judge altitude, proposal check, monthly review)"
+python3 -m json.tool evals/po/evals.json >/dev/null 2>&1 && bash -n scripts/eval-po.sh \
+  && python3 evals/po/grade.py evals/po/evals.json proposal-check-finds-breaches evals/po/fixture .claude/skills/neos-story/scripts/story_metrics.py >/dev/null \
+  && [ -z "$(python3 -I .claude/skills/neos-story/scripts/story_metrics.py evals/po/fixture/epics/NEOSAM-8000-transmission-templates --brief)" ] \
+  && grep -q '^## Detail level' .claude/skills/neos-story/SKILL.md && grep -q '| Detail |' .claude/skills/neos-story/story-template.md \
+  && grep -q 'detail_level' .claude/commands/metrics-review.md && grep -q 'detail level' .claude/commands/new-story.md \
+  || fail "PO evals (evals.json, runner, grader, clean fixture epic) or story detail level (skill, template, /new-story, monthly review)"
 ok "invariants"
 
 # 8. Installer: syntax + the four modes in throwaway dirs.
@@ -135,7 +150,7 @@ for f in CLAUDE.md CONTEXT.md .gitignore .claude/settings.json .claude/agents/ne
          .claude/skills/neos-story/SKILL.md .claude/skills/neos-epic/SKILL.md .claude/commands/nouvel-epic.md \
          .claude/hooks/story-metrics.sh .claude/hooks/session-guard.sh .claude/commands/mesure-story.md \
          .claude/commands/story-technique.md .claude/commands/aide.md .claude/hooks/po-guide.py .claude/skills/neos-story/technical-story-template.md \
-         .claude/commands/verifier-livraison.md .claude/agents/neos-delivery-check.md .claude/forge/change_risk.py; do
+         .claude/commands/verifier-livraison.md .claude/agents/neos-delivery-check.md .claude/commands/verifier-proposition.md .claude/agents/neos-proposal-check.md .claude/forge/change_risk.py; do
   [ -e "$T/po/$f" ] || fail "install --po: missing $f"; done
 python3 -m json.tool "$T/po/.claude/settings.json" >/dev/null 2>&1 || fail "install --po: settings.json is not valid JSON"
 grep -q 'Edit(./source/\*\*)' "$T/po/.claude/settings.json" || fail "install --po: source/ not read-only"

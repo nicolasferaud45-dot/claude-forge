@@ -24,8 +24,19 @@ the conversation that produced it. Read only — change nothing except `metrics.
      multi-tab, auto-refresh, persistence)? Irrelevant cases do not count against it.
    - **consistency** — any contradiction with CONTEXT.md, decisions or related stories? (5 = none)
    - **ux** — playbook compliance (pattern, icons, statuses, alerts, accessibility); `n/a` if no UI.
+   For an **epic**, score the PM's frame instead (`ux` is `n/a`):
+   - **testability** — is every outcome AC checkable without reading code?
+   - **comprehension** — could a feature lead start from `epic.md` alone: problem, direction and its
+     signal, priority, appetite, constraints?
+   - **coverage** — would the impact radar avoid a scope surprise: decisions, tickets in flight,
+     `CONTEXT.md` scope, journeys and personas, contracts, areas touched? Name one impact it lacks, if any.
+   - **consistency** — as above; and do the no-gos fit the appetite?
+   - **altitude** — does it leave the analysis to the developer (no `file:line`, classes, step-by-step
+     solution, story breakdown or estimate outside the non-binding directions)? 5 = none.
+   Judge a story against its `Detail` level: a `frame` story is not marked down for having no code references.
    Be strict and concrete; a 5 needs no reservation at all.
 4. Save the scores: rerun the script with `--csv metrics.csv --set score_testability=<n> --set
-   score_comprehension=<n> --set score_coverage=<n> --set score_consistency=<n> --set score_ux=<n|n/a>`.
+   score_comprehension=<n> --set score_coverage=<n> --set score_consistency=<n> --set score_ux=<n|n/a>`
+   (an epic adds `--set score_altitude=<n>`).
 5. Return at most 15 lines: the automatic measures needing attention, the five scores with their reasons,
    and the three most valuable improvements. Measures inform; they never block.

@@ -22,13 +22,24 @@ user asks for code, a script or a prototype, write it (outside `source/`).
 knows what to build, how it is checked and what will bite. Everything that *proves* it lives in
 `analysis.md`.
 
+## Detail level — how much the developer analyses
+
+The PO chooses, per story, how much analysis to hand over; the developer does the rest. Ask once at
+`/new-story` with a recommendation; the PO can change it any time ("go deeper", "leave it to the dev").
+Record it in the metadata table's `Detail` cell. ACs, UI details and test cases are the same at every level.
+- **frame** — Part 1 and test cases; no code read, no `analysis.md`; Part 2 says the impact analysis is the
+  developer's. For a change in an area the developer knows, or when the developer should own the solution.
+- **areas** — plus one `neos-code-scout` call (medium) for the modules touched and the main risk, named in
+  Part 2 without `file:line`; no Impact map. The default when unsure.
+- **detailed** — the Impact map with `file:line` in `analysis.md` (below). For a small bug fix (the agreed
+  rule: the PO documents the code to change), a cross-cutting risk, or data-model knowledge to pass on.
+
 ## Read first (only what you need)
 
 1. `references/ux-playbook.md` (next to this file) — journeys, labels, personas, UI patterns A–I,
    scope rules, Ready/Done. For a story with no UI change, read only §1–§5, §8 and §9 (by line range).
-2. `examples/` (next to this file) — two stories at the target length: a UI story and a heavy
-   technical one split into story + analysis. Read one only when `stories/` has no story yet, or the
-   user asks; otherwise an existing story in the repository shows the expected shape.
+2. `examples/` (next to this file) — stories at the target length; read one only when `stories/` is empty or
+   the user asks.
 3. `references/story-and-mockup-playbook.md` — **only when building a mockup** (§2–§4). Its AC
    checklist is already summarised below; do not read it for a plain story.
 4. The project's `CONTEXT.md`, the story's existing files, and every file in its `Depends on` cell.
@@ -66,12 +77,11 @@ stories/<KEY>-<short-slug>/
 
 **Part 2 — For developers**, after a horizontal rule. The developer's agent (e.g. `/forge`) takes
 this story as its brief and its judge grades the code against these ACs, so Part 1 must stand alone.
-- **Code read at** `<repo>@<short-sha>` — the commit the `file:line` references were read at.
+- **Code read at** `<repo>@<short-sha>` (`areas` and `detailed`) — the commit the code was read at.
   Application code under `source/<repo>/` is read-only in this workspace (the user's choice).
-- **⚠️ Main risk** first: the single thing most likely to break or cost the most, with `file:line`.
-  Two ⚠️ at most.
-- **≤ 6 bullets**, each "where + what must change, `file:line`" — and an existing pattern to reuse when
-  there is one. A PO direction (see below) goes in its own short block, labelled non-binding.
+- **⚠️ Main risk** first (`areas`, `detailed`): the single thing most likely to break or cost the most. Two at most.
+- `detailed`: **≤ 6 bullets**, each "where + what must change, `file:line`", and a pattern to reuse when there
+  is one. `areas`: the modules only. A PO direction (see below) goes in its own short block, non-binding.
 - **Test cases** — 3 to 6 rows, each with a suggested level (unit / API / E2E / manual, UX playbook §9); the developer chooses.
 - **Scope** — out of scope, and what was not verified.
 - **Known uncertainties (non-blocking)** — ≤ 3 side notes from `/story-review`: left open on purpose, with the default to take. Ready is not perfect.
@@ -115,11 +125,11 @@ registers · detailed test plans. The story links the section: "(analysis §2.1)
 
 ## Impact map — the hand-off to the developer's agent
 
-**By default, search code through the `neos-code-scout` agent** rather than in this session. One call per question
+At the `detailed` level (or when the PO asks), **search code through the `neos-code-scout` agent** rather than in this session. One call per question
 or area, independent calls in parallel (one message), **at most 3 per message** — group related questions
 in one call, say in one line how many you launch and why, and ask before going further. More when the user asks. It is read-only, works in its own context, and
-returns Impact map rows only — your context keeps conclusions, not Java files. Open a file yourself
-to check a row you doubt — or whenever the user asks to see or read code. Default effort (medium) is enough for a story's narrow scope.
+returns Impact map rows only. Open a file yourself to check a doubtful row, or when the user asks to see
+code. Default effort (medium) is enough for a story's narrow scope.
 
 As soon as you read application code for a story, write `analysis.md` from `analysis-template.md`
 (next to this file), starting with the **Impact map**: one row per place the change touches —
@@ -132,8 +142,6 @@ since `Code read at`, instead of exploring from zero. So:
 - list known gaps as `NOT checked` rows — an honest gap saves more time than a confident guess;
 - the story's "For developers" bullets are the 6 rows that matter most, not a second list.
 
-Create `analysis.md` when code was read or a hypothesis was tested; a purely functional story without
-either has none.
 
 ## Acceptance criteria
 
@@ -149,38 +157,31 @@ either has none.
 
 ## Other rules
 
-- **Reuse before invent.** Check the pattern chooser before describing any UI. A new button, table,
-  modal, status, notification or edit model triggers the new-pattern checklist.
+- **Reuse before invent.** Pattern chooser before any UI; a new component triggers the new-pattern checklist.
 - **Scope discipline.** Ideas that do not serve the outcome, and separate stories, bugs or epics found on the way, go under `## Future consideration` in `notes.md` as `- [ ] <title> (story|tech-story|bug|epic): <why>`; `/end-story` recalls them with their command.
-- **Mine every comment.** Each reviewer question is answered in the story or listed in Open questions.
-- **No AI attribution** in the story, analysis, mockup, commits or merge requests.
-- **Shortening an existing story:** move, never delete — evidence goes to `analysis.md`, kept intact.
-- Before Ready, walk the Definition of Ready in the UX playbook and list what is missing.
+- **Mine every comment** (answer it in the story or in Open questions). **No AI attribution** anywhere.
+- **Shortening a story:** move evidence to `analysis.md`, never delete. Before Ready, walk the playbook's Definition of Ready.
 
 ## Light technical story
 
-`/tech-story` writes a technical story fast from `technical-story-template.md`: need (quantified, with a
-"so that"), requirements as testable constraints, outcome ACs, out of scope, open questions — about 40
-lines. The developer owns the analysis, design and code, so by default no code search, no Impact map, no
-`analysis.md` and no Proposed directions. An AC must be pass/fail and never name a tool, library or design;
-if no AC can be, propose a timeboxed spike. **Technical work, by size:** one deliverable in one area, ≤ ~8 ACs →
+`/tech-story` writes a technical story at the `frame` level from `technical-story-template.md`: need (quantified,
+with a "so that"), requirements as testable constraints, outcome ACs, out of scope, open questions — about 40
+lines; no code search, Impact map or Proposed directions unless asked. An AC is pass/fail and never names a tool,
+library or design; if none can be, propose a timeboxed spike. **Technical work, by size:** one deliverable in one area, ≤ ~8 ACs →
 light technical story; several deliveries, areas or repos, or a migration or upgrade → epic (`/new-epic`), where the
 PO makes a first impact pass. A technical story that outgrows that → propose the epic once; the PO decides.
 
 ## Bugs
 
 A bug is written from `bug-template.md` into `bugs/<KEY>-<slug>/bug.md` (example: `examples/bug-NEOSAM-9001.md`).
-Essentials above the rule: scenario with environment and test data, actual result, expected result,
-impact (who, frequency, workaround, risk), since when. Below: probable causes with evidence and
-confidence (search with `neos-code-scout`; with a good and a bad version, look at the commits between
-them on the affected files), non-binding directions, test cases. The expected result and the test cases
-are the developer's contract.
+Above the rule: scenario with environment and test data, actual, expected, impact (who, frequency, workaround,
+risk), since when. Below: probable causes with evidence and confidence (`neos-code-scout`; between a good and a
+bad version, the commits on the affected files), non-binding directions, test cases — the developer's contract.
 
 ## Measures
 
-A hook refreshes the automatic measures in `metrics.csv` whenever `story.md` or `analysis.md` is saved
-(or `bug.md`) and reports only what needs attention: mention it in one line if relevant, never block on it.
-`/measure-story` adds an independent judge's scores; `/story-outcome` records real outcomes.
+A hook refreshes `metrics.csv` when a story, analysis or bug is saved and reports only what needs attention:
+mention it in one line if relevant, never block. `/measure-story` adds a judge's scores, `/story-outcome` outcomes.
 
 ## Mockup (only when asked, or for a `ui-change` story when the user agrees)
 
@@ -189,8 +190,7 @@ commented with their source file, harness bar with one scenario per visible AC, 
 callouts behind an annotations toggle, real interactivity for the story's flow. Verify it in a
 browser and assert one value per checkable AC (text assertions, not images); take the screenshots once,
 when the mockup is agreed, and do not read them back unless the user asks. Change the mockup with
-targeted edits, never by rewriting the whole file.
-Paths in the playbook (`/workspace/tmp/doc/`) are replaced by the story folder above.
+targeted edits, never by rewriting the whole file. Playbook paths (`/workspace/tmp/doc/`) mean the story folder.
 
 ## Finish
 

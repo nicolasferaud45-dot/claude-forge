@@ -1,8 +1,8 @@
 # <KEY> — <Title>
 
-| Status | Journey | Labels | Depends on | Mockup / Analysis |
-|--------|---------|--------|------------|-------------------|
-| Draft · Ready · In dev · Done | J_ <name> | ui-change / backend-logic / api-change | <KEY> — ships first? | [mockup](mockup.html) · [analysis](analysis.md) |
+| Status | Journey | Labels | Detail | Depends on | Mockup / Analysis |
+|--------|---------|--------|--------|------------|-------------------|
+| Draft · Ready · In dev · Done | J_ <name> | ui-change / backend-logic / api-change | frame / areas / detailed | <KEY> — ships first? | [mockup](mockup.html) · [analysis](analysis.md) |
 
 <!-- PART 1 — ESSENTIALS. Target ≤ 45 lines. A reader who stops here knows what to build and how to check it. -->
 

@@ -22,12 +22,16 @@ COLUMNS = [
     "solution_shaped_acs", "impact_rows", "not_checked", "acs_without_row", "paths_unresolved",
     "stale_commits", "hypotheses", "hypotheses_crosschecked", "corrections_po_right",
     "corrections_claude_right", "dev_questions", "ac_changed_after_ready", "bug_missing",
+    "frame_missing", "epic_code_detail", "detail_level",
     # judge (1-5), written by /measure-story
-    "score_testability", "score_comprehension", "score_coverage", "score_consistency", "score_ux",
+    "score_testability", "score_comprehension", "score_coverage", "score_consistency", "score_ux", "score_altitude",
     # real outcomes, written by /story-outcome
-    "ac_first_pass", "impacts_missed", "recette_bugs_missing_ac", "notes",
+    "ac_first_pass", "impacts_missed", "recette_bugs_missing_ac",
+    # epics: the developer's proposal against the frame, written by /check-proposal
+    "proposal_rounds", "proposal_acs_covered", "proposal_appetite_ratio", "proposal_nogo_breaches", "proposal_decision",
+    "notes",
 ]
-AUTO = set(COLUMNS[4:24])
+AUTO = set(COLUMNS[COLUMNS.index("lines"):COLUMNS.index("score_testability")])
 AC_RE = re.compile(r"\*\*AC-(\d+)\b")
 SOLUTION_RE = re.compile(r"@[A-Z]\w+|\b[a-z]\w*\(\)|\b\w+\.(java|ts|js|py|sql|xml)\b|mappedBy|JoinColumn|\bclass\s+[A-Z]")
 
@@ -98,7 +102,8 @@ def measure(folder, root):
         vals = [c.strip() for c in first_table[2].strip("|").split("|")]
         meta = dict(zip(heads, vals))
     m["status"] = meta.get("status", "")
-    wanted = {"story": ["status", "journey", "labels"], "epic": ["status", "owner (solution)", "deadline"],
+    m["detail_level"] = next((d for d in ("frame", "areas", "detailed") if meta.get("detail", "").strip().lower() == d), "")
+    wanted = {"story": ["status", "journey", "labels"], "epic": ["status", "priority", "appetite", "feature lead"],
               "bug": ["status", "severity", "env"]}[m["kind"]]
     m["meta_missing"] = ";".join(k for k in wanted if not meta.get(k) or meta[k].startswith("<") or "·" in meta[k])
 
@@ -120,6 +125,17 @@ def measure(folder, root):
     m["ac_gherkin"] = sum(1 for t in texts if re.search(r"\bGiven\b.*\bThen\b", t, re.S))
     m["ac_long"] = ";".join(f"AC-{AC_RE.search(t).group(1)}" for t in texts if len(re.sub(r"[*`>]", "", t)) > 240)
     m["solution_shaped_acs"] = ";".join(f"AC-{AC_RE.search(l).group(1)}" for l in ac_lines if SOLUTION_RE.search(l))
+    if m["kind"] == "epic":     # PM altitude: code detail outside the PM's non-binding directions
+        dirs = set(section(doc, "Proposed directions (PO, non-binding — the developer decides)"))
+        m["epic_code_detail"] = sum(1 for l in doc.splitlines() if l not in dirs and
+                                    (SOLUTION_RE.search(l) or re.search(r"\w\.\w+:\d+", l)))
+        filled = lambda ls: [l for l in ls if l.strip() and "<" not in l and not set(l.strip()) <= set("|-: ")]
+        frame = {"problem": filled(section(doc, "Problem")), "direction": filled(section(doc, "Direction")),
+                 "signal": [l for l in filled(section(doc, "Direction")) if "know it when" in l.lower()],
+                 "no-gos": [l for l in filled(section(doc, "Scope frame")) if "no-go" in l.lower()],
+                 "constraints": filled(section(doc, "Constraints")),
+                 "impacts on scope": filled(section(doc, "Impacts on scope"))[1:]}
+        m["frame_missing"] = ";".join(k for k, v in frame.items() if not v)
     oq = section(doc, "Open questions") or section(doc, "Questions for the developer" if m["kind"] == "epic" else "\0")
     m["open_questions"] = sum(1 for l in oq if is_question(l))
 
@@ -214,7 +230,7 @@ def attention(m):
             checks.append(("probable causes at Ready", m["impact_rows"], m["impact_rows"] >= 1))
         return checks
     checks = [
-        ("lines", m["lines"], m["lines"] <= (120 if story else 80)),
+        ("lines", m["lines"], m["lines"] <= (120 if story else 70)),
         ("part 1 lines (target ≈ 45)", m["part1_lines"], (m["part1_lines"] <= 55) if story else True),
         ("ACs", m["ac_count"], 1 <= m["ac_count"] <= 8),
         ("ACs over ~2 lines (split or shorten?)", m["ac_long"] or 0, not m["ac_long"]),
@@ -222,8 +238,14 @@ def attention(m):
         ("solution-shaped ACs", m["solution_shaped_acs"] or 0, not m["solution_shaped_acs"]),
         ("metadata to fill", m["meta_missing"] or 0, not m["meta_missing"]),
     ]
+    if m["kind"] == "epic":
+        checks.append(("frame to fill", m.get("frame_missing") or 0, not m.get("frame_missing")))
+        checks.append(("code-level lines (file:line, classes) — the developer's analysis, unless the PM wants them",
+                       m.get("epic_code_detail", 0), not m.get("epic_code_detail")))
     if m["status"].lower().startswith(("ready", "done", "in dev")):
         checks.append(("open questions at Ready", m["open_questions"], m["open_questions"] == 0))
+    if m.get("detail_level") == "detailed" and not m["impact_rows"]:
+        checks.append(("detailed story without an Impact map in analysis.md", 0, False))
     if m["impact_rows"]:
         checks += [
             ("ACs with no Impact map row (fine if the AC implies no code)", m["acs_without_row"] or 0, not m["acs_without_row"]),

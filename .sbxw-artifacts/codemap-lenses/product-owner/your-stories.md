@@ -20,9 +20,9 @@ Each story has a notes file, validated rules live in a decisions folder, and the
 
 Claude proposes the end-of-story and change-of-topic routines itself, and never commits, pushes or merges without your approval.
 
-## Technical epics: you frame, the developer decides
+## Epics: you frame, the developer analyses and decides
 
-For a project such as a runtime migration, you state the outcome you need; Claude does a first impact pass by theme so the developer misses nothing.
+For a project, product or technical, you set the direction, the priority, the time you are willing to spend and the constraints; Claude helps you frame the scope with its no-gos and raises what may change it (decisions, work in flight, playbook journeys, contracts). The detailed impact analysis is the developer's, unless you ask Claude for a deep pass on the code.
 
 Any "how" you suggest is recorded as a labelled, non-binding direction, and the developer must adopt or reject each with a technical reason. Developer questions are logged, classified as your decision, a fact or the developer's decision, with a draft answer for you to approve.
 

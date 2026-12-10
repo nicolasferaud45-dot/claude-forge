@@ -1,49 +1,56 @@
 # <KEY> — <Epic title>
 
-| Status | Owner (solution) | PO | Deadline | Capacity | Analysis | Questions |
-|--------|------------------|----|----------|----------|----------|-----------|
-| Framing · Kick-off · In progress · Done | <developer / lead> | <PO> | <date — driven by …> | <e.g. 20 % per sprint> | [analysis](analysis.md) | [questions](questions.md) |
+| Status | Priority | Appetite | Deadline | Feature lead | PM | Questions |
+|--------|----------|----------|----------|--------------|----|-----------|
+| Framing · Kick-off · In progress · Done | <rank, and what it goes before / after> | <time budget, e.g. 2 sprints at 30 %> | <date — driven by …, or none> | <developer> | <PM> | [questions](questions.md) |
 
-## Why now
+## Problem and why now
 
-<The business reason, with facts and sources: end of support, security exposure, audit, blocked work. 3–6 lines.>
+<What hurts, for whom (persona), with a fact or a source; why now rather than later. 3–6 lines.>
 
-## Expected outcome
+## Direction
 
-<One or two sentences, an outcome not a solution. "NEOS runs in production on a supported Java 21.">
+<The outcome we aim for, in one or two sentences. Not a solution.>
+We believe that <this change> for <persona> will result in <outcome>. We will know it when <signal>.
+
+## Scope frame
+
+- **In:** <capabilities or journey steps (J1–J5) the epic covers>
+- **No-gos:** <what is deliberately left out to fit the appetite>
 
 ## Constraints
 
-- **Deadline:** <date and what fixes it>
-- **Freeze windows / events:** <periods when nothing ships>
-- **Service interruption:** <none / window allowed when>
-- **Environments:** TEST → QUAL → PROD
-- **Must not change:** <external contracts, user-visible behaviour>
+- **Deadline / freeze windows:** <date and what fixes it; periods when nothing ships>
+- **Must not change:** <external contracts, user-visible behaviour, playbook rules>
+- **Other:** <compliance, environments TEST → QUAL → PROD, service interruption allowed or not>
 
-## Acceptance criteria (outcomes — the developer's solution must satisfy them)
+## Impacts on scope
 
-- **AC-1** <observable outcome>
+| Impact | Source | Effect on the epic | Proposed handling |
+|--------|--------|--------------------|-------------------|
+| <overlap, conflict, dependency, size signal> | <D-NNN, KEY, CONTEXT.md, playbook §, area> | <widens / blocks / orders / none> | no-go · dependency · question · PM decision |
+
+## Acceptance criteria (outcomes — the epic is done when)
+
+- **AC-1** <observable outcome, checkable without reading code>
 - **AC-2** <…>
-
-<!-- One per impact family that applies. Outcomes, never a prescribed solution. -->
 
 ## Proposed directions (PO, non-binding — the developer decides)
 
-- <data-model / architecture level lead, what it solves, evidence — delete if none>
+- <data-model / architecture level lead, what it solves — delete if none>
+
+## Expected from the feature lead
+
+- Detailed impact analysis, solution, breakdown into stories, order and estimates against the appetite.
+- Rabbit holes found, and every point that needs a PM decision, early.
 
 ## Questions for the developer
 
-1. <a choice noticed in the analysis that belongs to the developer>
+1. <a choice or unknown the PM noticed and leaves to the developer>
 
-## Decisions the PO will take
+## Decisions the PM will take
 
-- <scope, dates, feature trade-offs the PO commits to arbitrate, and how fast>
-
-## Roles
-
-- **Developer / lead:** solution, breakdown into stories, order, estimates, technical risks.
-- **PO:** priority and capacity, constraints, arbitration, acceptance against the ACs above.
-- **Expected from the developer:** a plan in deliverable steps, the main risks, the points needing a PO decision, status at each sprint review.
+- <scope, dates, trade-offs the PM commits to arbitrate, and how fast>
 
 ## Stories (the developer's breakdown)
 
