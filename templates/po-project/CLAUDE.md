@@ -28,9 +28,9 @@ Chat in the user's language; every file in this repository is written in English
 ```
 CONTEXT.md                      product, scope, glossary, personas, links
 stories/<KEY>-<slug>/story.md   the story (template from the neos-story skill), ≤ 120 lines
-stories/<KEY>-<slug>/analysis.md   Impact map + evidence — at the `detailed` level, or once code was read
-stories/<KEY>-<slug>/notes.md   working notes: progress, next step, open questions
-stories/<KEY>-<slug>/mockup.html + screenshots/   optional
+stories/<KEY>-<slug>/analysis.md   Impact map + evidence — PO record, never attached to Jira
+stories/<KEY>-<slug>/code-survey.md   facts about today's code for the developer (no solution), attached to Jira
+stories/<KEY>-<slug>/notes.md, mockup.html, screenshots/   working notes (progress, next step); optional mockup
 bugs/<KEY>-<slug>/bug.md        bug ticket (template from the neos-story skill)
 epics/<KEY>-<slug>/            epic: epic.md, questions.md (dev Q&A log), notes.md (+ analysis.md after a deep pass)
 decisions/D-NNN-<slug>.md       one validated business rule per file
@@ -60,7 +60,7 @@ under `source/<repo>/` **only to read them** — to ground stories in real `file
 A `Ready` story or bug is the developer's input. They attach it to their own agent, e.g.
 `/forge <path to the attached story.md or bug.md>`, whose final judge grades the code against **these** ACs.
 So Part 1 must stand alone, ACs must be checkable, and Open questions must be empty before Ready.
-The user hands the story over through Jira: description = Part 1; attached (or linked from the stories repository) = `story.md` or `bug.md`, `analysis.md` (its Impact map is where the developer's agent starts), mockup and screenshots if any. `notes.md` stays here.
+The user hands the story over through Jira: description = Part 1; attached (or linked from the stories repository) = `story.md` or `bug.md`, `code-survey.md` (facts the developer's agent starts from), mockup and screenshots if any. `analysis.md` and `notes.md` stay here.
 
 ## Epics
 
@@ -104,7 +104,7 @@ interrupts what they asked for. When a command covers the action, name it with i
 | Status about to become `Ready` | Walk the Definition of Ready, list what is missing, and propose `/story-review` (devil's advocate: NEOS scope, decisions, other stories, contradictions, UX; recommends an answer per finding, narrows each round) |
 | User asks for a code change in `source/`, or to push / open an MR on an application repo | Remind them once it is read-only by their choice; offer to put it in the story, or to lift the setting |
 | `Code read at` is older than the latest `source/` commit and the story is not Done | Offer to re-check the `file:line` references |
-| A `detailed` story has no Impact map in `analysis.md`, or an AC has no row in it | Propose to complete the Impact map — it is what the developer's agent starts from |
+| A `detailed` story has no Impact map, an AC has no row in it, or `code-survey.md` is missing at Ready | Propose to complete them — the survey is what the developer's agent starts from |
 | User wants a project or technical work done | By size: one deliverable in one area, ≤ ~8 ACs → `/new-story <title> technical`; several deliveries, areas or repos, a migration or upgrade → `/new-epic` |
 | User asks what to do next or which command to type, or seems lost | Show `/guide`, or name the one command that fits |
 | User pastes or quotes a developer's question | Propose `/dev-question` |

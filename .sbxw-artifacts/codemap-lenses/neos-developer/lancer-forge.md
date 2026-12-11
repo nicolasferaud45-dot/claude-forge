@@ -16,7 +16,7 @@ Lance `/forge` depuis une session Opus (`/model opus`) : l'orchestrateur ne fait
 
 ## Ce qui tourne selon la taille
 
-Le scout classe la tâche S, M ou L. La story est copiée dans le run dès l'initialisation, avant le scout, pour que l'Impact map l'oriente.
+Le scout classe la tâche S, M ou L. La story est copiée dans le run dès l'initialisation, avant le scout, pour que le code survey l'oriente.
 
 - **S** : pas d'analyste ni d'architecte ; brief de 5 lignes, 5 étapes au plus, pas de critique ni de validation de plan.
 - **M** : analyste, 2 à 3 options de design, 1 tour de critique au plus ; sécurité si sensible, UX si l'interface change.

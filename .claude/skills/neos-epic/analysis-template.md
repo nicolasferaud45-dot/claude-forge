@@ -2,6 +2,9 @@
 
 Code read at: `<repo>@<short-sha>` (<date>) · Epic: [epic.md](epic.md)
 
+**PO record — never attached to Jira.** The developer gets a `code-survey.md` with the facts only
+(`../neos-story/code-survey-template.md`).
+
 Paths are relative to the repository root. **Facts and tested hypotheses only** — the PO's directions
 live in `epic.md` (non-binding), choices in its *Questions for the developer*.
 

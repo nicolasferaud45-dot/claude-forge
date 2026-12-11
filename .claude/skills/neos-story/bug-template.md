@@ -42,6 +42,6 @@ Test data: <records, IDs, accounts, payloads needed to reproduce>
 - <lead — delete the section if none>
 
 ### Test cases
-| # | Scenario | Expected | Level (suggested) |
-|---|----------|----------|-------------------|
-| TC01 | <the scenario above> | <the expected result> | unit / API / E2E / manual |
+| # | Scenario | Expected |
+|---|----------|----------|
+| TC01 | <the scenario above> | <the expected result> |

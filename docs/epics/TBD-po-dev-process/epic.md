@@ -44,9 +44,10 @@ Diagram: `.sbxw-artifacts/archify/workflow-po-dev-handoff-20261120-071813/po-dev
 ## What the PO gives (to present)
 
 - A short story: context, user story, UI details, one-line acceptance criteria. The AC are outcomes and are the contract the developer's work is judged against.
-- An `analysis.md` beside it with an **Impact map** (place, change, AC served, confidence). A starting point to check, not an order.
+- A `code-survey.md` beside it: what the code does **today** where the need touches it (place, behaviour, confidence), similar features, measured data, pitfalls, what was not explored. Facts only, no change and no AC per row: the developer's agent skips the exploration, not the design. The PO's Impact map (`analysis.md`) stays with the PO.
 - For bugs: steps with environment and test data, expected and actual result, impact, since when, probable causes with confidence.
-- **Proposed directions**, at data-model or architecture level, always marked non-binding. The developer adopts or rejects each with a technical reason.
+- **Proposed directions**, at data-model or architecture level, always marked non-binding, only when the PO has evidence. The developer's agent drafts its own options before reading them, then adopts or rejects each with a technical reason.
+- **Test cases**: scenario and expected result. The test level is the developer's choice.
 - **HTML mockups** of the screens, kept as a standing artifact.
 - For a small bug fix: the code to change, documented in the story. No MR, no application code written: the PO's access is read-only.
 
@@ -74,7 +75,7 @@ Diagram: `.sbxw-artifacts/archify/workflow-po-dev-handoff-20261120-071813/po-dev
 3. What is a "small" bug fix: where is the line between documenting the code and leaving it to the developer?
 4. How should a developer reject a PO direction, and where should it be recorded?
 5. How fast should the PO answer a developer's question?
-6. **Where does the PO commit stories, analyses and bug files?** Open point: the PO's own repository (today a branch per story, merged at the end), the developers' repository, or Jira only? Who can read it, and what does the developer receive?
+6. ~~Where does the PO commit stories, analyses and bug files?~~ Answered 2026-12-11: the developer reads Jira only. Files stay in the PO's repository; `story.md`, `code-survey.md` and mockups are attached to Jira.
 
 ## Decisions the PO will take
 

@@ -32,7 +32,7 @@ Record it in the metadata table's `Detail` cell. ACs, UI details and test cases 
   developer's. For a change in an area the developer knows, or when the developer should own the solution.
 - **areas** — plus one `neos-code-scout` call (medium) for the modules touched and the main risk, named in
   Part 2 without `file:line`; no Impact map. The default when unsure.
-- **detailed** — the Impact map with `file:line` in `analysis.md` (below). For a small bug fix (the agreed
+- **detailed** — the Impact map in `analysis.md` and its `code-survey.md` (below). For a small bug fix (the agreed
   rule: the PO documents the code to change), a cross-cutting risk, or data-model knowledge to pass on.
 
 ## Read first (only what you need)
@@ -56,7 +56,8 @@ existing screen chrome** (tokens read from the app source).
 ```
 stories/<KEY>-<short-slug>/
   story.md          the story — template: story-template.md (next to this file)
-  analysis.md       Impact map + evidence — required as soon as code was read (analysis-template.md)
+  analysis.md       Impact map + evidence — PO record, never attached to Jira (analysis-template.md)
+  code-survey.md    facts for the developer, attached to Jira (code-survey-template.md)
   mockup.html       optional, self-contained (playbook §4)
   screenshots/      mockup-NN-<state>.png
   notes.md          working notes: progress, open questions, next step (never pasted to Jira)
@@ -81,9 +82,9 @@ this story as its brief and its judge grades the code against these ACs, so Part
 - **Code read at** `<repo>@<short-sha>` (`areas` and `detailed`) — the commit the code was read at.
   Application code under `source/<repo>/` is read-only in this workspace (the user's choice).
 - **⚠️ Main risk** first (`areas`, `detailed`): the single thing most likely to break or cost the most. Two at most.
-- `detailed`: **≤ 6 bullets**, each "where + what must change, `file:line`", and a pattern to reuse when there
-  is one. `areas`: the modules only. A PO direction (see below) goes in its own short block, non-binding.
-- **Test cases** — 3 to 6 rows, each with a suggested level (unit / API / E2E / manual, UX playbook §9); the developer chooses.
+- `detailed`: **≤ 6 bullets**, each a fact — "where + what is there today + why it matters, `file:line`", or a
+  similar feature; never an instruction. `areas`: the modules only. A PO direction (see below) goes in its own short block, non-binding.
+- **Test cases** — 3 to 6 rows: scenario and expected result. The test level is the developer's choice.
 - **Scope** — out of scope, and what was not verified.
 - **Known uncertainties (non-blocking)** — ≤ 3 side notes from `/story-review`: left open on purpose, with the default to take. Ready is not perfect.
 - Technical stories may add one compact table (e.g. rollout steps, one line per step).
@@ -124,7 +125,7 @@ git archaeology · alternatives considered and why rejected · exhaustive consum
 SQL, DDL and code blocks longer than 5 lines · diagrams of current vs target state · full risk
 registers · detailed test plans. The story links the section: "(analysis §2.1)".
 
-## Impact map — the hand-off to the developer's agent
+## Impact map (PO record) and code survey (the hand-off)
 
 At the `detailed` level (or when the PO asks), **search code through the `neos-code-scout` agent** rather than in this session. One call per question
 or area, independent calls in parallel (one message), **at most 3 per message** — group related questions
@@ -137,12 +138,11 @@ As soon as you read application code for a story, write `analysis.md` from `anal
 `file:lines`, the change in one line, the AC it serves, and a confidence
 (`verified` / `inferred` / `NOT checked`).
 
-The developer's agent (`/forge`) seeds its reconnaissance from this table and checks what moved
-since `Code read at`, instead of exploring from zero. So:
-- every AC that implies a code change has at least one row;
-- list known gaps as `NOT checked` rows — an honest gap saves more time than a confident guess;
-- the story's "For developers" bullets are the 6 rows that matter most, not a second list.
-
+The Impact map stays with the PO (critic, measures, resuming). Every AC that implies a code change has a row;
+known gaps are `NOT checked` rows. Before handing over, write `code-survey.md` from `code-survey-template.md`:
+what the code does **today** where the need touches it, similar features, measured data, pitfalls, and the
+`NOT checked` rows as *Not explored* — no change, no AC per row. A suggested solution narrows the developer's
+design; facts save their agent the exploration without it. `/forge`'s scout seeds from the survey.
 
 ## Acceptance criteria
 

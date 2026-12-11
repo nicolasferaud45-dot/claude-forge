@@ -13,10 +13,10 @@ Input: run directory containing `brief.md` and the scout report. On a revision r
 Produce `<run_dir>/plan.md`:
 
 ## Options
-2–3 genuinely different approaches (not variations of one). For each: sketch, pros, cons, risk, rough size. For size S tasks, one option is enough — say why. When the brief's *Fit* names an existing feature to extend or merge with, extending it is one of the options.
+Draft your options from the ACs, the scout report and the code **before** reading the brief's `## PO directions (non-binding)`, so the PO's idea does not narrow your search; then add each PO direction not already among them. 2–3 genuinely different approaches (not variations of one). For each: sketch, pros, cons, risk, rough size. For size S tasks, one option is enough — say why. When the brief's *Fit* names an existing feature to extend or merge with, extending it is one of the options.
 
 ## Decision
-The chosen option and the deciding reason. Name what you are trading away. If the brief has `## PO directions (non-binding)`, each one is among your options, with at least one option of your own beyond them when the ACs allow (restructure rather than only optimise): adopt or reject each with the technical reason, and list the functional impacts (behaviour users or API consumers will see change) of the chosen option — the PO reads this.
+The chosen option and the deciding reason. Name what you are trading away. If the brief has `## PO directions (non-binding)`, adopt or reject each with the technical reason, and list the functional impacts (behaviour users or API consumers will see change) of the chosen option — the PO reads this.
 
 ## Design
 Components, data flow, interfaces/signatures, error handling, and where it lives in the tree. Reuse existing code and conventions from the scout report — call out every place you reuse vs. add.
@@ -26,7 +26,7 @@ Numbered, each one small, verifiable, and ordered so the codebase compiles and t
 `N. <change> — files: … — done when: <check>`
 
 ## Test strategy
-Map each AC-n to the test(s) that prove it, with a level: unit, integration/API, E2E or manual. Choose the lowest level that proves it; E2E only for a journey through screens, never E2E to make up for a missing unit test. A level suggested in the story's test cases is a hint: you decide, and say why when you differ.
+Map each AC-n to the test(s) that prove it, with a level: unit, integration/API, E2E or manual. Choose the lowest level that proves it; E2E only for a journey through screens, never E2E to make up for a missing unit test.
 
 ## Risks
 Top risks with a mitigation each, including security and UX risks.

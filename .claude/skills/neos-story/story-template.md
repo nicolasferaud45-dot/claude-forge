@@ -1,8 +1,8 @@
 # <KEY> — <Title>
 
-| Status | Journey | Labels | Detail | Depends on | Mockup / Analysis |
+| Status | Journey | Labels | Detail | Depends on | Mockup / Code survey |
 |--------|---------|--------|--------|------------|-------------------|
-| Draft · Ready · In dev · Done | J_ <name> | ui-change / backend-logic / api-change | frame / areas / detailed | <KEY> — ships first? | [mockup](mockup.html) · [analysis](analysis.md) |
+| Draft · Ready · In dev · Done | J_ <name> | ui-change / backend-logic / api-change | frame / areas / detailed | <KEY> — ships first? | [mockup](mockup.html) · [code survey](code-survey.md) |
 
 <!-- PART 1 — ESSENTIALS. Target ≤ 45 lines. A reader who stops here knows what to build and how to check it. -->
 
@@ -45,19 +45,19 @@ Code read at: `<repo>@<short-sha>` (<date>)
 
 **⚠️ Main risk:** <the one thing most likely to break or cost the most, with `file:line`>
 
-- **<topic>:** <what to do, `file:line`>
+- **<topic>:** <what is there today and why it matters, `file:line`>
 - **<topic>:** <…>
 
-<!-- ≤ 6 bullets. Evidence, measurements, alternatives and full inventories go to analysis.md. -->
+<!-- ≤ 6 bullets, facts not instructions. Evidence and inventories go to analysis.md (PO only), facts to code-survey.md. -->
 
 ### Proposed directions (PO, non-binding — the developer decides)
 - <data-model / architecture level, ≤ 5 lines, with evidence — delete the section if none>
 
 ### Test cases
 
-| # | Scenario | Expected | Level (suggested) |
-|---|----------|----------|-------------------|
-| TC01 | <happy path> | | unit / API / E2E / manual |
+| # | Scenario | Expected |
+|---|----------|----------|
+| TC01 | <happy path> | |
 
 ### Scope
 

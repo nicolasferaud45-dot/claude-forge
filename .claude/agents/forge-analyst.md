@@ -33,7 +33,7 @@ Story input (`<run_dir>/story.md` exists): the product owner's ACs are the contr
 - Take Goal and Scope from the story. Its "For developers" section is a lead, not proof: re-check
   each `file:line` it cites and note any that moved in Assumptions.
 - A story AC that is ambiguous or contradicts the code is a blocking question, not something to fix silently.
-- Copy the story's or bug's *Proposed directions (PO, non-binding — the developer decides)* (and its analysis' *Directions considered*), if any,
+- Copy the story's or bug's *Proposed directions (PO, non-binding — the developer decides)*, if any,
   into a section `## PO directions (non-binding)` at the end of the brief, verbatim, with their evidence.
 
 Rules:

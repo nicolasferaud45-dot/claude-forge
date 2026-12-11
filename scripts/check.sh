@@ -117,7 +117,14 @@ for f in .claude/agents/forge-judge.md .claude/agents/neos-delivery-check.md; do
   grep -q 'confidence: HIGH | MEDIUM | LOW' "$f" && grep -q '| AC | Verdict | Delivered in (file:line) | Proven by test | Recette |' "$f" \
     || fail "$f: recette plan format differs between the forge judge and the PO's delivery check"; done
 for f in .claude/skills/neos-story/story-template.md .claude/skills/neos-story/bug-template.md; do
-  grep -q '| # | Scenario | Expected | Level (suggested) |' "$f" || fail "$f: test cases lost their suggested level column"; done
+  grep -q '^| # | Scenario | Expected |$' "$f" || fail "$f: test cases must be scenario + expected, no level (the developer picks it)"; done
+grep -q 'never attached to Jira' .claude/skills/neos-story/analysis-template.md && grep -q 'never attached to Jira' .claude/skills/neos-epic/analysis-template.md \
+  && grep -q 'code-survey.md' templates/po-project/CLAUDE.md && grep -q 'code-survey.md' .claude/skills/forge/SKILL.md && grep -q 'Code survey check' .claude/agents/forge-scout.md \
+  || fail "the developer gets code-survey.md (facts), the Impact map stays with the PO, and forge seeds from the survey"
+grep -qE '^\| File:lines \| What it does today \| Confidence \|$' .claude/skills/neos-story/code-survey-template.md \
+  && ! grep -qiE '\| *(Change|AC) *\|' .claude/skills/neos-story/code-survey-template.md .claude/skills/neos-story/examples/*code-survey*.md \
+  || fail "code survey must hold facts only: no Change or AC column"
+grep -q 'before\*\* reading the brief' .claude/agents/forge-architect.md || fail "forge-architect must draft its own options before reading the PO directions (anchoring)"
 grep -q 'never E2E to make up' .claude/agents/forge-architect.md && grep -q 'Never E2E to make up' .claude/agents/forge-tester.md \
   && grep -q 'never E2E to make up' .claude/skills/neos-story/references/ux-playbook.md || fail "test pyramid rule (no E2E for a missing unit test) must read the same in architect, tester and UX playbook"
 grep -q 'OTHER_REPO' .claude/agents/forge-tester.md && grep -q 'OTHER_REPO' .claude/skills/forge/SKILL.md || fail "E2E tests in another repo must be reported (tester OTHER_REPO -> forge report)"

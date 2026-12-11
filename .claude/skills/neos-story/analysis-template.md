@@ -2,13 +2,16 @@
 
 Code read at: `<repo>@<short-sha>` (<date>) · Story: [story.md](story.md)
 
+**PO record — stays in the PO repository, never attached to Jira.** The developer gets `code-survey.md`,
+built from it with the facts only (code-survey-template.md).
+
 Paths are **relative to the repository root** (as in `git ls-files`), never prefixed with `source/<repo>/`:
 the developer's agent diffs them against its own clone.
 
 ## Impact map
 
-The developer's agent starts from this table instead of exploring the repository from zero.
-One row per place the change touches. Keep it current: it is a hand-off, not a diary.
+The PO's view of where the change lands: it feeds the story critic and the measures (predicted vs found
+impacts). One row per place the change touches. Keep it current.
 
 | File:lines | Change | AC | Confidence |
 |------------|--------|----|------------|

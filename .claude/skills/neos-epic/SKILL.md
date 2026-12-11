@@ -118,7 +118,8 @@ then, build the impact list **by family**:
   `neos-code-scout` agent: at most 4 calls in parallel (one message)**, related families grouped, each with
   the repo path, its questions and `effort: "high"` — indirect impacts are what this pass must not miss.
 - Rows go to the Impact map in `analysis.md` (`file:line`, confidence `verified / inferred / NOT checked`);
-  `epic.md` keeps one AC per family that applies, still an outcome. External facts (support end dates,
+  `analysis.md` stays with the PM; the developer gets a `code-survey.md` with the facts only
+  (`../neos-story/code-survey-template.md`). `epic.md` keeps one AC per family that applies, still an outcome. External facts (support end dates,
   deprecations) are cited with their source.
 
 ## The PM's knowledge, hypotheses and directions
