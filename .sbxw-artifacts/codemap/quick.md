@@ -23,3 +23,9 @@ The AWS sample shows that `run_python` may not reach the skill's own folder, so 
 ## Checks
 
 `scripts/check.sh` builds fr, en and es and checks Quick's limits: name and description length, every module present, no `/command` left, agent instructions within 50,000 characters, and the guide running from `.neos-po/`.
+
+## Acceptance test in Quick
+
+`quick/test/TEST-CASE.md` is the manual test the PO runs in Quick; `quick/test/prepare-test.sh` builds its throwaway workspace.
+
+Quick cannot be driven from here, so the test is a script of prompts plus a pass/fail grid. The workspace is the eval fixture plus a fake read-only code repo, with two planted traps (a story contradicting D-004, the approval check to find). The last prompt makes Quick write `quick-test-report.md` on what it really did; the PO checks it against Quick's visible tool trace, since a self-report can be wrong.

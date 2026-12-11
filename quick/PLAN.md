@@ -51,3 +51,5 @@ every module referenced exists, no `/command` leak, agent instructions ≤ 50,00
 3. ~~Add the check to `scripts/check.sh`; README section; codemap section `quick`.~~ Done (check 10b, codemap `quick.md`).
 4. Test for real in Quick desktop (PO): import, `aide`, `nouvelle-story`, a critic review. Also check: `run_python` reaches the working folder and git; custom agents read local
    folders (else `review-bundle.md`); `patterns` trigger on `aide` / `nouvelle-story`.
+   Script: `quick/test/TEST-CASE.md` (fr), workspace from `quick/test/prepare-test.sh`; Quick writes
+   `quick-test-report.md`, which feeds the next fixes.

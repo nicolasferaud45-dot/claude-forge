@@ -59,6 +59,10 @@ Une conversation = une story.
 
 ## Pas encore vérifié dans Quick
 
+Le test de recette `quick/test/TEST-CASE.md` (dossier jetable créé par `quick/test/prepare-test.sh`)
+vérifie ces points et fait écrire à Quick un rapport sur son propre fonctionnement.
+
+
 - Python sur le poste (`run_python`) voit-il le dossier de travail et git ?
 - Les agents personnalisés lisent-ils les dossiers locaux ? Sinon, le kit écrit `review-bundle.md` à joindre.
 - Les motifs (`patterns`) déclenchent-ils la compétence sur `aide`, `nouvelle-story`… ?
