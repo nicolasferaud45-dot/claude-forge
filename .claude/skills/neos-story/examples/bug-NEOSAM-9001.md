@@ -46,8 +46,8 @@ Works in 5.49.2 (PROD). Broken since 5.50.0 (QUAL, 2026-11-04). First reported 2
 - Or client: always send the passphrase back with the payload
 
 ### Test cases
-| # | Scenario | Expected | Level (suggested) |
-|---|----------|----------|-------------------|
-| TC01 | Edit Description only, save, reopen | Passphrase unchanged | API |
-| TC02 | Edit Passphrase, save, reopen | New passphrase saved | API |
-| TC03 | Clear Passphrase on purpose, save | Validation error "Passphrase must be at least 10 characters" | unit |
+| # | Scenario | Expected |
+|---|----------|----------|
+| TC01 | Edit Description only, save, reopen | Passphrase unchanged |
+| TC02 | Edit Passphrase, save, reopen | New passphrase saved |
+| TC03 | Clear Passphrase on purpose, save | Validation error "Passphrase must be at least 10 characters" |

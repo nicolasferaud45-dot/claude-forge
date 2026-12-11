@@ -9,4 +9,4 @@ Map of claude-forge, two Claude Code kits: a multi-agent delivery pipeline (one 
 - [[tokens]] — token and prompt-cache discipline: context pack, snapshots, quiet logs, PO session guard, document triage and INDEX.md
 - [[install]] — how the installer places agents, skills, PO kit and the token guard
 - [[maintenance]] — how changes to forge are reviewed and checked automatically
-- [[po-kit]] — the product-owner kit: commands in fr/en/es and the session guide, stories, light technical stories, delivery check and recette plan, automated test levels, bugs, epics, impact map, measures, read-only code, defaults not a cage
+- [[po-kit]] — the product-owner kit: commands in fr/en/es and the session guide, stories, light technical stories, delivery check and recette plan, automated test levels, bugs, epics, impact map and code survey, measures, read-only code, defaults not a cage

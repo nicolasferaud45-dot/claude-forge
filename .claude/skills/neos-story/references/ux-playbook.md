@@ -159,7 +159,7 @@ tested by someone other than the creator · API changes: Bruno tests pushed.
 | TC05 | Business conflict (e.g. insufficient capacity) | System handles it and explains the result |
 | TC06 | Existing functionality | Existing workflow remains unchanged |
 
-**Test levels (NEOS).** The story suggests a level per TC; the developer chooses and writes the tests,
+**Test levels (NEOS).** The story gives scenarios, not levels; the developer chooses and writes the tests,
 E2E included. Lowest level that proves the TC, never E2E to make up for a missing unit test:
 - **unit** — JUnit (Java back end), Jasmine/Karma (NeosWeb `*.spec.ts`): a rule, a validation, a mapping.
 - **API** — Bruno: a request and its response or saved data, no screen.

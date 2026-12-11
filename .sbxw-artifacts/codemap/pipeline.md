@@ -6,13 +6,13 @@ The orchestrator skill routes work to subagents and keeps all state on disk; it 
 
 Each run lives in `.forge/runs/<YYYYMMDD-HHMM>-<slug>/` (written `$RUN`). Agents exchange work only through files there, never through prompt text.
 
-Typical artifacts: `prompt.md`, `story.md` and `analysis.md` (when a PO story is the input), `ux-playbook.md`, `scout.md`, `brief.md`, `plan.md`, `critique-<n>.md`, `build-log.md`, `findings-<dimension>-<iter>.json`, `verdict.md`, `models.txt`, `tree-<i>.txt`, `diff-<i>.patch`, `delta-<i>.patch`, `logs/`. Only `.forge/runs/` is gitignored; `.forge/lessons.md` sits outside the runs, is committed, and persists between runs and sandboxes.
+Typical artifacts: `prompt.md`, `story.md` and `code-survey.md` (when a PO story is the input), `ux-playbook.md`, `scout.md`, `brief.md`, `plan.md`, `critique-<n>.md`, `build-log.md`, `findings-<dimension>-<iter>.json`, `verdict.md`, `models.txt`, `tree-<i>.txt`, `diff-<i>.patch`, `delta-<i>.patch`, `logs/`. Only `.forge/runs/` is gitignored; `.forge/lessons.md` sits outside the runs, is committed, and persists between runs and sandboxes.
 
 ## Story input
 
-A PO story given as the prompt is copied into the run during setup, before the scout, because the scout seeds its context pack from the story's Impact map.
+A PO story given as the prompt is copied into the run during setup, before the scout, because the scout seeds its context pack from the story's code survey.
 
-An independent review found it had first been copied only at the analysis step, after the scout, so the Impact map was never used; `scripts/check.sh` now fails if story handling leaves setup. Open questions in the story are raised before any agent runs, and its ACs are copied verbatim as the judge's contract.
+An independent review found it had first been copied only at the analysis step, after the scout, so the PO's map was never used; `scripts/check.sh` now fails if story handling leaves setup. Open questions in the story are raised before any agent runs, and its ACs are copied verbatim as the judge's contract.
 
 ## Triage by size
 
